@@ -8,19 +8,27 @@ import {
 } from '../data/siteText.ts';
 
 export default function HomePage() {
-  const items = [...UNITS, ...OTHER_PAGES];
-
   return (
-    <main className="page">
-      <h1 className="page-title">{SITE_TITLE}</h1>
-      <p className="intro">{SITE_INTRO}</p>
-      <h2>{HOME_HEADING}</h2>
+    <main className="page page--home">
+      <header className="hero">
+        <p className="hero-badge">{TEXT.homeBadge}</p>
+        <h1 className="page-title">{SITE_TITLE}</h1>
+        <p className="intro">{SITE_INTRO}</p>
+      </header>
+      <h2 className="section-heading">{HOME_HEADING}</h2>
       <nav aria-label={TEXT.homeNav}>
         <ul className="card-grid">
-          {items.map(item => (
+          {UNITS.map(item => (
             <li key={item.slug}>
-              <a className="card" href={`#/${item.slug}`}>
-                {item.title}
+              <a className="card card--unit" href={`#/${item.slug}`}>
+                <span className="card-title">{item.title}</span>
+              </a>
+            </li>
+          ))}
+          {OTHER_PAGES.map(item => (
+            <li key={item.slug}>
+              <a className="card card--other" href={`#/${item.slug}`}>
+                <span className="card-title">{item.title}</span>
               </a>
             </li>
           ))}

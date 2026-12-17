@@ -10,11 +10,14 @@ interface Props {
 
 export default function UnitPage({ unit, skill }: Props) {
   const vocabData = getVocabulary(unit);
-  const hasVocabContent = skill === "vocabulary" && vocabData !== undefined;
 
   return (
-    <main className="page">
-      <a className="back-link" href="#/">{TEXT.backHome}</a>
+    <main className="page page--unit" data-skill={skill}>
+      <header className="study-bar">
+        <a className="back-link" href="#/">{TEXT.backHome}</a>
+        <span className="chip">{TEXT.studyChip}</span>
+      </header>
+
       <h1 className="page-title">Unit {unit}</h1>
 
       <nav aria-label={TEXT.unitNav}>
@@ -24,6 +27,7 @@ export default function UnitPage({ unit, skill }: Props) {
               <a
                 className="skill-link"
                 href={`#/unit-${unit}/${s.slug}`}
+                data-skill={s.slug}
                 aria-current={s.slug === skill ? "page" : undefined}
               >
                 {s.title}
@@ -34,8 +38,8 @@ export default function UnitPage({ unit, skill }: Props) {
       </nav>
 
       <section className="skill-content">
-        {hasVocabContent ? (
-          <VocabularyTable words={vocabData!.words} />
+        {skill === "vocabulary" && vocabData ? (
+          <VocabularyTable words={vocabData.words} />
         ) : (
           <p>{TEXT.noContent}</p>
         )}

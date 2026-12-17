@@ -1,0 +1,57 @@
+title = "English app: dark UI redesign"
+request = "Darker, more colourful UI where Home, Unit and Exercises pages look clearly different."
+output = "`D:/0 CS/english-app/src/`"
+
+[[steps]]
+ai = "groq"
+task = "HomePage redesign"
+save = "D:/0 CS/english-app/src/components/HomePage.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/app-spec.md", "D:/0 CS/english-app/tasks/ui-spec.md", "D:/0 CS/english-app/src/data/siteText.ts", "D:/0 CS/english-app/src/components/HomePage.tsx"]
+prompt = '''
+Rewrite src/components/HomePage.tsx (attached, current version) to match the ui-spec section HomePage: hero header, section heading, and cards with the card--unit and card--other classes, each card holding a span.card-title. This file lives in src/components/, so data imports start with ../data/. Use the TEXT keys from siteText.ts (homeBadge is new). Keep every import that is still needed and keep the same props and default export. Use the explicit .ts or .tsx extension in imports. Output only the complete code of the file.
+'''
+
+[[steps]]
+ai = "groq"
+task = "VocabularyTable redesign"
+save = "D:/0 CS/english-app/src/components/VocabularyTable.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/app-spec.md", "D:/0 CS/english-app/tasks/ui-spec.md", "D:/0 CS/english-app/src/data/siteText.ts", "D:/0 CS/english-app/src/components/VocabularyTable.tsx"]
+prompt = '''
+Rewrite src/components/VocabularyTable.tsx (attached, current version) to match the ui-spec section VocabularyTable: Block gets a variant prop of type "key" | "other" and wraps its heading and scroll container in a section with the class vocab-block vocab-block--<variant>. This file lives in src/components/, so imports of data start with ../data/ and keep the .ts extension. Keep every import that is still needed and keep the same props and default export. Use the explicit .ts or .tsx extension in imports. Output only the complete code of the file.
+'''
+
+[[steps]]
+ai = "openrouter"
+task = "UnitPage redesign"
+save = "D:/0 CS/english-app/src/components/UnitPage.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/app-spec.md", "D:/0 CS/english-app/tasks/ui-spec.md", "D:/0 CS/english-app/src/data/siteText.ts", "D:/0 CS/english-app/src/components/UnitPage.tsx", "D:/0 CS/english-app/src/components/VocabularyTable.tsx"]
+prompt = '''
+Rewrite src/components/UnitPage.tsx (attached, current version) to match the ui-spec section UnitPage: root main.page.page--unit with data-skill, header.study-bar with the back link and the study chip, h1, skill nav where each a.skill-link has data-skill, section.skill-content, ExercisesCard last. Remove the non-null assertion (!) by narrowing the data in the condition instead. This file lives in src/components/, so data imports start with ../data/ and component imports start with ./. VocabularyTable's props are unchanged (words only). Keep every import that is still needed and keep the same props and default export. Use the explicit .ts or .tsx extension in imports. Output only the complete code of the file.
+'''
+
+[[steps]]
+ai = "groq"
+task = "ExercisesPage redesign"
+save = "D:/0 CS/english-app/src/components/ExercisesPage.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/app-spec.md", "D:/0 CS/english-app/tasks/ui-spec.md", "D:/0 CS/english-app/src/data/siteText.ts", "D:/0 CS/english-app/src/components/ExercisesPage.tsx"]
+prompt = '''
+Rewrite src/components/ExercisesPage.tsx (attached, current version) to match the ui-spec section ExercisesPage: main.page.page--exercises with data-skill, header.practice-banner holding the back link, span.chip.chip--practice and h1.page-title, then div.practice-placeholder with the paragraph. This file lives in src/components/, so data imports start with ../data/. Keep every import that is still needed and keep the same props and default export. Use the explicit .ts or .tsx extension in imports. Output only the complete code of the file.
+'''
+
+[[steps]]
+ai = "groq"
+task = "PlaceholderPage redesign"
+save = "D:/0 CS/english-app/src/components/PlaceholderPage.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/app-spec.md", "D:/0 CS/english-app/tasks/ui-spec.md", "D:/0 CS/english-app/src/data/siteText.ts", "D:/0 CS/english-app/src/components/PlaceholderPage.tsx"]
+prompt = '''
+Rewrite src/components/PlaceholderPage.tsx (attached, current version): the root becomes main with className "page page--other". Nothing else changes. Keep every import that is still needed and keep the same props and default export. Use the explicit .ts or .tsx extension in imports. Output only the complete code of the file.
+'''
+
+[[steps]]
+ai = "openrouter"
+task = "dark stylesheet"
+save = "D:/0 CS/english-app/src/index.css"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/app-spec.md", "D:/0 CS/english-app/tasks/ui-spec.md", "D:/0 CS/english-app/src/data/siteText.ts", "D:/0 CS/english-app/src/components/HomePage.tsx", "D:/0 CS/english-app/src/components/UnitPage.tsx", "D:/0 CS/english-app/src/components/VocabularyTable.tsx", "D:/0 CS/english-app/src/components/ExercisesPage.tsx", "D:/0 CS/english-app/src/components/PlaceholderPage.tsx", "D:/0 CS/english-app/src/components/ExercisesCard.tsx"]
+prompt = '''
+Write src/index.css (replace the old one) for the dark theme in the ui-spec. Use the exact palette values as custom properties. Style every class and data-skill attribute used by the attached components, and nothing else. Follow the Layout and accessibility rules exactly: no overflow-x hidden on body or .table-scroll, visible focus outline on dark, no horizontal page scroll at 360px, motion only inside prefers-reduced-motion: no-preference. Give Home, Unit and Exercises clearly different looks through the full-screen body:has(...) backgrounds, the hero banner, the study-bar and the practice-banner. Output only the CSS.
+'''

@@ -1,15 +1,26 @@
-import type { VocabularyWord } from "../data/vocabulary";
-import { TEXT } from "../data/siteText";
+import type { VocabularyWord } from "../data/vocabulary.ts";
+import { TEXT } from "../data/siteText.ts";
 
 type Props = {
   words: VocabularyWord[];
 };
 
-function Block({ title, words }: { title: string; words: VocabularyWord[] }) {
+type BlockProps = {
+  title: string;
+  words: VocabularyWord[];
+  variant: "key" | "other";
+};
+
+function Block({ title, words, variant }: BlockProps) {
   return (
-    <>
+    <section className={"vocab-block vocab-block--" + variant}>
       <h2>{title}</h2>
-      <div className="table-scroll" tabIndex={0} role="region" aria-label={TEXT.tableScrollLabel}>
+      <div
+        className="table-scroll"
+        tabIndex={0}
+        role="region"
+        aria-label={TEXT.tableScrollLabel}
+      >
         <table className="vocab-table">
           <thead>
             <tr>
@@ -33,7 +44,7 @@ function Block({ title, words }: { title: string; words: VocabularyWord[] }) {
           </tbody>
         </table>
       </div>
-    </>
+    </section>
   );
 }
 
@@ -42,8 +53,8 @@ export default function VocabularyTable({ words }: Props) {
   const otherWords = words.filter((w) => !w.isKey);
   return (
     <>
-      <Block title={TEXT.keyWords} words={keyWords} />
-      <Block title={TEXT.otherWords} words={otherWords} />
+      <Block title={TEXT.keyWords} words={keyWords} variant="key" />
+      <Block title={TEXT.otherWords} words={otherWords} variant="other" />
     </>
   );
 }

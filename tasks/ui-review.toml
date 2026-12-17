@@ -1,0 +1,35 @@
+title = "English app: dark UI review"
+request = "Review the dark UI redesign (components and index.css) against tasks/ui-spec.md."
+output = "`D:/0 CS/english-app/tasks/ui-review.md`"
+
+[[steps]]
+ai = "gemini"
+task = "review dark UI"
+save = "D:/0 CS/english-app/tasks/ui-review.md"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/tasks/ui-spec.md",
+  "D:/0 CS/english-app/src/components/HomePage.tsx",
+  "D:/0 CS/english-app/src/components/UnitPage.tsx",
+  "D:/0 CS/english-app/src/components/VocabularyTable.tsx",
+  "D:/0 CS/english-app/src/components/ExercisesPage.tsx",
+  "D:/0 CS/english-app/src/components/PlaceholderPage.tsx",
+  "D:/0 CS/english-app/src/components/ExercisesCard.tsx",
+  "D:/0 CS/english-app/src/index.css",
+]
+prompt = '''
+Review the attached components and src/index.css against the attached ui-spec.md and Code Rules.md. Build, lint and a server render already pass, and colour contrast was already computed, so do NOT comment on contrast. Look only for real defects in how the CSS selectors line up with the actual markup.
+
+Work through this list one item at a time and answer PASS or FAIL with the exact selector or line:
+1. For EVERY className and data attribute used in the components, find the CSS rule that styles it. Name any that has no rule or a rule that can never match because of the real DOM nesting (for example a structural selector such as :nth-child applied to an element that is the only child of its parent).
+2. Home: trace the DOM of one unit card (li > a.card.card--unit > span.card-title). Does every rule that is meant to colour it per unit actually match it? Do the same for the Review and Test cards.
+3. Unit page: does the active skill link get its fill colour from data-skill and aria-current together? Does .skill-content get its coloured left border from the data-skill on main.page--unit?
+4. Exercises page: do the banner, chip and placeholder get their warm colours? Is body:has(.page--exercises) enough to colour the whole screen?
+5. Hover transform and transitions: are they all inside @media (prefers-reduced-motion: no-preference), as the spec requires?
+6. There must be no overflow-x: hidden on body or .table-scroll. Quote every overflow declaration you find and say whether each is acceptable at 360px width.
+7. At 360px width, can anything force a horizontal page scroll (a fixed min-width, a long word, a grid column)? Quote the lines.
+8. Is any CSS rule dead, duplicated or contradicting another (for example the same property set twice on one selector)? List them.
+9. Does the file respect the spec limit of 330 lines? State the real line count.
+
+Finish with a list "Bugs to fix" (empty if none) where each bug has the selector, why it is wrong, and a fix. Write plain Markdown.
+'''

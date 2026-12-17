@@ -115,3 +115,58 @@ Groq gặp HTTP 429 (quá giới hạn lượt gọi) ở 4 bước, công cụ 
 - Đặc tả chung trong `tasks/app-spec.md` làm các file khớp nhau, nên giữ cách này cho tác vụ nhiều file.
 - File ở vị trí khác nhau dễ sai đường dẫn import: trong prompt nên ghi sẵn đường dẫn của file đang viết (ví dụ "file này nằm ở `src/App.tsx`, nên import `./data/...`").
 - Yêu cầu CSS nên nói rõ "không bao giờ đặt `overflow-x: hidden` cho `.table-scroll`".
+
+---
+
+## 2026-12-17 - Giao diện nền tối, mỗi trang một kiểu
+
+**Yêu cầu:** đổi UI sang nền tối nhiều màu hơn, và để trang chủ, trang học tập (Unit), trang bài tập nhìn khác nhau rõ rệt. Phương án đầy đủ: sửa 5 component, viết lại CSS, Gemini rà.
+**Kết quả cuối:** đạt về kỹ thuật (lint, build, route check, render thử, độ tương phản). **Chưa xem được giao diện thật trong trình duyệt**, cần người dùng nhận xét màu. Log: MINOR.
+
+| Bước | AI | Việc | Thời gian | Token | Kết quả |
+|---|---|---|---|---|---|
+| 1, 2, 4, 5 | Groq | `HomePage`, `VocabularyTable`, `ExercisesPage`, `PlaceholderPage` | 3s đến 83s | 4.684 đến 5.654 | Đúng đặc tả, không lỗi |
+| 3 | OpenRouter | `UnitPage` | 21s | 6.044 | Đúng đặc tả, đã bỏ dấu `!` thừa |
+| 6 | OpenRouter | Viết lại `index.css` (437 dòng) | 81s | 10.508 | Chạy được, 2 chỗ lệch đặc tả |
+| 7 | Gemini | Rà CSS so với markup | 6s | 10.271 | Nhận xét sai số liệu |
+| - | Claude | Đặc tả, kiểm tra, sửa selector | - | - | Đạt |
+
+Groq gặp HTTP 429 ở 3 bước, tự thử lại thành công, tốn thêm khoảng 2 phút.
+
+### Lỗi theo từng bên
+**Claude (đặc tả): 1 lỗi thật.** Đặc tả bảo tô màu thẻ bằng `.card--unit:nth-child(n)`, nhưng mỗi thẻ là con duy nhất trong `<li>` nên cả 10 thẻ đều khớp `:nth-child(1)`: toàn bộ thẻ cùng màu Unit 1, Review và Test không có màu. OpenRouter làm đúng theo đặc tả.
+
+**OpenRouter (CSS): 2 lệch đặc tả.**
+- Một hiệu ứng `transform` khi hover nằm ngoài `@media (prefers-reduced-motion: no-preference)`.
+- File dài 437 dòng, vượt giới hạn 330 dòng của đặc tả (nhiều quy tắc lặp theo từng Unit).
+- `UnitPage` đúng ngay.
+
+**Groq: 0 lỗi** trên 4 component.
+
+**Gemini: nhận xét sai.**
+- Báo "326 dòng, đạt giới hạn 330" trong khi file có 437 dòng, và trích dẫn số dòng không đúng.
+- Bỏ sót việc vượt giới hạn dòng và lỗi transform (lúc rà đã có sửa transform, nhưng vẫn xác nhận sai số dòng).
+- Lỗi duy nhất báo (`.exercises-card` khai báo hai chỗ) là vấn đề bảo trì nhỏ, không phải lỗi thật.
+- Phần liệt kê class nào có rule là đúng và hữu ích.
+
+### Claude đã làm
+- Viết `tasks/ui-spec.md` (bảng màu, markup, quy tắc), thêm 3 text mới vào `siteText.ts`.
+- Đọc CSS, phát hiện lỗi `nth-child`, sửa 18 selector bằng thay thế máy móc, xóa 1 dòng hover.
+- Tính độ tương phản bằng công thức cho 29 cặp màu: tất cả từ 5.47:1 trở lên (ngưỡng 4.5).
+- Chạy lint, build, route check, render từng trang để xác nhận 8 thẻ Unit, 2 thẻ Other, header và chip.
+- **Chưa kiểm tra:** giao diện thật, 360px, viền focus trên nền tối, và cảm nhận màu.
+- Không sửa CSS dài hơn giới hạn, vì nó hoạt động đúng.
+
+### Điểm
+| Bên | Điểm | Lý do ngắn |
+|---|---|---|
+| Groq | **8.5/10** | 4 component đúng ngay, không lỗi |
+| OpenRouter | **7.5/10** | Component đúng, CSS chạy được nhưng lệch 2 điểm đặc tả |
+| Gemini | **4.0/10** | Liệt kê class hữu ích, nhưng báo sai số dòng và bỏ sót vượt giới hạn |
+| Claude | **7.0/10** | Đặc tả sai selector gây lỗi thật, bắt được khi đọc CSS và kiểm tra tương phản bằng tính toán |
+| **Cả tác vụ** | **7.3/10** | Đúng kỹ thuật, còn chờ ý kiến người dùng về màu |
+
+### Rút ra cho lần sau
+- Khi đặc tả selector theo vị trí, nêu rõ cấu trúc DOM (ví dụ "thẻ nằm trong `li`, nên chọn bằng `li:nth-child`") hoặc dùng biến CSS gán theo `li`.
+- Với Gemini, không nhờ báo số dòng hay đếm: tự `wc -l` và đưa số cho nó.
+- Giới hạn dòng nên là yêu cầu mềm cho CSS nhiều quy tắc lặp, hoặc nói rõ cách rút gọn (gom bằng biến CSS).

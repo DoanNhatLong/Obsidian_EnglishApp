@@ -7,7 +7,7 @@ type Props = {
 
 export default function PlaceholderPage({ title, body }: Props) {
   return (
-    <main className="page">
+    <main className="page page--other">
       <a className="back-link" href="#/">
         {TEXT.backHome}
       </a>

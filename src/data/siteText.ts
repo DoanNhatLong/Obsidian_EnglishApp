@@ -46,5 +46,8 @@ export const TEXT = {
   colWord: "Word",
   colType: "Type",
   colMeaning: "Meaning",
-  colExample: "Example"
+  colExample: "Example",
+  homeBadge: "IELTS self-study",
+  studyChip: "Study",
+  practiceChip: "Practice"
 } as const;
