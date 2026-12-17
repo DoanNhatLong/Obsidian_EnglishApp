@@ -1,0 +1,50 @@
+export const SITE_TITLE = "IELTS Self-Study";
+
+export const SITE_INTRO = "This is a self-study site built from the user's own notes.";
+
+export const HOME_HEADING = "Choose a section";
+
+export const UNITS = [
+  { slug: "unit-1", title: "Unit 1" },
+  { slug: "unit-2", title: "Unit 2" },
+  { slug: "unit-3", title: "Unit 3" },
+  { slug: "unit-4", title: "Unit 4" },
+  { slug: "unit-5", title: "Unit 5" },
+  { slug: "unit-6", title: "Unit 6" },
+  { slug: "unit-7", title: "Unit 7" },
+  { slug: "unit-8", title: "Unit 8" }
+] as const;
+
+export const OTHER_PAGES = [
+  { slug: "review", title: "Review" },
+  { slug: "test", title: "Test" }
+] as const;
+
+export const SKILLS = [
+  { slug: "vocabulary", title: "Vocabulary" },
+  { slug: "reading", title: "Reading" },
+  { slug: "writing", title: "Writing" },
+  { slug: "grammar", title: "Grammar" }
+] as const;
+
+export const TEXT = {
+  backHome: "Back to home",
+  backToUnit: "Back to unit",
+  homeNav: "Sections",
+  unitNav: "Unit sections",
+  noContent: "No content yet.",
+  exercisesLabel: "Exercises",
+  exercisesHint: "Open the practice page",
+  exercisesPlaceholder: "Exercises for this section are not ready yet.",
+  otherPlaceholder: "This page has no content yet.",
+  notFoundTitle: "Page not found",
+  notFoundBody: "The page you are looking for does not exist.",
+  keyWords: "Key words",
+  otherWords: "Other words",
+  tableScrollLabel: "Vocabulary table, scrollable",
+  colNumber: "#",
+  colWord: "Word",
+  colType: "Type",
+  colMeaning: "Meaning",
+  colExample: "Example"
+} as const;

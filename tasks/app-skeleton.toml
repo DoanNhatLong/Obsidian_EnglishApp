@@ -1,0 +1,143 @@
+title = "English app: React skeleton"
+request = "Home page with 10 sections, Unit pages with 4 skills, exercises card at the bottom linking to an exercises page, Review and Test placeholders. Reads generated JSON."
+output = "`D:/0 CS/english-app/src/`"
+
+[[steps]]
+ai = "groq"
+task = "siteText data"
+save = "D:/0 CS/english-app/src/data/siteText.ts"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/app-spec.md"]
+prompt = '''
+Write src/data/siteText.ts exactly as the spec describes under "Data files". Export every name listed. Plain text only. Output only the code.
+'''
+
+[[steps]]
+ai = "groq"
+task = "vocabulary data loader"
+save = "D:/0 CS/english-app/src/data/vocabulary.ts"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/app-spec.md"]
+prompt = '''
+Write src/data/vocabulary.ts exactly as the spec describes. Keep it short. Cast the glob result to a record of VocabularyData keyed by path, and find the entry whose key ends with `unit-<unit>-vocabulary.json`. Output only the code.
+'''
+
+[[steps]]
+ai = "openrouter"
+task = "route hook"
+save = "D:/0 CS/english-app/src/hooks/useHashRoute.ts"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/tasks/app-spec.md",
+  "D:/0 CS/english-app/src/data/siteText.ts",
+]
+prompt = '''
+Write src/hooks/useHashRoute.ts as the spec describes under "Hook". Export the Route type, the pure parseRoute function and the default hook. parseRoute must not touch window or React so it can run in plain Node. Rules for parseRoute: strip a leading "#" and then a leading "/", ignore empty segments (trailing slashes), segments are case sensitive. "" gives home. A single segment equal to an OTHER_PAGES slug gives other. A first segment of the form "unit-N" must be one of the UNITS slugs, otherwise notFound. "unit-N" alone gives skill "vocabulary". "unit-N/<skill>" needs the skill in SKILLS. "unit-N/<skill>/exercises" gives exercises. Any extra or unknown segment gives notFound. Output only the code.
+'''
+
+[[steps]]
+ai = "groq"
+task = "HomePage"
+save = "D:/0 CS/english-app/src/components/HomePage.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/app-spec.md", "D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Write src/components/HomePage.tsx as the spec describes. Output only the code.
+'''
+
+[[steps]]
+ai = "groq"
+task = "VocabularyTable"
+save = "D:/0 CS/english-app/src/components/VocabularyTable.tsx"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/tasks/app-spec.md",
+  "D:/0 CS/english-app/src/data/siteText.ts",
+  "D:/0 CS/english-app/src/data/vocabulary.ts",
+]
+prompt = '''
+Write src/components/VocabularyTable.tsx as the spec describes. Use `import type` for the VocabularyWord type. Render the two blocks through one small inner helper so the table markup is written once. Output only the code.
+'''
+
+[[steps]]
+ai = "groq"
+task = "ExercisesCard"
+save = "D:/0 CS/english-app/src/components/ExercisesCard.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/app-spec.md", "D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Write src/components/ExercisesCard.tsx as the spec describes. Output only the code.
+'''
+
+[[steps]]
+ai = "groq"
+task = "ExercisesPage"
+save = "D:/0 CS/english-app/src/components/ExercisesPage.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/app-spec.md", "D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Write src/components/ExercisesPage.tsx as the spec describes. Output only the code.
+'''
+
+[[steps]]
+ai = "groq"
+task = "PlaceholderPage"
+save = "D:/0 CS/english-app/src/components/PlaceholderPage.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/app-spec.md", "D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Write src/components/PlaceholderPage.tsx as the spec describes. Output only the code.
+'''
+
+[[steps]]
+ai = "openrouter"
+task = "UnitPage"
+save = "D:/0 CS/english-app/src/components/UnitPage.tsx"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/tasks/app-spec.md",
+  "D:/0 CS/english-app/src/data/siteText.ts",
+  "D:/0 CS/english-app/src/data/vocabulary.ts",
+  "D:/0 CS/english-app/src/components/VocabularyTable.tsx",
+  "D:/0 CS/english-app/src/components/ExercisesCard.tsx",
+]
+prompt = '''
+Write src/components/UnitPage.tsx as the spec describes. Use the attached files for the exact export names and props. Output only the code.
+'''
+
+[[steps]]
+ai = "openrouter"
+task = "App"
+save = "D:/0 CS/english-app/src/App.tsx"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/tasks/app-spec.md",
+  "D:/0 CS/english-app/src/data/siteText.ts",
+  "D:/0 CS/english-app/src/hooks/useHashRoute.ts",
+  "D:/0 CS/english-app/src/components/HomePage.tsx",
+  "D:/0 CS/english-app/src/components/UnitPage.tsx",
+  "D:/0 CS/english-app/src/components/ExercisesPage.tsx",
+  "D:/0 CS/english-app/src/components/PlaceholderPage.tsx",
+]
+prompt = '''
+Write src/App.tsx as the spec describes. Use the attached files for the exact export names and props. Output only the code.
+'''
+
+[[steps]]
+ai = "groq"
+task = "stylesheet"
+save = "D:/0 CS/english-app/src/index.css"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/tasks/app-spec.md",
+  "D:/0 CS/english-app/src/components/HomePage.tsx",
+  "D:/0 CS/english-app/src/components/UnitPage.tsx",
+  "D:/0 CS/english-app/src/components/VocabularyTable.tsx",
+  "D:/0 CS/english-app/src/components/ExercisesCard.tsx",
+]
+prompt = '''
+Write src/index.css as the spec describes under "Look". Style every class name that the attached components use, and nothing else. Keep it under 150 lines. Output only the CSS.
+'''
+
+[[steps]]
+ai = "groq"
+task = "route check script"
+save = "D:/0 CS/english-app/scripts/check-route.mjs"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/app-spec.md", "D:/0 CS/english-app/src/hooks/useHashRoute.ts"]
+prompt = '''
+Write scripts/check-route.mjs: a small self-check using node:assert/strict that imports { parseRoute } from "../src/hooks/useHashRoute.ts" and asserts with deepEqual: "" and "#/" give home; "#/review" gives other with slug review; "#/unit-2" gives unit 2 vocabulary; "#/unit-2/reading" gives unit 2 reading; "#/unit-2/reading/" (trailing slash) gives unit 2 reading; "#/unit-2/reading/exercises" gives exercises 2 reading; "#/unit-9", "#/unit-2/music", "#/unit-2/reading/exercises/extra", "#/unit-0", "#/nothing" all give notFound. Print "route check passed" at the end. Under 40 lines. Output only the code.
+'''

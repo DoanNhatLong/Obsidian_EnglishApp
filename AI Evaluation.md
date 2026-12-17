@@ -67,3 +67,51 @@ Với AI viết code: chấm theo việc code chạy đúng yêu cầu, số và
 - Khi mô tả định dạng bảng, nêu rõ cả dòng trống và cấu trúc dòng giữa tiêu đề và bảng.
 - Với yêu cầu "fail loudly", ghi rõ từng tình huống phải báo lỗi (hàng thiếu ô, hàng thừa ô) thay vì chỉ nói chung.
 - Review của Gemini chỉ đáng tin khi kèm yêu cầu truy vết bằng tay trên một dòng dữ liệu cụ thể, và khi đã có kết quả chạy thật.
+
+---
+
+## 2026-12-17 - Khung app React (trang chủ, trang Unit, thẻ bài tập)
+
+**Yêu cầu:** dựng app React + TypeScript + Vite: trang chủ 10 mục, trang Unit 4 phần, thẻ bài tập ở cuối trang dẫn sang trang bài tập, Review và Test là trang trống. Đọc JSON đã sinh. Phương án rẻ hơn: bộ khung `npm create vite`, Groq viết file ngắn, OpenRouter viết hook, `UnitPage`, `App`, bỏ bước Gemini.
+**Kết quả cuối:** đạt. Lint và build sạch, `npm run check` qua, render thử các trang đúng (10 thẻ, 20 từ, thẻ bài tập đúng link). Log: MINOR.
+
+| Bước | AI | Việc | Thời gian | Token | Kết quả |
+|---|---|---|---|---|---|
+| 1, 2, 4-8, 11, 12 | Groq | 9 file: dữ liệu, `HomePage`, `VocabularyTable`, `ExercisesCard`, `ExercisesPage`, `PlaceholderPage`, CSS, script kiểm tra route | 2s đến 85s mỗi file | 2.730 đến 4.732 mỗi file | 8 file đạt ngay, CSS có 1 lỗi |
+| 3, 9, 10 | OpenRouter | `useHashRoute`, `UnitPage`, `App` | 15s, 13s, 10s | 3.598, 4.135, 4.646 | `App.tsx` lỗi build, 2 file còn lại đạt |
+| - | Claude | Dựng khung, viết đặc tả, build, kiểm tra, sửa lỗi nhỏ | - | - | Đạt |
+
+Groq gặp HTTP 429 (quá giới hạn lượt gọi) ở 4 bước, công cụ tự thử lại và đều thành công, nhưng tốn thêm khoảng 4 phút.
+
+### Lỗi theo từng AI
+**OpenRouter: 4 lỗi, cùng nằm trong `App.tsx`, build không qua**
+- Hai đường dẫn import sai (`../hooks/...`, `../data/...` trong khi file nằm ở `src/`).
+- Import tên `{ useHashRoute }` trong khi file xuất default.
+- Import `React` thừa, vi phạm quy tắc "không import thừa".
+- `useHashRoute` và `UnitPage` đúng ngay: route check 12 ca đều qua.
+
+**Groq: 1 lỗi thật, 2 lỗi nhỏ**
+- Lỗi thật (CSS): khối `@media (max-width: 360px)` đặt `overflow-x: hidden` cho `.table-scroll`, làm bảng từ vựng bị cắt thay vì cuộn đúng ở 360px.
+- Nhỏ: `siteText.ts` dùng dấu gạch nối đặc biệt (U+2011) trong "self-study".
+- Nhỏ: `VocabularyTable` import không có đuôi `.ts`, `UnitPage` dùng dấu `!` thừa. Cả hai vẫn chạy, tôi không sửa.
+
+### Claude đã làm
+- Dựng khung từ bộ khung chính thức, chỉ chép file cấu hình, thêm `predev`, `prebuild`, `check` vào `package.json`.
+- Viết đặc tả chung `tasks/app-spec.md` (route, tên export, props, tên class, text) để các AI viết khớp nhau. Lỗi import duy nhất nằm ở chỗ AI không bám đặc tả, không phải do đặc tả thiếu.
+- Tự sửa 4 lỗi trong `App.tsx` (3 dòng), xóa khối CSS gây lỗi, đổi dấu gạch nối.
+- Kiểm tra: lint, build, route check, và render phía server từng trang với dữ liệu thật.
+- **Chưa kiểm tra:** giao diện thật trong trình duyệt ở 360px, thao tác bấm chuyển trang và focus bằng bàn phím.
+- Bỏ bước Gemini rà theo phương án rẻ hơn. Kiểm tra bằng chạy thật đã đủ để bắt các lỗi trên.
+
+### Điểm
+| Bên | Điểm | Lý do ngắn |
+|---|---|---|
+| Groq | **7.5/10** | 9 file, 8 file đạt ngay, nhanh, nhưng CSS có lỗi làm bảng bị cắt ở 360px |
+| OpenRouter | **7.0/10** | Hook và `UnitPage` đúng ngay, nhưng `App.tsx` sai 4 chỗ làm build hỏng dù có đặc tả rõ |
+| Claude | **8.0/10** | Đặc tả chung giúp các file khớp nhau, kiểm tra bằng chạy thật. Trừ điểm vì chưa xem được giao diện thật ở 360px |
+| **Cả tác vụ** | **7.7/10** | Kết quả cuối đạt, chỉ cần vài chỉnh nhỏ, không phải gửi lại cho AI |
+
+### Rút ra cho lần sau
+- Đặc tả chung trong `tasks/app-spec.md` làm các file khớp nhau, nên giữ cách này cho tác vụ nhiều file.
+- File ở vị trí khác nhau dễ sai đường dẫn import: trong prompt nên ghi sẵn đường dẫn của file đang viết (ví dụ "file này nằm ở `src/App.tsx`, nên import `./data/...`").
+- Yêu cầu CSS nên nói rõ "không bao giờ đặt `overflow-x: hidden` cho `.table-scroll`".

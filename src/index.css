@@ -1,0 +1,148 @@
+/* System font stack & base layout */
+html {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Page container – centered, readable width */
+.page {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Typography */
+.page-title {
+  margin: 0 0 0.5rem;
+  font-size: 2rem;
+}
+.intro {
+  margin: 0 0 1rem;
+}
+h2 {
+  margin: 1.5rem 0 0.75rem;
+}
+
+/* Grid for home cards */
+.card-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 360px) {
+  .card-grid {
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  }
+}
+
+/* Card base – used for home cards & exercises card */
+.card,
+.exercises-card {
+  display: block;
+  padding: 1rem;
+  border: 2px solid #777;
+  border-radius: 4px;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  background: #fafafa;
+  transition: background 0.2s, border-color 0.2s;
+}
+.card:hover,
+.exercises-card:hover {
+  background: #f0f0f0;
+  border-color: #555;
+}
+
+/* Skill navigation */
+.skill-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+.skill-link {
+  flex: 1 1 6rem;
+  display: block;
+  padding: 0.75rem;
+  border: 2px solid #777;
+  border-radius: 4px;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+  background: #fafafa;
+  transition: background 0.2s, border-color 0.2s;
+}
+.skill-link:hover {
+  background: #f0f0f0;
+  border-color: #555;
+}
+.skill-link[aria-current="page"] {
+  background: #e0e0e0;
+  border-color: #333;
+  font-weight: bold;
+}
+
+/* Back link */
+.back-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+  color: #0066cc;
+  text-decoration: underline;
+}
+
+/* Skill content area */
+.skill-content {
+  margin-bottom: 1.5rem;
+}
+
+/* Table scroll container */
+.table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  outline: none;
+}
+
+/* Vocabulary table */
+.vocab-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 40rem; /* ensure horizontal scroll on small screens */
+}
+.vocab-table th,
+.vocab-table td {
+  border: 1px solid #ccc;
+  padding: 0.5rem;
+  text-align: left;
+}
+.vocab-table th {
+  background: #f5f5f5;
+}
+
+/* Card title & hint inside exercises card */
+.card-title {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+.card-hint {
+  font-size: 0.875rem;
+  color: #555;
+}
+
+/* Focus-visible outlines for interactive elements */
+a:focus-visible,
+.skill-link:focus-visible,
+.table-scroll:focus-visible {
+  outline: 3px solid #0066ff;
+  outline-offset: 2px;
+}
