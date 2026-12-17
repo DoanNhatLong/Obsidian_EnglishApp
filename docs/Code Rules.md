@@ -21,5 +21,15 @@ Sent to every AI that writes or reviews code in this project. One rule per line.
 - Works at 360px width without horizontal page scrolling.
 - Every control has a label and a visible keyboard focus.
 
+## Minimal code
+- Write the smallest change that fully does what the task asks. No extra features, options or abstractions.
+- Before adding code, check whether it is needed, whether the project already has it, and whether the standard library or the platform already does it.
+- Never add a dependency to save a few lines.
+- Deleting code beats adding code.
+- Never cut validation, error handling that prevents data loss, security or accessibility to save lines.
+- Non-trivial logic (a parser, routing, a loop with branches) must be easy to check: add one small assert-based check or a command that runs it.
+- When fixing a bug, find every place that calls the changed code and fix the cause once in the shared code.
+- Do not add notes, summaries or comments about what you skipped. Output only the requested code.
+
 ## Secrets
 - API keys stay in `.env`. Never put them in source files or browser code.
