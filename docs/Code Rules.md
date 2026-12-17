@@ -4,6 +4,7 @@ Sent to every AI that writes or reviews code in this project. One rule per line.
 
 ## Stack
 - React + TypeScript + Vite. No plain HTML pages.
+- All display and UI is built with React components.
 - No extra libraries unless the task asks for them.
 
 ## Language
