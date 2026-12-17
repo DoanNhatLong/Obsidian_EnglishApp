@@ -1,0 +1,51 @@
+{
+  "unit": 2,
+  "levels": [
+    {
+      "level": 1,
+      "instruction": "Fill in each blank with one of the key words.",
+      "items": [
+        {
+          "number": 1,
+          "sentence": "Many students want to ___ swimming as a new hobby.",
+          "answer": "take up"
+        },
+        {
+          "number": 2,
+          "sentence": "Please don't ___ if the exercise feels difficult.",
+          "answer": "give up"
+        },
+        {
+          "number": 3,
+          "sentence": "Anyone can ___ the football match as a player.",
+          "answer": "take part in"
+        },
+        {
+          "number": 4,
+          "sentence": "You must ___ at least 80% of the classes.",
+          "answer": "attend"
+        },
+        {
+          "number": 5,
+          "sentence": "She goes swimming ___, three times a week.",
+          "answer": "regularly"
+        },
+        {
+          "number": 6,
+          "sentence": "Daily practice will help you ___ your speaking skills.",
+          "answer": "improve"
+        },
+        {
+          "number": 7,
+          "sentence": "I can't ___ a new guitar this month.",
+          "answer": "afford"
+        },
+        {
+          "number": 8,
+          "sentence": "Teachers should ___ students to join clubs.",
+          "answer": "encourage"
+        }
+      ]
+    }
+  ]
+}

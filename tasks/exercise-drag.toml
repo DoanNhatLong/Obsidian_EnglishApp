@@ -1,0 +1,48 @@
+title = "English app: drag and drop, coloured cards, Level 2 button"
+request = "Make the Level 1 word cards draggable into blanks, give each word its own colour, and add a Go to Level 2 button that unlocks only when all answers are correct."
+output = "`D:/0 CS/english-app/src/components/`"
+
+[[steps]]
+ai = "groq"
+task = "WordBank drag and colour"
+save = "D:/0 CS/english-app/src/components/WordBank.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/exercise-spec.md", "D:/0 CS/english-app/tasks/exercise-spec-v2.md", "D:/0 CS/english-app/src/data/siteText.ts", "D:/0 CS/english-app/src/components/WordBank.tsx"]
+prompt = '''
+Update the attached src/components/WordBank.tsx (current version) as spec v2 says under 'Word colours' and 'Drag and drop': new colorIndexes prop, a word-color-N class on every card, draggable cards with onDragStart. Keep the existing used, selected and aria-pressed behaviour. The file lives in src/components/, so imports of data start with ../data/, of lib with ../lib/, and of sibling components with ./ , each with the explicit .ts or .tsx extension. Keep every import that is still needed and the default export. Output only the complete code of the file.
+'''
+
+[[steps]]
+ai = "openrouter"
+task = "SentenceCard drop target"
+save = "D:/0 CS/english-app/src/components/SentenceCard.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/exercise-spec.md", "D:/0 CS/english-app/tasks/exercise-spec-v2.md", "D:/0 CS/english-app/src/data/siteText.ts", "D:/0 CS/english-app/src/components/SentenceCard.tsx"]
+prompt = '''
+Update the attached src/components/SentenceCard.tsx (current version) as spec v2 says: new colorIndex and onDropWord props, the li is the drop target with isOver state and the is-over class, the blank gets word-color-N when colorIndex is not null. Keep the existing result labels, answer note and aria-label. React hooks come from 'react' (import only useState). The file lives in src/components/, so imports of data start with ../data/, of lib with ../lib/, and of sibling components with ./ , each with the explicit .ts or .tsx extension. Keep every import that is still needed and the default export. Output only the complete code of the file.
+'''
+
+[[steps]]
+ai = "openrouter"
+task = "FillBlankExercise drag and level button"
+save = "D:/0 CS/english-app/src/components/FillBlankExercise.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/exercise-spec.md", "D:/0 CS/english-app/tasks/exercise-spec-v2.md", "D:/0 CS/english-app/src/data/siteText.ts", "D:/0 CS/english-app/src/components/FillBlankExercise.tsx", "D:/0 CS/english-app/src/components/WordBank.tsx", "D:/0 CS/english-app/src/components/SentenceCard.tsx", "D:/0 CS/english-app/src/lib/fillBlank.ts"]
+prompt = '''
+Update the attached src/components/FillBlankExercise.tsx (current version) as spec v2 says: colorIndexes, handleDropWord, new WordBank and SentenceCard props (read the attached current files and the spec for the exact names), the drag hint, the onNextLevel prop and the Go to Level 2 button with its hint. Keep the existing click behaviour, the Check and Reset buttons, the score, the id check-hint and its aria-describedby. Do not re-implement lib logic. The file lives in src/components/, so imports of data start with ../data/, of lib with ../lib/, and of sibling components with ./ , each with the explicit .ts or .tsx extension. Keep every import that is still needed and the default export. Output only the complete code of the file.
+'''
+
+[[steps]]
+ai = "openrouter"
+task = "ExercisesPage level state"
+save = "D:/0 CS/english-app/src/components/ExercisesPage.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/exercise-spec.md", "D:/0 CS/english-app/tasks/exercise-spec-v2.md", "D:/0 CS/english-app/src/data/siteText.ts", "D:/0 CS/english-app/src/components/ExercisesPage.tsx", "D:/0 CS/english-app/src/components/FillBlankExercise.tsx"]
+prompt = '''
+Update the attached src/components/ExercisesPage.tsx (current version) as spec v2 says under 'Level 2 button': a level state, onNextLevel on FillBlankExercise, and the Level 2 placeholder view with the back button. Keep the banner, the back link, the key on FillBlankExercise and the existing placeholder for pages without exercise data. The file lives in src/components/, so imports of data start with ../data/, of lib with ../lib/, and of sibling components with ./ , each with the explicit .ts or .tsx extension. Keep every import that is still needed and the default export. Output only the complete code of the file.
+'''
+
+[[steps]]
+ai = "openrouter"
+task = "exercise styles v2"
+save = "D:/0 CS/english-app/src/components/FillBlankExercise.css"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/exercise-spec.md", "D:/0 CS/english-app/tasks/exercise-spec-v2.md", "D:/0 CS/english-app/src/data/siteText.ts", "D:/0 CS/english-app/src/components/FillBlankExercise.css", "D:/0 CS/english-app/src/components/WordBank.tsx", "D:/0 CS/english-app/src/components/SentenceCard.tsx", "D:/0 CS/english-app/src/components/FillBlankExercise.tsx", "D:/0 CS/english-app/src/components/ExercisesPage.tsx"]
+prompt = '''
+Update the attached src/components/FillBlankExercise.css (current version) as spec v2 says under 'Word colours' and 'Style'. Style every class used by the four attached components and nothing else. Keep the rules that still apply. Output only the complete CSS.
+'''

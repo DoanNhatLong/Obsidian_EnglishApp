@@ -1,4 +1,7 @@
 import { SKILLS, TEXT } from "../data/siteText.ts";
+import { getExercises } from "../data/exercises.ts";
+import FillBlankExercise from "./FillBlankExercise.tsx";
+import { useState } from "react";
 
 type Props = {
   unit: number;
@@ -7,6 +10,9 @@ type Props = {
 
 export default function ExercisesPage({ unit, skill }: Props) {
   const skillTitle = SKILLS.find((s) => s.slug === skill)?.title ?? skill;
+  const exercisesData = getExercises(unit, skill);
+  const level1 = exercisesData?.levels.find((l) => l.level === 1);
+  const [level, setLevel] = useState<number>(1);
 
   return (
     <main className="page page--exercises" data-skill={skill}>
@@ -19,9 +25,33 @@ export default function ExercisesPage({ unit, skill }: Props) {
           Unit {unit} - {skillTitle} Exercises
         </h1>
       </header>
-      <div className="practice-placeholder">
-        <p>{TEXT.exercisesPlaceholder}</p>
-      </div>
+      {level === 1 ? (
+        level1 ? (
+          <>
+            <h2 className="level-title">{TEXT.levelTitle}</h2>
+            <FillBlankExercise
+              key={`${unit}-${skill}`}
+              instruction={level1.instruction}
+              items={level1.items}
+              onNextLevel={() => setLevel(2)}
+            />
+          </>
+        ) : (
+          <div className="practice-placeholder">
+            <p>{TEXT.exercisesPlaceholder}</p>
+          </div>
+        )
+      ) : (
+        <>
+          <h2 className="level-title">{TEXT.levelTwoTitle}</h2>
+          <div className="practice-placeholder">
+            <p>{TEXT.levelNotReady}</p>
+            <button type="button" className="back-level-button" onClick={() => setLevel(1)}>
+              {TEXT.backToLevelOne}
+            </button>
+          </div>
+        </>
+      )}
     </main>
   );
 }

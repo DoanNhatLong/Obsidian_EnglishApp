@@ -1,0 +1,84 @@
+title = "English app: Level 1 fill-in-the-blank exercises"
+request = "Level 1 exercise for Unit 2 Vocabulary: 8 key-word cards placed into 8 sentence blanks, with undo, reset and check."
+output = "`D:/0 CS/english-app/src/`"
+
+[[steps]]
+ai = "openrouter"
+task = "extend build-data script"
+save = "D:/0 CS/english-app/scripts/build-data.mjs"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/exercise-spec.md", "D:/0 CS/english-app/scripts/build-data.mjs", "D:/0 CS/English/Unit 2/Unit 2 - Vocabulary Exercises.md", "D:/0 CS/English/Unit 2/Unit 2 - Vocabulary.md"]
+prompt = '''
+Extend the attached scripts/build-data.mjs (current working version, keep everything that already works: vault constant, output folder, Vocabulary parsing and its validation, all-or-nothing writing, error format) so it also reads `Unit N - Vocabulary Exercises.md` in each Unit folder and writes `src/data/generated/unit-N-vocabulary-exercises.json`, exactly as the spec section 'Vault note format' and 'Generated JSON' describe. The attached exercises note is the format example and the attached Vocabulary note is the key-word source. Reuse the existing table helpers (splitRow, isSeparatorRow, table location) instead of duplicating them; generalize them if needed. Validation (throw Errors that name the unit, the level and the row): the Level 1 table has exactly 8 rows numbered 1 to 8 with exactly 3 cells each and no empty cell; every Sentence has exactly one `___`; every Answer equals one of the unit's 8 key words (the `word` values of the first 8 rows of the Vocabulary note) and none is repeated; the instruction line is present. Important: the existing cleanCell strips underscores, which would destroy `___`. Use a separate cleaner for the Sentence cell that removes only backticks and asterisks and collapses spaces, and keep cleanCell as it is for the Vocabulary cells. A unit with an exercises note but no Vocabulary note must throw an Error. A unit with no exercises note is simply skipped for exercises without any message. As before, parse and validate every unit first and write nothing unless all units passed. Print one line per written file, for example `Wrote unit-2-vocabulary-exercises.json (8 items)`. Keep the file under 300 lines. Output only the complete code of the file.
+'''
+
+[[steps]]
+ai = "groq"
+task = "exercises data loader"
+save = "D:/0 CS/english-app/src/data/exercises.ts"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/exercise-spec.md", "D:/0 CS/english-app/src/data/vocabulary.ts"]
+prompt = '''
+Write src/data/exercises.ts exactly as the spec section 'Data loader' says. Model it on the attached src/data/vocabulary.ts (same glob style and the same way of finding an entry by the end of its path). Keep it short. Output only the complete code of the file.
+'''
+
+[[steps]]
+ai = "openrouter"
+task = "fill-blank logic"
+save = "D:/0 CS/english-app/src/lib/fillBlank.ts"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/exercise-spec.md", "D:/0 CS/english-app/src/data/exercises.ts"]
+prompt = '''
+Write src/lib/fillBlank.ts exactly as the spec section 'Logic' says. All functions are pure and must not mutate their arguments. The file lives in src/lib/, so the type import is from ../data/exercises.ts. No React import. Output only the complete code of the file.
+'''
+
+[[steps]]
+ai = "groq"
+task = "WordBank component"
+save = "D:/0 CS/english-app/src/components/WordBank.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/exercise-spec.md", "D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Write src/components/WordBank.tsx as the spec says. The file lives in src/components/, so imports of data start with ../data/, of lib with ../lib/, and of sibling components with ./ , each with the explicit .ts or .tsx extension. Output only the complete code of the file.
+'''
+
+[[steps]]
+ai = "groq"
+task = "SentenceCard component"
+save = "D:/0 CS/english-app/src/components/SentenceCard.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/exercise-spec.md", "D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Write src/components/SentenceCard.tsx as the spec says. Split the sentence once on the first occurrence of `___` to get the text before and after the blank. The file lives in src/components/, so imports of data start with ../data/, of lib with ../lib/, and of sibling components with ./ , each with the explicit .ts or .tsx extension. Output only the complete code of the file.
+'''
+
+[[steps]]
+ai = "openrouter"
+task = "FillBlankExercise component"
+save = "D:/0 CS/english-app/src/components/FillBlankExercise.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/exercise-spec.md", "D:/0 CS/english-app/src/data/siteText.ts", "D:/0 CS/english-app/src/data/exercises.ts", "D:/0 CS/english-app/src/lib/fillBlank.ts", "D:/0 CS/english-app/src/components/WordBank.tsx", "D:/0 CS/english-app/src/components/SentenceCard.tsx"]
+prompt = '''
+Write src/components/FillBlankExercise.tsx as the spec says. Use the attached files for the exact export names and props. Use the lib functions for all placement and grading logic; do not re-implement them. Keep state in useState and compute used words from the placements. Import type-only things with `import type`. The file lives in src/components/, so imports of data start with ../data/, of lib with ../lib/, and of sibling components with ./ , each with the explicit .ts or .tsx extension. Output only the complete code of the file.
+'''
+
+[[steps]]
+ai = "openrouter"
+task = "ExercisesPage with level 1"
+save = "D:/0 CS/english-app/src/components/ExercisesPage.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/exercise-spec.md", "D:/0 CS/english-app/src/components/ExercisesPage.tsx", "D:/0 CS/english-app/src/data/siteText.ts", "D:/0 CS/english-app/src/data/exercises.ts", "D:/0 CS/english-app/src/components/FillBlankExercise.tsx"]
+prompt = '''
+Update the attached src/components/ExercisesPage.tsx (current version, keep its markup, classes, props and back link) as the spec says: when getExercises(unit, skill) has a level 1, render the level title and FillBlankExercise below the banner, otherwise keep the existing placeholder block. Keep every import that is still needed. The file lives in src/components/, so imports of data start with ../data/, of lib with ../lib/, and of sibling components with ./ , each with the explicit .ts or .tsx extension. Output only the complete code of the file.
+'''
+
+[[steps]]
+ai = "groq"
+task = "FillBlankExercise styles"
+save = "D:/0 CS/english-app/src/components/FillBlankExercise.css"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/exercise-spec.md", "D:/0 CS/english-app/tasks/ui-spec.md", "D:/0 CS/english-app/src/components/WordBank.tsx", "D:/0 CS/english-app/src/components/SentenceCard.tsx", "D:/0 CS/english-app/src/components/FillBlankExercise.tsx"]
+prompt = '''
+Write src/components/FillBlankExercise.css as the spec section 'Style' says. Style every class used by the three attached components and the class level-title, and nothing else. Output only the CSS.
+'''
+
+[[steps]]
+ai = "groq"
+task = "fill-blank self check"
+save = "D:/0 CS/english-app/scripts/check-fillblank.mjs"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/exercise-spec.md", "D:/0 CS/english-app/src/lib/fillBlank.ts"]
+prompt = '''
+Write scripts/check-fillblank.mjs, a small self-check using node:assert/strict that imports { shuffle, placeWord, removeWord, isComplete, gradeAnswers } from '../src/lib/fillBlank.ts' and asserts: shuffle keeps the same elements and does not change its input; placeWord fills an empty blank, ignores a filled blank, ignores a word already placed, ignores an out-of-range index and never mutates its input; removeWord clears a blank; isComplete is false for an empty array, for an array with a null and true for a full array; gradeAnswers with items [{number:1,sentence:'a ___',answer:'take up'},{number:2,sentence:'b ___',answer:'give up'}] and placements ['Take up ','take up'] gives results ['correct','wrong'] and score 1. Print 'fill-blank check passed' at the end. Under 50 lines. Output only the complete code of the file.
+'''

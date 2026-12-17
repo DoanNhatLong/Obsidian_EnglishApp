@@ -1,0 +1,29 @@
+title = "English app: Level 1 exercise review"
+request = "Review the Level 1 fill-in-the-blank exercise code for real defects."
+output = "`D:/0 CS/english-app/tasks/exercise-review.md`"
+
+[[steps]]
+ai = "gemini"
+task = "review exercise logic"
+save = "D:/0 CS/english-app/tasks/exercise-review.md"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/tasks/exercise-spec.md",
+  "D:/0 CS/english-app/src/lib/fillBlank.ts",
+  "D:/0 CS/english-app/src/components/FillBlankExercise.tsx",
+  "D:/0 CS/english-app/src/components/SentenceCard.tsx",
+  "D:/0 CS/english-app/src/components/WordBank.tsx",
+]
+prompt = '''
+Review the attached exercise code against exercise-spec.md and Code Rules.md. Facts already verified by running it in a real browser, so do not re-report them: placing, undo, reset, check, scoring (8/8 and 6/8), strike-through, no horizontal scroll at 360px, lint and TypeScript build are clean. Do NOT count lines and do NOT comment on colours.
+
+Find only real defects that a user could hit. Work through each item and answer PASS or FAIL with the exact line or expression:
+1. Trace by hand: the user selects word A, then clicks a filled blank. What happens to the selection, the placements and `checked`? Is there any state where a word is shown as used but is not in any blank, or in a blank but still selectable?
+2. Trace by hand: the user selects word A, then selects word B (A not placed). Is the selection correct? Then clicks an empty blank. Which word is placed?
+3. Accessibility: does every interactive element have an accessible name, a native button role, and a way to tell used, selected, correct and wrong states without relying on colour alone? Is the Check button's disabled reason available to screen readers (is the hint linked, for example with aria-describedby)? Is the score announced?
+4. `useState(() => shuffle(initialWords))`: if the `items` prop changed while the component stays mounted (for example the user moves from one unit to another through the hash), what goes wrong? Is a `key` needed by the parent, and does ExercisesPage provide one? (ExercisesPage is not attached, answer from the spec and say what to check.)
+5. `placeWord` and `removeWord` and `gradeAnswers`: any input where they return a wrong result or mutate their arguments?
+6. Duplicate words: if two items had the same answer text, what would break? (The vault script rejects duplicates, so say whether a defensive check is needed here or not.)
+
+Finish with a list "Bugs to fix" (empty if none), each with the exact line, why it is wrong and a fix. Plain Markdown.
+'''

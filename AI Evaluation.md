@@ -170,3 +170,62 @@ Groq gặp HTTP 429 ở 3 bước, tự thử lại thành công, tốn thêm kh
 - Khi đặc tả selector theo vị trí, nêu rõ cấu trúc DOM (ví dụ "thẻ nằm trong `li`, nên chọn bằng `li:nth-child`") hoặc dùng biến CSS gán theo `li`.
 - Với Gemini, không nhờ báo số dòng hay đếm: tự `wc -l` và đưa số cho nó.
 - Giới hạn dòng nên là yêu cầu mềm cho CSS nhiều quy tắc lặp, hoặc nói rõ cách rút gọn (gom bằng biến CSS).
+
+---
+
+## 2026-12-17 - Bài tập cấp 1: điền 8 thẻ từ vào 8 ô trống (Unit 2 Vocabulary)
+
+**Yêu cầu:** cấp độ 1 cho Unit 2 Vocabulary: 8 thẻ key words đặt vào 8 câu có chỗ trống, chọn xong thẻ bị gạch, có hoàn tác, Check theo 8 thẻ, chỉ hiện cấp 1. Phương án đầy đủ (có Gemini rà). Claude tạo file `Unit 2 - Vocabulary Exercises.md` trong vault theo yêu cầu người dùng.
+**Kết quả cuối:** đạt. Lint, build, 2 script kiểm tra qua, 8 ca đọc vault, và 24 kiểm tra trong Chrome thật ở 360px đều đạt. Log: MINOR.
+
+| Bước | AI | Việc | Thời gian | Token | Kết quả |
+|---|---|---|---|---|---|
+| 1 | OpenRouter | Mở rộng `build-data.mjs` (đọc file bài tập) | 57s | 8.926 | Không chạy được (lỗi cú pháp) |
+| 2, 4, 5, 8, 9 | Groq | `exercises.ts`, `WordBank`, `SentenceCard`, CSS, script kiểm tra | 2s đến 24s | 3.368 đến 7.795 | Đúng, có lỗi nhỏ |
+| 3 | OpenRouter | `fillBlank.ts` (logic thuần) | 13s | 3.498 | Đúng ngay |
+| 6, 7 | OpenRouter | `FillBlankExercise`, `ExercisesPage` | 29s, 40s | 5.978, 5.168 | Chạy đúng, 1 lỗi kiểu, thiếu `key` |
+| 10 | Gemini | Rà logic và accessibility | 3s | 5.723 | 1 lỗi đúng, 1 điểm nhận ra nhưng ghi PASS |
+| - | Claude | Đặc tả, tạo file vault, kiểm tra, sửa | - | - | Đạt |
+
+Groq gặp HTTP 429 ở 2 bước, tự thử lại thành công.
+
+### Lỗi theo từng bên
+**OpenRouter: 4 lỗi**
+- `build-data.mjs`: thiếu một dấu `)` nên script không chạy được. Đây là lỗi chặn.
+- `build-data.mjs`: vòng thứ hai chỉ duyệt các Unit đã có Vocabulary, nên kiểm tra "có file bài tập nhưng không có file Vocabulary" không bao giờ chạy tới (kiểm tra chết).
+- `build-data.mjs`: một dòng chết gán lại biến `const` (lint cảnh báo, sẽ lỗi nếu chạy tới).
+- `FillBlankExercise.tsx`: `results` có thể `null` (build lỗi). `ExercisesPage` thiếu `key`, nên đổi Unit hoặc kỹ năng sẽ giữ lại trạng thái cũ (lỗi tiềm ẩn).
+- `fillBlank.ts` (logic chính) đúng ngay và qua cả bài assert.
+
+**Groq: 2 lỗi nhỏ**
+- `SentenceCard.tsx` import `React` thừa (build lỗi).
+- CSS dài 179 dòng, vượt giới hạn 140 dòng của đặc tả. Script kiểm tra 66 dòng, vượt giới hạn 50. Cả hai vẫn chạy đúng nên không sửa.
+
+**Claude (đặc tả): 1 lỗi.** Tôi vừa yêu cầu `<ol>` (tự đánh số) vừa yêu cầu `SentenceCard` in số, nên câu bị đánh số hai lần ("1. 1. Many students…"). Phát hiện khi xem ảnh chụp, sửa bằng `list-style: none`.
+
+**Gemini: 1 lỗi đúng, 1 điểm tự nhận ra nhưng ghi PASS**
+- Đúng: nút Check bị tắt nhưng gợi ý chưa liên kết với nó bằng `aria-describedby`.
+- Nhận ra cần `key={unit}` ở trang cha nhưng ghi "PASS" và không đưa vào danh sách lỗi. Lần này nó không đếm dòng hay đoán số, nên không có số liệu sai.
+
+### Claude đã làm
+- Tạo file vault `Unit 2 - Vocabulary Exercises.md` theo yêu cầu, đổi câu 3 thành "as a player" để `attend` không khớp nhầm. Viết đặc tả `tasks/exercise-spec.md`, thêm 12 text vào `siteText.ts`.
+- Sửa lỗi cú pháp và kiểm tra chết trong `build-data.mjs` (viết lại vòng thứ hai, khoảng 10 dòng), cùng 5 sửa nhỏ khác.
+- Kiểm tra: 8 ca đọc vault trên vault giả (đáp án sai, hai chỗ trống, đáp án trùng, thiếu hàng, thừa ô, thiếu Vocabulary, không có file bài tập, ca hợp lệ), 24 kiểm tra trong Chrome thật bằng Playwright ở 360px (chọn, đặt, gạch bỏ, hoàn tác, Check 8/8 và 6/8, Reset, không cuộn ngang, focus), xem ảnh chụp ở 360px và 1280px.
+- Một kiểm tra của tôi lúc đầu viết ẩu: ca "chấm sai" cho qua cả khi không có điểm hiện ra. Tôi phát hiện và viết lại cho đúng (6/8, 2 ghi chú đáp án đúng).
+- **Chưa kiểm tra:** thao tác bằng bàn phím trọn vẹn (Tab qua các thẻ), trình đọc màn hình thật, và cảm nhận của người dùng về giao diện.
+- Dev server của người dùng chưa nhận file CSS mới sau khi tôi sửa. Tôi kiểm tra trên bản build ở cổng riêng rồi tắt nó đi.
+
+### Điểm
+| Bên | Điểm | Lý do ngắn |
+|---|---|---|
+| OpenRouter | **6.0/10** | Logic chính và component đúng, nhưng script đọc vault không chạy được và có kiểm tra chết |
+| Groq | **7.8/10** | 5 file, đúng gần hết, chỉ 1 import thừa, vượt giới hạn dòng |
+| Gemini | **6.5/10** | Rà đúng trọng tâm, tìm được lỗi accessibility, nhưng ghi PASS cho lỗi `key` mà chính nó đã nhận ra |
+| Claude | **7.5/10** | Đặc tả sai chỗ đánh số, một kiểm tra ẩu, nhưng chạy Chrome thật bắt được lỗi giao diện và logic |
+| **Cả tác vụ** | **7.0/10** | Đạt, cần nhiều sửa nhỏ nhưng không phải gửi lại cho AI |
+
+### Rút ra cho lần sau
+- Sau khi AI sửa file lớn, chạy `node` và `lint` ngay, vì lỗi cú pháp nhỏ làm cả script hỏng.
+- Khi đặc tả danh sách có số thứ tự, chỉ chọn một nơi đánh số (thẻ hoặc `<ol>`).
+- Dùng Playwright thật ngay từ đầu cho giao diện tương tác, thay vì chỉ render phía server. Nó bắt được lỗi đánh số và xác nhận hành vi.
+- Dùng kiểm tra tường minh: không viết điều kiện "hoặc không có gì" trong khẳng định, vì nó cho qua cả khi tính năng không chạy.

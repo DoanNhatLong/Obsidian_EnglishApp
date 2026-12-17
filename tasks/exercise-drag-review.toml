@@ -1,0 +1,30 @@
+title = "English app: drag and drop review"
+request = "Review the drag and drop, colour and Level 2 button changes for real defects."
+output = "`D:/0 CS/english-app/tasks/exercise-drag-review.md`"
+
+[[steps]]
+ai = "openrouter"
+task = "review drag and drop (fallback from gemini)"
+save = "D:/0 CS/english-app/tasks/exercise-drag-review-openrouter.md"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/tasks/exercise-spec-v2.md",
+  "D:/0 CS/english-app/src/components/WordBank.tsx",
+  "D:/0 CS/english-app/src/components/SentenceCard.tsx",
+  "D:/0 CS/english-app/src/components/FillBlankExercise.tsx",
+  "D:/0 CS/english-app/src/components/ExercisesPage.tsx",
+]
+prompt = '''
+Your previous answer was only the word PASS, which is not acceptable: it ignored the 7 items. Write a separate numbered entry 1 to 7, each with PASS or FAIL, the exact line or expression you traced, and your reasoning in two or three sentences. Then the 'Bugs to fix' list. Review the attached components against exercise-spec-v2.md and Code Rules.md. Already verified in a real Chrome browser, so do not re-report: lint and TypeScript build are clean; dragging a card into an empty blank works; a drop on a filled blank is ignored; the 8 cards have 8 different colours that stay with the word; the used card turns into an outlined, struck-through card; click-to-place still works; the Go to Level 2 button is disabled until Check gives 8/8 and the Level 2 view works. Do not comment on colours, line counts or contrast.
+
+Find only real defects a user could hit. Answer PASS or FAIL with the exact line or expression for each:
+1. In SentenceCard the li has onDragOver, onDragLeave and onDrop, and contains a button child. Trace by hand: the user drags a card over the li, then moves the pointer from the li text onto the blank button inside it. `dragleave` bubbles from children. What does `isOver` do (flicker)? Give the standard fix (for example check `event.currentTarget.contains(event.relatedTarget as Node)` in handleDragLeave).
+2. The user starts dragging a card and drops it outside any sentence, or presses Escape. Is anything left in a wrong state (isOver stuck true, selected word)? What if the card is dropped on a sentence li that is already filled (placed is not null): is isOver left true?
+3. The user selects a word by click, then drags a different word into a blank. What happens to `selected`?
+4. In FillBlankExercise, `colorIndex={placements[index] === null ? null : colorIndexes[placements[index]]}`: can `colorIndexes[...]` be undefined (violating the number | null prop type) for any reachable state?
+5. After the user checks with 8/8 and clicks Go to Level 2, then Back to Level 1: ExercisesPage state and the FillBlankExercise remount. Is anything inconsistent (for example the words are reshuffled, the selection or score from before is shown)? Is that acceptable per the spec?
+6. Accessibility: draggable word cards are buttons. Is a keyboard-only user still able to do everything (select a word, place it, undo, check, go to Level 2)? Does the disabled Go to Level 2 button explain itself to a screen reader, and does that hint disappear correctly when the button becomes enabled (aria-describedby points to an id that no longer exists)?
+7. Does any new code break Code Rules.md (unused imports, text outside the data file, a `React` namespace used without import)?
+
+Finish with a list "Bugs to fix" (empty if none), each with the exact line, why it is wrong, and a fix. Plain Markdown.
+'''
