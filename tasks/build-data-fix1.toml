@@ -1,0 +1,32 @@
+title = "English app: fix build-data script (round 1)"
+request = "Fix concrete bugs found while running and reviewing scripts/build-data.mjs."
+output = "`D:/0 CS/english-app/scripts/build-data.mjs`"
+
+[[steps]]
+ai = "openrouter"
+task = "fix build-data script"
+save = "D:/0 CS/english-app/scripts/build-data.mjs"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/scripts/build-data.mjs",
+  "D:/0 CS/English/Unit 2/Unit 2 - Vocabulary.md",
+]
+prompt = '''
+Below is the current scripts/build-data.mjs (attached) and the Vocabulary note it must parse (attached). Fix the bugs listed here and return the COMPLETE corrected file. Keep everything that already works: the same imports that are still used, VAULT_DIR constant, output paths, JSON shape, function names where possible. Keep the file under 200 lines. Node built-ins only. Code, comments and messages in English.
+
+I ran the script on the note. It failed with: "Error: Unit 2: Key words table: expected 8 rows but found 9". Bugs to fix:
+
+1. SEPARATOR ROW COUNTED AS DATA. In parseTable, the separator row "|---|---|---|---|---|" has 5 cells and its first cell is "---", so it is pushed as a data row. The code also assumes the table starts exactly 2 lines after the section heading (keyIdx += 2), but in the note there is a blank line after the heading, so that offset is wrong. Fix both: after the section heading, skip blank lines until the first line starting with "|"; that line is the header row, the next line is the separator row; both must be skipped; data rows start after them and run while lines start with "|". Detect the separator by checking that every cell matches /^:?-{3,}:?$/. Do not rely on a fixed offset.
+
+2. WRONG ROW WIDTH IS SILENTLY IGNORED. A data row that does not have exactly 5 cells is currently dropped without an error. A row must be split on "|" after removing the leading and trailing "|", then trimmed. If a data row does not have exactly 5 cells, throw: "Unit N: <table name>, row R: expected 5 cells but found K". R is the 1-based row number inside that table.
+
+3. PARTIAL OUTPUT ON FAILURE. main() writes each unit JSON inside the loop. Parse ALL units first and collect the results in an array. Only after every unit parsed successfully, create the output folder and write all unit files and index.json. If any unit throws, nothing may be written.
+
+4. NOTES SECTION. Make the parser look only at the lines before the "## Notes" heading (slice the lines array to that heading if it exists) so that nothing after "## Notes" can ever be read as a table.
+
+5. HARD-CODED COUNT. The log line "Wrote unit-N-vocabulary.json (20 words)" must use the real number of words (words.length).
+
+6. The "key words table overruns" check against the Other words section is not needed once tables are located by their own heading; remove it if it is no longer meaningful. Each section's table must be searched only between its own heading and the next "## " heading.
+
+Output only the complete code of the file, nothing else.
+'''

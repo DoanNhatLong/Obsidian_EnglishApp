@@ -23,7 +23,8 @@ Khi người dùng yêu cầu code, luôn làm theo thứ tự này.
 5. **Sửa nếu sai.** Lỗi lớn: gửi lại cho AI đã viết file hiện tại kèm lỗi cụ thể. Lỗi nhỏ: Claude tự sửa (xem mục "Khi kết quả của AI có lỗi nhỏ"). Sau đó quay lại bước 4.
 6. **Ghi kết luận**, cũng từ `english-app`:
    `python tools/ai_log.py --verdict PASS|MINOR|FAIL --chosen "..." --edits "..."`
-7. **Báo người dùng bằng tiếng Việt:** AI nào làm gì, đã sửa gì, kiểm tra ra sao, và AI nào đã phải thay thế (nếu có).
+7. **Ghi đánh giá** vào `AI Evaluation.md` ở thư mục gốc `english-app` (thêm một mục mới ở cuối file): mỗi AI làm gì, mắc bao nhiêu lỗi và lỗi gì, Claude đã sửa gì, điểm theo thang 10 (một chữ số thập phân, ví dụ 7.8/10) cho từng AI, cho Claude và cho cả tác vụ. Số liệu thời gian và token lấy từ `AI Log.md`. File này được commit, không đưa vào `.gitignore`.
+8. **Báo người dùng bằng tiếng Việt:** AI nào làm gì, đã sửa gì, kiểm tra ra sao, và AI nào đã phải thay thế (nếu có).
 
 Chỉ commit hoặc push khi người dùng yêu cầu.
 

@@ -1,0 +1,98 @@
+title = "English app: vault to JSON build script"
+request = "A Node script that reads the Vocabulary notes from the vault and writes JSON files that the web app will read later."
+output = "`D:/0 CS/english-app/scripts/build-data.mjs`"
+
+[[steps]]
+ai = "openrouter"
+task = "write build-data script"
+save = "D:/0 CS/english-app/scripts/build-data.mjs"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/English/Unit 2/Unit 2 - Vocabulary.md",
+]
+prompt = '''
+Write one Node.js ES module file: scripts/build-data.mjs.
+
+PURPOSE
+Self-study IELTS app. The user keeps notes in an Obsidian vault. This script reads the Vocabulary notes from the vault (read-only) and writes JSON files. A web app will later read only those JSON files. The attached file "Unit 2 - Vocabulary.md" is the exact format example. The attached Code Rules.md applies: code, comments, log and error messages in English, no extra libraries.
+
+HARD LIMITS
+- Use only Node built-in modules (node:fs, node:path, node:url). No npm packages.
+- Never write, move or delete anything inside the vault. Only read it.
+- Keep the file under 200 lines. Small functions, one job each.
+- Put the vault path in ONE constant at the top: const VAULT_DIR = "D:/0 CS/English";
+- Output folder is src/data/generated relative to the project root. Resolve it from the script location (the project root is the parent folder of the scripts folder). Do not depend on the current working directory. Create the folder if it does not exist.
+
+INPUT
+- Find every direct subfolder of VAULT_DIR whose name matches /^Unit (\d+)$/ (for example "Unit 2"). Sort by unit number.
+- In each, read "Unit N - Vocabulary.md" if it exists. If the file is missing, skip that unit and print a line "Skipped Unit N: no Vocabulary note".
+- Read files as UTF-8.
+
+PARSING a Vocabulary note
+- Line 1 is "# Unit N - Vocabulary". A line starting with "Topic:" holds the topic (text after "Topic:", trimmed).
+- Section "## Key words (first 8)" holds a Markdown table of the 8 key words.
+- Section "## Other words" holds a Markdown table of the other 12 words.
+- Section "## Notes" (and anything after it) must be ignored completely.
+- Table columns in this exact order: #, Word, Type, Meaning, Example. Skip the header row and the separator row (|---|---|...). Split a row on "|" and trim every cell. Rows have exactly 5 cells.
+- Cell text must become plain text: remove backticks, asterisks and underscores used as Markdown marks, and collapse repeated spaces. Do not change the words themselves. Keep Vietnamese text exactly as written.
+
+VALIDATION (fail loudly, never skip silently)
+- Key words table must have exactly 8 rows, other words table exactly 12 rows.
+- The "#" values must be the numbers 1 to 20 in order across both tables.
+- No cell may be empty.
+- If anything is wrong, throw an Error whose message names the unit, the table and the row, for example: "Unit 2: Other words table, row 3: expected 5 cells but found 4". The script must then print the message to stderr and exit with code 1 without writing any partial output for that run (parse all units first, write only after every unit passed).
+
+OUTPUT
+1. For each unit, one file src/data/generated/unit-N-vocabulary.json with this shape (2-space indentation):
+{
+  "unit": 2,
+  "topic": "extracurricular activities",
+  "words": [
+    { "number": 1, "word": "take up", "type": "phrasal verb", "meaning": "...", "example": "...", "isKey": true }
+  ]
+}
+"words" has 20 items in note order. isKey is true for the first 8 and false for the rest.
+2. One file src/data/generated/index.json listing what exists:
+{
+  "units": [
+    { "unit": 2, "topic": "extracurricular activities", "skills": { "vocabulary": "unit-2-vocabulary.json" } }
+  ]
+}
+Only include units that were parsed. Sort by unit number.
+
+CONSOLE OUTPUT
+Print one line per unit written, for example "Wrote unit-2-vocabulary.json (20 words)", and a final line with how many units were written. Run the main logic from a main() function; on error print "Error: <message>" to stderr and set process.exitCode = 1.
+
+Output only the code of the file, nothing else.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "review build-data script"
+save = "D:/0 CS/english-app/tasks/build-data-review.md"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/scripts/build-data.mjs",
+  "D:/0 CS/English/Unit 2/Unit 2 - Vocabulary.md",
+]
+prompt = '''
+Review the attached Node.js script scripts/build-data.mjs against the attached Vocabulary note and Code Rules.md.
+
+Go through the script one function at a time. For EACH function, write one short entry: its name, what it does, and either "OK" or a concrete bug with the exact line or expression and a fix. Do not give general advice and do not skip any function.
+
+Check these requirements one by one and state PASS or FAIL for each:
+1. Only Node built-in modules are imported, and every import is used.
+2. The vault is only read, never written or deleted.
+3. The vault path is a single constant at the top.
+4. The output folder is resolved from the script location, not the current working directory, and is created if missing.
+5. Only direct subfolders named like "Unit N" are used, sorted by number, and a missing Vocabulary note is skipped with a message.
+6. The parser ignores the "## Notes" section and anything after it.
+7. Table parsing skips the header row and the separator row, trims every cell, and expects exactly 5 cells.
+8. Markdown marks (backticks, asterisks, underscores) are removed from cells without damaging normal words or Vietnamese text. Trace the cell "`equipment` and `evidence`" and the word "take part in" by hand through the code.
+9. Validation: exactly 8 key rows and 12 other rows, "#" values are 1 to 20 in order, no empty cell, and error messages name the unit, table and row.
+10. All units are parsed before anything is written, so a failure writes no partial output.
+11. The JSON shape matches this: unit-N-vocabulary.json has unit, topic, words[] with number, word, type, meaning, example, isKey (true for the first 8 only); index.json has units[] with unit, topic, skills.vocabulary.
+12. Errors go to stderr and the exit code is 1 on failure.
+
+Finish with a list titled "Bugs to fix" (empty if none). Write the review in English as plain Markdown.
+'''

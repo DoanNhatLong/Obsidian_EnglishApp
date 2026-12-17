@@ -1,0 +1,166 @@
+{
+  "unit": 2,
+  "topic": "extracurricular activities",
+  "words": [
+    {
+      "number": 1,
+      "word": "take up",
+      "type": "phrasal verb",
+      "meaning": "bắt đầu (một sở thích, hoạt động)",
+      "example": "She took up swimming last year.",
+      "isKey": true
+    },
+    {
+      "number": 2,
+      "word": "give up",
+      "type": "phrasal verb",
+      "meaning": "từ bỏ, bỏ (thói quen, hoạt động)",
+      "example": "He gave up the guitar because he was busy.",
+      "isKey": true
+    },
+    {
+      "number": 3,
+      "word": "take part in",
+      "type": "phrasal verb",
+      "meaning": "tham gia",
+      "example": "Many students take part in school clubs.",
+      "isKey": true
+    },
+    {
+      "number": 4,
+      "word": "attend",
+      "type": "verb",
+      "meaning": "tham dự, có mặt",
+      "example": "I attend a drama class every Friday.",
+      "isKey": true
+    },
+    {
+      "number": 5,
+      "word": "regularly",
+      "type": "adverb",
+      "meaning": "đều đặn, thường xuyên",
+      "example": "She exercises regularly.",
+      "isKey": true
+    },
+    {
+      "number": 6,
+      "word": "improve",
+      "type": "verb",
+      "meaning": "cải thiện",
+      "example": "Sport can improve your health.",
+      "isKey": true
+    },
+    {
+      "number": 7,
+      "word": "afford",
+      "type": "verb",
+      "meaning": "có đủ khả năng chi trả (tiền, thời gian)",
+      "example": "Not everyone can afford expensive equipment.",
+      "isKey": true
+    },
+    {
+      "number": 8,
+      "word": "encourage",
+      "type": "verb",
+      "meaning": "khuyến khích, động viên",
+      "example": "Teachers encourage students to join clubs.",
+      "isKey": true
+    },
+    {
+      "number": 9,
+      "word": "leisure",
+      "type": "noun",
+      "meaning": "thời gian rảnh, sự giải trí",
+      "example": "Reading is my favourite leisure activity.",
+      "isKey": false
+    },
+    {
+      "number": 10,
+      "word": "compulsory",
+      "type": "adjective",
+      "meaning": "bắt buộc",
+      "example": "PE is compulsory at my school.",
+      "isKey": false
+    },
+    {
+      "number": 11,
+      "word": "optional",
+      "type": "adjective",
+      "meaning": "tùy chọn, không bắt buộc",
+      "example": "The music class is optional.",
+      "isKey": false
+    },
+    {
+      "number": 12,
+      "word": "equipment",
+      "type": "noun (uncountable)",
+      "meaning": "thiết bị, dụng cụ",
+      "example": "The club provides all the equipment.",
+      "isKey": false
+    },
+    {
+      "number": 13,
+      "word": "fee",
+      "type": "noun",
+      "meaning": "phí",
+      "example": "There is a small fee to join.",
+      "isKey": false
+    },
+    {
+      "number": 14,
+      "word": "membership",
+      "type": "noun",
+      "meaning": "tư cách thành viên; phí thành viên",
+      "example": "A gym membership costs a lot.",
+      "isKey": false
+    },
+    {
+      "number": 15,
+      "word": "participant",
+      "type": "noun",
+      "meaning": "người tham gia",
+      "example": "Each participant received a certificate.",
+      "isKey": false
+    },
+    {
+      "number": 16,
+      "word": "survey",
+      "type": "noun / verb",
+      "meaning": "cuộc khảo sát; khảo sát",
+      "example": "A survey showed most students prefer sports.",
+      "isKey": false
+    },
+    {
+      "number": 17,
+      "word": "evidence",
+      "type": "noun (uncountable)",
+      "meaning": "bằng chứng",
+      "example": "There is evidence that exercise reduces stress.",
+      "isKey": false
+    },
+    {
+      "number": 18,
+      "word": "precious",
+      "type": "adjective",
+      "meaning": "quý giá",
+      "example": "Free time is precious for students.",
+      "isKey": false
+    },
+    {
+      "number": 19,
+      "word": "confidence",
+      "type": "noun",
+      "meaning": "sự tự tin",
+      "example": "Public speaking builds confidence.",
+      "isKey": false
+    },
+    {
+      "number": 20,
+      "word": "voluntary",
+      "type": "adjective",
+      "meaning": "tự nguyện",
+      "example": "She does voluntary work at a shelter.",
+      "isKey": false
+    }
+  ]
+}

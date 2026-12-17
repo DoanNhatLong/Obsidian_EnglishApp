@@ -1,0 +1,11 @@
+{
+  "units": [
+    {
+      "unit": 2,
+      "topic": "extracurricular activities",
+      "skills": {
+        "vocabulary": "unit-2-vocabulary.json"
+      }
+    }
+  ]
+}
