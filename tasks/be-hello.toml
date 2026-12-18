@@ -1,0 +1,15 @@
+title = "English app BE: hello endpoint at root"
+request = "Add GET / that returns a hello text so opening the server in a browser shows it works"
+output = "`D:/0 CS/english-app/server/Features/Hello/HelloEndpoint.cs`"
+
+[[steps]]
+ai = "groq"
+task = "HelloEndpoint.cs"
+save = "D:/0 CS/english-app/server/Features/Hello/HelloEndpoint.cs"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules - BE.md",
+  "D:/0 CS/english-app/server/Features/Level2/GetRoundEndpoint.cs",
+]
+prompt = '''
+Write a FastEndpoints endpoint class HelloEndpoint (namespace Server.Features.Hello) for GET / with AllowAnonymous. It responds 200 with the plain text "Hello from the English app server." using SendStringAsync (content type text/plain). No database access, no request or response types. Follow the style of the example endpoint. Output only the code.
+'''
