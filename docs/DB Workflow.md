@@ -16,6 +16,12 @@ Cách làm việc với **database** (`init.sql`, `docker-compose.yml`, containe
 
 Nếu thay đổi cấu trúc bảng làm hỏng endpoint backend, báo người dùng và xử lý endpoint theo `AI Workflow - BE.md`.
 
+## Nạp nội dung từ vault
+`init.sql` chỉ tạo cấu trúc. Nội dung Level 2 nằm trong vault và được nạp bằng:
+1. `node scripts/seed-level2.mjs` (kiểm tra vault, tạo `db/seed-level2.sql`, sai thì không ghi file).
+2. Nạp vào container: `kiri exec -i english_mysql sh -c 'mysql -uroot -p"$MYSQL_ROOT_PASSWORD" --default-character-set=utf8mb4' < db/seed-level2.sql`.
+Chạy lại bao nhiêu lần cũng được (xóa rồi nạp lại câu của unit đó trong một giao dịch), nhưng `Id` của câu thay đổi mỗi lần.
+
 ## Quy ước schema (theo `project_ticket`)
 - MySQL 8, InnoDB, `utf8mb4` / `utf8mb4_unicode_ci`.
 - Tên bảng và cột PascalCase, khóa chính `Id INT AUTO_INCREMENT`, khóa ngoại đặt tên `FK_<Bang>_<Ten>`, unique `UQ_...`, check `CK_...`.

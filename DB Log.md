@@ -12,3 +12,10 @@ Nhật ký thay đổi database, cũ nhất ở trên. Claude tự làm và tự
 - **Vì sao:** Level 2 lấy ngẫu nhiên 10 câu qua API nên nội dung chuyển từ JSON sang DB.
 - **Đã thử:** MySQL 8.4.7 tạm (chạy 2 lần, mỗi ràng buộc từ chối đúng, cascade) rồi container MySQL 8.0.46 (nạp lần đầu, khởi động lại 2 lần, dữ liệu còn).
 - **Áp lên `english_mysql`:** có (khởi tạo lần đầu, volume mới).
+
+## 2026-12-18 - Nạp 100 câu Level 2 của Unit 2 vào `english_app`
+
+- **Thay đổi:** thêm `db/seed-level2.sql` (sinh bởi `scripts/seed-level2.mjs` từ vault: `INSERT IGNORE` 20 từ, xóa rồi nạp lại câu của unit trong một giao dịch). Bỏ dữ liệu mẫu (20 từ và 5 câu) khỏi `init.sql`, vì seed là nguồn dữ liệu duy nhất.
+- **Vì sao:** `GET round` đọc từ DB; với 5 câu mẫu chỉ ra 1 câu mỗi lượt.
+- **Đã thử:** MySQL tạm (init rồi seed: 0 dòng rồi 20 từ, 100 câu) và container thật (nạp 2 lần: vẫn 20 từ, 100 câu, mỗi từ đúng 5 câu). `GET round` trả 10 câu khác nhau mỗi lượt.
+- **Áp lên `english_mysql`:** có (người dùng đồng ý làm phần B). Dữ liệu cũ bị thay: 5 câu mẫu `compulsory` (cùng nội dung đã nằm trong 100 câu mới).

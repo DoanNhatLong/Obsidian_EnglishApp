@@ -272,3 +272,13 @@ Groq gặp HTTP 429 ở 2 bước, tự thử lại thành công.
 - Bước review của Gemini không ổn định khi prompt dài nhiều mục: chia thành các mục ngắn hoặc dùng OpenRouter làm người rà chính.
 - Kiểm tra trong Chrome thật cần: màn hình đủ cao, chờ hiệu ứng chuyển xong trước khi đo style.
 - Kéo thả có sẵn của trình duyệt cần kiểm tra thêm trên cảm ứng nếu app dùng trên điện thoại.
+
+## 2026-12-18 - Script nạp Level 2 từ vault ra SQL (`scripts/seed-level2.mjs`)
+
+OpenRouter viết script (305 dòng), một vòng sửa. Không dùng Gemini rà (Claude tự thử 8 trường hợp lỗi trên vault tạm). Việc nạp vào `english_mysql` và sửa `init.sql` là phần DB do Claude tự làm.
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| OpenRouter | Viết script đọc vault, kiểm tra, tạo `db/seed-level2.sql` | Lỗi logic: `parseTable` bỏ dòng tiêu đề nhưng hàm gọi lại coi dòng dữ liệu đầu là tiêu đề, nên vault đúng cũng bị báo sai (đã gửi lại, sửa 3 dòng). Còn lại: chỉ báo lỗi đầu tiên của mỗi unit (đề bài yêu cầu gom hết), tiền tố "Unit 2: Unit 2:" bị lặp, lỗi thiếu note Vocabulary báo nhầm thành "Word not in vocabulary" | 7.0/10 |
+| Claude | Giao việc, thử 8 trường hợp lỗi, nạp DB hai lần (vẫn 100 câu), thử luồng init rồi seed trên DB tạm | Không để ý đề bài "gom hết lỗi" chưa được kiểm tra | 8.0/10 |
+| Cả tác vụ | Seed đúng 20 từ, 100 câu, chạy lại không nhân đôi; round trả đủ 10 câu | | 7.4/10 |

@@ -1,0 +1,19 @@
+title = "English app: fix header check in seed-level2.mjs"
+request = "The Level 2 header check reads the first data row as the header"
+output = "`D:/0 CS/english-app/scripts/seed-level2.mjs`"
+
+[[steps]]
+ai = "openrouter"
+task = "Fix header handling"
+save = "D:/0 CS/english-app/scripts/seed-level2.mjs"
+inputs = [
+  "D:/0 CS/english-app/scripts/seed-level2.mjs",
+]
+prompt = '''
+Fix one bug in this script and change nothing else.
+
+Bug: parseTable() finds the header line (headerIdx), skips the separator row and then returns only the data rows. But parseLevel2Exercises() does `const header = rows[0]` and `const dataRows = rows.slice(1)`, so it treats the FIRST DATA ROW as the header and drops it. On a correct vault this reports: Level 2 table header must be exactly "# | Word | Sentence", and a table with a wrong header is never detected.
+
+Fix: make parseTable() also return the header cells (splitRow of lines[headerIdx]) as a `header` field, and in parseLevel2Exercises() use that `header` for the check and use ALL returned rows as dataRows (no slice). Row numbers in error messages must stay 1-based over the data rows.
+Output only the complete corrected file.
+'''
