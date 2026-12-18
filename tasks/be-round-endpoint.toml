@@ -1,0 +1,97 @@
+title = "English app BE: GET round endpoint (Level 2)"
+request = "Server in server/ (.NET 8, FastEndpoints) with GET /api/units/{unit}/level2/round returning 20 shuffled words and up to 10 random sentences, plus integration tests"
+output = "`D:/0 CS/english-app/server/Program.cs`, `server/Features/Level2/GetRoundEndpoint.cs`, `server.tests/RoundEndpointTests.cs`"
+
+[[steps]]
+ai = "openrouter"
+task = "Program.cs"
+save = "D:/0 CS/english-app/server/Program.cs"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules - BE.md",
+  "D:/0 CS/english-app/server/Server.csproj",
+]
+prompt = '''
+Write server/Program.cs for the .NET 8 web project in Server.csproj (FastEndpoints, MySqlConnector, Dapper, DotNetEnv are already referenced).
+
+Requirements:
+- Load the .env file with DotNetEnv using Env.TraversePath().Load() (the file sits in the parent folder of server/).
+- Read MYSQL_ROOT_PASSWORD (required), MYSQL_DATABASE (default "english_app") and MYSQL_PORT (default "3307") from environment variables. If the password is missing, throw an InvalidOperationException with a clear message at startup.
+- Build the connection string with MySqlConnectionStringBuilder: Server 127.0.0.1, the port, UserID root, the password, the database.
+- Register one singleton MySqlDataSource created from that connection string.
+- AddFastEndpoints() and UseFastEndpoints(). Do not use Swagger or any other package.
+- Listen on http://127.0.0.1:5080 (builder.WebHost.UseUrls).
+- Add at the end of the file: public partial class Program { } so tests can use WebApplicationFactory<Program>.
+- Keep it short. Output only the code.
+'''
+
+[[steps]]
+ai = "openrouter"
+task = "GetRoundEndpoint.cs"
+save = "D:/0 CS/english-app/server/Features/Level2/GetRoundEndpoint.cs"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules - BE.md",
+  "D:/0 CS/english-app/init.sql",
+  "D:/0 CS/english-app/server/Program.cs",
+]
+prompt = '''
+Write server/Features/Level2/GetRoundEndpoint.cs: a FastEndpoints endpoint for GET /api/units/{unit}/level2/round (AllowAnonymous). Use namespace Server.Features.Level2.
+
+Behaviour:
+1. The route value unit must be an integer from 1 to 255. Otherwise respond 400 with a JSON body { "error": "<short message>" }. A non-integer route value must also end in a 400 (FastEndpoints binding failure is fine).
+2. Query the database with Dapper through the injected MySqlDataSource (parameters only, table names exactly as in init.sql).
+3. If the unit has no rows in Words, respond 404 with { "error": "..." }.
+4. Response body (200): { "words": [string x all words of the unit, shuffled], "questions": [ { "id": int, "number": int, "sentence": string } ] }.
+   - words: all Word values of the unit, in random order (shuffle in C#).
+   - questions: up to 10. Pick up to 10 random words of that unit that have at least one sentence, and for each picked word one random sentence. Use exactly this SQL (it is tested):
+     SELECT s.Id, s.Sentence FROM (SELECT w.Id FROM Words w WHERE w.Unit = @unit AND EXISTS (SELECT 1 FROM Level2Sentences x WHERE x.WordId = w.Id) ORDER BY RAND() LIMIT 10) w JOIN Level2Sentences s ON s.Id = (SELECT y.Id FROM Level2Sentences y WHERE y.WordId = w.Id ORDER BY RAND() LIMIT 1);
+   - Shuffle the questions in C#, then set number = 1..n in that order.
+   - NEVER include the answer word, WordId or anything that reveals the answer in the response.
+5. If the database call throws MySqlException, respond 500 with { "error": "Database error." } and do not leak details.
+- Use request and response record/class types defined in the same file.
+- Keep it short. Output only the code.
+'''
+
+[[steps]]
+ai = "openrouter"
+task = "RoundEndpointTests.cs"
+save = "D:/0 CS/english-app/server.tests/RoundEndpointTests.cs"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules - BE.md",
+  "D:/0 CS/english-app/server/Program.cs",
+  "D:/0 CS/english-app/server/Features/Level2/GetRoundEndpoint.cs",
+  "D:/0 CS/english-app/server.tests/Server.Tests.csproj",
+]
+prompt = '''
+Write server.tests/RoundEndpointTests.cs: xUnit integration tests for GET /api/units/{unit}/level2/round using WebApplicationFactory<Program> (IClassFixture). They run against the real MySQL container from .env, which holds unit 2 with 20 words and at least 1 sentence (the database may hold anywhere from 1 to 100 sentences, so do not assert an exact number of questions). Add a one-line comment that the database container must be running.
+
+Tests (parse the JSON with System.Text.Json.JsonDocument):
+1. Unit 2 returns 200; "words" has exactly 20 distinct strings; "questions" has between 1 and 10 items.
+2. Every question has numeric id and number, number values are exactly 1..n in order, and each sentence contains "___" exactly once.
+3. Each question object has exactly the properties id, number, sentence (no other property, so no answer leaks).
+4. Two calls return the words in an order that can differ: call up to 10 times and assert at least one call returns a different words order than the first (this proves shuffling).
+5. Unit 0 returns 400. Unit 256 returns 400. Unit 99 returns 404. Unit "abc" returns 400.
+- Keep it short. Output only the code.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "Review endpoint and tests"
+save = "D:/0 CS/english-app/tasks/be-round-endpoint-review.md"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules - BE.md",
+  "D:/0 CS/english-app/init.sql",
+  "D:/0 CS/english-app/server/Program.cs",
+  "D:/0 CS/english-app/server/Features/Level2/GetRoundEndpoint.cs",
+  "D:/0 CS/english-app/server.tests/RoundEndpointTests.cs",
+]
+prompt = '''
+Review these four files against Code Rules - BE.md. Check each item below one by one and answer each with PASS or FAIL plus one sentence of evidence (quote the line):
+1. No password, host or user is hardcoded.
+2. All SQL uses parameters and table names match init.sql exactly (Words, Level2Sentences).
+3. The response never contains the answer, WordId or the word of a question.
+4. unit is validated 1..255 (400), unknown unit gives 404, MySqlException gives 500 without leaking details.
+5. The SQL in the endpoint picks at most 10 words and 1 random sentence per word.
+6. Program.cs ends with the public partial class Program declaration and uses only the allowed packages.
+7. Each test asserts what its name says (list any test that could pass even when the code is wrong).
+Then list real bugs only, ordered by severity. Do not suggest extra features.
+'''

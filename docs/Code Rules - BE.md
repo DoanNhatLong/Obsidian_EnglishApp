@@ -11,7 +11,7 @@ Rules for every AI that writes or reviews code in `server/`. Output only code un
 ## Database
 - The schema is `init.sql` (tables `Words`, `Level2Sentences`, PascalCase). Use exactly those names: the server is case sensitive.
 - Plain SQL with Dapper and parameters. Never build SQL by joining strings with user input.
-- Read the connection settings from environment variables (`MYSQL_ROOT_PASSWORD`, `MYSQL_DATABASE`, `MYSQL_PORT`) loaded from `.env`. Never write a host, user or password in code.
+- Read the connection settings from environment variables (`MYSQL_ROOT_PASSWORD`, `MYSQL_DATABASE`, `MYSQL_PORT`) loaded from `.env`. Never write a password in code. The host (127.0.0.1) and user (root) are fixed local defaults for this practice database and may appear in code.
 - Never change the schema from the server. Schema changes belong to `init.sql`.
 
 ## Endpoints

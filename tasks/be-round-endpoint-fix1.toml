@@ -1,0 +1,40 @@
+title = "English app BE: fix response shapes of GET round"
+request = "Error responses must be { error } only and success responses must have no error property"
+output = "`D:/0 CS/english-app/server/Features/Level2/GetRoundEndpoint.cs`, `server.tests/RoundEndpointTests.cs`"
+
+[[steps]]
+ai = "openrouter"
+task = "Fix response shapes"
+save = "D:/0 CS/english-app/server/Features/Level2/GetRoundEndpoint.cs"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules - BE.md",
+  "D:/0 CS/english-app/server/Features/Level2/GetRoundEndpoint.cs",
+]
+prompt = '''
+Fix this FastEndpoints file. Keep everything else as it is (routes, SQL, validation, shuffling, 404 and 500 logic).
+
+Bugs seen when calling the real server with curl:
+1. Error responses (400, 404, 500) currently return {"words":[],"questions":[],"error":"..."}. They must return exactly {"error":"..."} and nothing else.
+2. A 200 response currently contains "error":null. It must contain only "words" and "questions".
+3. Compiler warning CS0108: the nested type named Response hides the inherited Response member of Endpoint<,>. Rename the nested success type to RoundResponse (and Question stays nested in it).
+
+How: make RoundResponse hold only Words and Questions. Add a small record ErrorResponse(string Error). Send errors with the status code and the ErrorResponse object using the FastEndpoints API that can send an object of another type (for example SendResultAsync(Results.Json(new ErrorResponse(...), statusCode: 400)) or HttpContext.Response.SendAsync). Endpoint<Request, RoundResponse> stays the base class.
+Output only the complete corrected file.
+'''
+
+[[steps]]
+ai = "openrouter"
+task = "Update tests for the new shapes"
+save = "D:/0 CS/english-app/server.tests/RoundEndpointTests.cs"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules - BE.md",
+  "D:/0 CS/english-app/server/Features/Level2/GetRoundEndpoint.cs",
+  "D:/0 CS/english-app/server.tests/RoundEndpointTests.cs",
+]
+prompt = '''
+Update this xUnit test file for the corrected endpoint. Keep the existing tests. Make these changes:
+1. The 200 response object must have exactly the properties "words" and "questions" (no "error" property).
+2. For unit 0, unit 256 and unit 99, the response body must have exactly one property named "error" (a non-empty string) and no "words" or "questions".
+3. Keep the "abc" test as a 400 status check only (its body comes from FastEndpoints).
+Output only the complete corrected file.
+'''

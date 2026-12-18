@@ -3,3 +3,14 @@
 Đánh giá các AI khi làm backend (`server/`). Cách ghi và thang điểm giống `AI Evaluation.md`: mỗi lần giao việc thêm một mục ở cuối, nêu mỗi AI làm gì, lỗi gì, Claude sửa gì, điểm theo thang 10 (một chữ số thập phân) cho từng AI, Claude và cả tác vụ. Số liệu thời gian và token lấy từ `AI Log - BE.md`.
 
 ---
+
+## 2026-12-18 - Endpoint `GET /api/units/{unit}/level2/round` (server/, .NET 8 + FastEndpoints)
+
+Mức đầy đủ: 3 file viết bằng OpenRouter, rà bằng Gemini, một vòng sửa. Kiểm tra bằng `dotnet build`, `dotnet test` (6 test, DB thật), `curl` vào server thật (200, 400, 404, 500 khi tắt DB).
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| OpenRouter | `Program.cs`, `GetRoundEndpoint.cs`, `RoundEndpointTests.cs`; sau đó sửa lại hình dạng phản hồi | Lần đầu: thuộc tính `[FromRoute]` không tồn tại trong FastEndpoints (không build được, Claude xóa 2 dòng). Phản hồi lỗi kèm `words: []` và `questions: []`, phản hồi 200 kèm `"error": null`, cảnh báo CS0108. Sau vòng sửa: không còn lỗi, còn 1 cảnh báo xUnit2013 (không ảnh hưởng) | 7.8/10 |
+| Gemini | Rà 7 mục theo `Code Rules - BE.md` | Báo PASS 7/7 nhưng bỏ sót lỗi hình dạng phản hồi (đã thấy qua `curl`); nêu một "lỗi" sai (test xáo trộn có thể trùng ngẫu nhiên, thực tế xác suất không đáng kể). Bỏ qua host và user viết cứng dù quy tắc lúc đó cấm | 5.0/10 |
+| Claude | Viết quy tắc, khung project, task, chạy `curl` và thử tắt DB, gửi lỗi lại | Quy tắc tự mâu thuẫn (cấm host/user trong code nhưng prompt bắt dùng), đã sửa quy tắc | 7.5/10 |
+| Cả tác vụ | Endpoint đúng yêu cầu, có test | | 7.7/10 |
