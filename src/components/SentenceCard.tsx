@@ -5,7 +5,6 @@ type Props = {
   number: number;
   sentence: string;
   placed: string | null;
-  colorIndex: number | null;
   result: "correct" | "wrong" | null;
   answer: string;
   onBlankClick: () => void;
@@ -16,7 +15,6 @@ export default function SentenceCard({
   number,
   sentence,
   placed,
-  colorIndex,
   result,
   answer,
   onBlankClick,
@@ -40,7 +38,11 @@ export default function SentenceCard({
     }
   };
 
-  const handleDragLeave = () => {
+  const handleDragLeave = (event: React.DragEvent<HTMLLIElement>) => {
+    const related = event.relatedTarget as Node | null;
+    if (related && event.currentTarget.contains(related)) {
+      return;
+    }
     setIsOver(false);
   };
 
@@ -66,7 +68,7 @@ export default function SentenceCard({
       {before}
       <button
         type="button"
-        className={`blank${placed ? " is-filled" : ""}${colorIndex !== null ? ` word-color-${colorIndex}` : ""}`}
+        className={`blank${placed ? " is-filled" : ""}`}
         onClick={onBlankClick}
         aria-label={ariaLabel}
       >

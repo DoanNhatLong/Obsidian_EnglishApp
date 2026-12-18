@@ -1,0 +1,39 @@
+title = "English app: one colour for word cards, prominent Level 2 button"
+request = "All word bank cards use one colour. The Go to Level 2 button is prominent and on the right. Also fix the dragleave flicker."
+output = "`D:/0 CS/english-app/src/components/`"
+
+[[steps]]
+ai = "groq"
+task = "WordBank single colour"
+save = "D:/0 CS/english-app/src/components/WordBank.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/exercise-spec-v2.md", "D:/0 CS/english-app/src/components/WordBank.tsx"]
+prompt = '''
+CHANGE REQUEST (it overrides the 'Word colours' section of exercise-spec-v2.md): all word cards now share ONE colour. The per-word colours are removed completely: there is no colorIndexes, no colorIndex and no word-color-N class anywhere any more. Delete that code instead of leaving it unused. Everything else keeps working as it does now. Update the attached src/components/WordBank.tsx (current version): remove the colorIndexes prop, the colour lookup and the word-color class. Keep draggable, onDragStart, used, selected and aria-pressed exactly as they are. The file lives in src/components/, so imports of data start with ../data/ and of sibling components with ./ , each with the explicit .ts or .tsx extension. Keep every import that is still needed and the default export. Output only the complete code of the file.
+'''
+
+[[steps]]
+ai = "openrouter"
+task = "SentenceCard single colour and dragleave fix"
+save = "D:/0 CS/english-app/src/components/SentenceCard.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/exercise-spec-v2.md", "D:/0 CS/english-app/src/components/SentenceCard.tsx"]
+prompt = '''
+CHANGE REQUEST (it overrides the 'Word colours' section of exercise-spec-v2.md): all word cards now share ONE colour. The per-word colours are removed completely: there is no colorIndexes, no colorIndex and no word-color-N class anywhere any more. Delete that code instead of leaving it unused. Everything else keeps working as it does now. Update the attached src/components/SentenceCard.tsx (current version): remove the colorIndex prop and the word-color class on the blank (a filled blank is still marked by the is-filled class). Also fix a real bug: handleDragLeave sets isOver to false every time the pointer moves from the li onto a child (the blank button), because dragleave bubbles, so the highlight flickers. Fix it in handleDragLeave: if event.relatedTarget is a Node contained in event.currentTarget, return without changing state; otherwise set isOver to false. Type the parameter as React.DragEvent<HTMLLIElement> exactly as handleDragOver does. The file lives in src/components/, so imports of data start with ../data/ and of sibling components with ./ , each with the explicit .ts or .tsx extension. Keep every import that is still needed and the default export. Output only the complete code of the file.
+'''
+
+[[steps]]
+ai = "groq"
+task = "FillBlankExercise single colour"
+save = "D:/0 CS/english-app/src/components/FillBlankExercise.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/exercise-spec-v2.md", "D:/0 CS/english-app/src/components/FillBlankExercise.tsx", "D:/0 CS/english-app/src/components/WordBank.tsx", "D:/0 CS/english-app/src/components/SentenceCard.tsx"]
+prompt = '''
+CHANGE REQUEST (it overrides the 'Word colours' section of exercise-spec-v2.md): all word cards now share ONE colour. The per-word colours are removed completely: there is no colorIndexes, no colorIndex and no word-color-N class anywhere any more. Delete that code instead of leaving it unused. Everything else keeps working as it does now. Update the attached src/components/FillBlankExercise.tsx (current version): delete the colorIndexes object and stop passing colorIndexes to WordBank and colorIndex to SentenceCard. The attached WordBank.tsx and SentenceCard.tsx are the NEW props (check them): they no longer have those props. Change nothing else. The file lives in src/components/, so imports of data start with ../data/ and of sibling components with ./ , each with the explicit .ts or .tsx extension. Keep every import that is still needed and the default export. Output only the complete code of the file.
+'''
+
+[[steps]]
+ai = "openrouter"
+task = "stylesheet: one colour and Level 2 button"
+save = "D:/0 CS/english-app/src/components/FillBlankExercise.css"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/tasks/exercise-spec-v2.md", "D:/0 CS/english-app/src/components/FillBlankExercise.css", "D:/0 CS/english-app/src/components/WordBank.tsx", "D:/0 CS/english-app/src/components/SentenceCard.tsx", "D:/0 CS/english-app/src/components/FillBlankExercise.tsx"]
+prompt = '''
+CHANGE REQUEST (it overrides the 'Word colours' section of exercise-spec-v2.md): all word cards now share ONE colour. The per-word colours are removed completely: there is no colorIndexes, no colorIndex and no word-color-N class anywhere any more. Delete that code instead of leaving it unused. Everything else keeps working as it does now. Update the attached src/components/FillBlankExercise.css (current version). 1) Delete every word-color-N rule and every use of --word-color. 2) All word cards: background var(--practice-accent), text #1a1109. Selected card: background var(--practice-text), text #1a1109, plus a 3px solid var(--focus) ring (box-shadow 0 0 0 3px var(--focus)). Used card: transparent background, 2px solid var(--practice-accent) border, text var(--practice-accent), text-decoration line-through, no opacity reduction. A filled blank (.blank.is-filled): background var(--practice-accent), text #1a1109, solid border. 3) The Go to Level 2 button (.next-level-button) must stand out and sit on the RIGHT: display block, margin-left auto, margin-top 1.5rem, width auto. Enabled: background #4ade80, text #0b1020, font-size 1.125rem, font-weight 700, padding 0.9rem 1.75rem, border radius 0.5rem, a soft green glow (box-shadow 0 0 0 3px rgba(74,222,128,0.35)), and an arrow after the label via .next-level-button::after { content: ' \2192' }. Disabled: transparent background, 2px dashed var(--border) border, text var(--muted), cursor not-allowed, no glow, same size and position. The hint .next-level-hint is right-aligned (text-align right). On a 360px wide screen the button must still fit without horizontal page scroll. Keep a visible :focus-visible outline on it. Motion stays inside prefers-reduced-motion: no-preference. Keep every other existing rule that still applies. Output only the complete CSS.
+'''

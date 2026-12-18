@@ -19,11 +19,6 @@ export default function FillBlankExercise({ instruction, items, onNextLevel }: F
   const [selected, setSelected] = useState<string | null>(null);
   const [checked, setChecked] = useState(false);
 
-  const colorIndexes: Record<string, number> = {};
-  items.forEach((item, index) => {
-    colorIndexes[item.answer] = index;
-  });
-
   const usedWords = placements.filter((p): p is string => p !== null);
 
   const handleWordSelect = (word: string) => {
@@ -67,7 +62,7 @@ export default function FillBlankExercise({ instruction, items, onNextLevel }: F
     <div className="exercise">
       <p className="exercise-instruction">{instruction}</p>
       <p className="drag-hint">{TEXT.dragHint}</p>
-      <WordBank words={words} usedWords={usedWords} selected={selected} colorIndexes={colorIndexes} onSelect={handleWordSelect} />
+      <WordBank words={words} usedWords={usedWords} selected={selected} onSelect={handleWordSelect} />
       <h3>{TEXT.sentencesHeading}</h3>
       <ol className="sentence-list">
         {items.map((item, index) => (
@@ -76,7 +71,6 @@ export default function FillBlankExercise({ instruction, items, onNextLevel }: F
             number={item.number}
             sentence={item.sentence}
             placed={placements[index]}
-            colorIndex={placements[index] === null ? null : colorIndexes[placements[index]]}
             result={graded ? graded.results[index] : null}
             answer={item.answer}
             onBlankClick={() => handleBlankClick(index)}

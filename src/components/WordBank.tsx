@@ -4,7 +4,6 @@ interface WordBankProps {
   words: string[];
   usedWords: string[];
   selected: string | null;
-  colorIndexes: Record<string, number>;
   onSelect: (word: string) => void;
 }
 
@@ -12,7 +11,6 @@ export default function WordBank({
   words,
   usedWords,
   selected,
-  colorIndexes,
   onSelect,
 }: WordBankProps) {
   return (
@@ -22,11 +20,8 @@ export default function WordBank({
         {words.map((word) => {
           const isUsed = usedWords.includes(word);
           const isSelected = selected === word;
-          const colorIndex = colorIndexes[word];
-          const colorClass = typeof colorIndex === "number" ? `word-color-${colorIndex}` : "";
           const classNames = [
             "word-card",
-            colorClass,
             isUsed ? "is-used" : "",
             isSelected ? "is-selected" : "",
           ]

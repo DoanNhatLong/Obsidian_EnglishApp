@@ -34,38 +34,28 @@
   margin: 0;
 }
 
-/* word colour utilities --------------------------------------------------- */
-.word-color-0 { --word-color: #818cf8; }
-.word-color-1 { --word-color: #38bdf8; }
-.word-color-2 { --word-color: #34d399; }
-.word-color-3 { --word-color: #a3e635; }
-.word-color-4 { --word-color: #fbbf24; }
-.word-color-5 { --word-color: #fb923c; }
-.word-color-6 { --word-color: #f472b6; }
-.word-color-7 { --word-color: #c084fc; }
-
 /* word cards (buttons) ---------------------------------------------------- */
 .word-card {
   min-height: 2.75rem;
   padding: 0 0.75rem;
-  background: var(--word-color, var(--practice-surface));
-  color: #1a1109;
+  background: var(--skill-vocabulary);
+  color: #0b1020;
   border: 1px solid var(--border);
   border-radius: 0.375rem;
   cursor: grab;
 }
 
 .word-card.is-selected {
-  background: var(--practice-accent);
+  background: var(--practice-text);
   color: #1a1109;
+  box-shadow: 0 0 0 3px var(--focus);
 }
 
 .word-card.is-used {
   background: transparent;
-  border: 2px solid var(--word-color);
-  color: var(--word-color);
+  border: 2px solid var(--skill-vocabulary);
+  color: var(--skill-vocabulary);
   text-decoration: line-through;
-  opacity: 1;
   cursor: default;
 }
 
@@ -147,8 +137,9 @@
 
 .blank.is-filled {
   border-style: solid;
-  background: var(--word-color, var(--practice-surface));
-  color: #1a1109;
+  border-color: var(--skill-vocabulary);
+  background: var(--skill-vocabulary);
+  color: #0b1020;
 }
 
 /* actions (check / reset / next) ----------------------------------------- */
@@ -160,8 +151,7 @@
 }
 
 .check-button,
-.reset-button,
-.next-level-button {
+.reset-button {
   min-height: 2.75rem;
   padding: 0 1rem;
   border: none;
@@ -171,8 +161,7 @@
   cursor: pointer;
 }
 
-.check-button:disabled,
-.next-level-button:disabled {
+.check-button:disabled {
   background: var(--surface);
   color: var(--muted);
   cursor: not-allowed;
@@ -199,21 +188,39 @@
 
 /* next level button & hint */
 .next-level-button {
-  margin-top: 0.75rem;
-  background: var(--practice-accent);
-  color: #1a1109;
+  display: block;
+  margin-left: auto;
+  margin-top: 1.5rem;
+  width: auto;
+  min-height: 2.75rem;
+  padding: 0.9rem 1.75rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: #4ade80;
+  color: #0b1020;
+  font-size: 1.125rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.35);
+}
+
+.next-level-button::after {
+  content: ' \2192';
 }
 
 .next-level-button:disabled {
-  background: var(--surface);
+  background: transparent;
+  border: 2px dashed var(--border);
   color: var(--muted);
   cursor: not-allowed;
+  box-shadow: none;
 }
 
 .next-level-hint {
   margin: 0.25rem 0 0;
   font-size: 0.875rem;
   color: var(--muted);
+  text-align: right;
 }
 
 /* back level button */
@@ -244,6 +251,6 @@
   .next-level-button,
   .back-level-button {
     transition: background 0.15s ease, border-color 0.15s ease,
-                color 0.15s ease, opacity 0.15s ease;
+                color 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
   }
 }

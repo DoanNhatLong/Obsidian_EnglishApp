@@ -229,3 +229,46 @@ Groq gặp HTTP 429 ở 2 bước, tự thử lại thành công.
 - Khi đặc tả danh sách có số thứ tự, chỉ chọn một nơi đánh số (thẻ hoặc `<ol>`).
 - Dùng Playwright thật ngay từ đầu cho giao diện tương tác, thay vì chỉ render phía server. Nó bắt được lỗi đánh số và xác nhận hành vi.
 - Dùng kiểm tra tường minh: không viết điều kiện "hoặc không có gì" trong khẳng định, vì nó cho qua cả khi tính năng không chạy.
+
+---
+
+## 2026-12-17 - Kéo thả, thẻ một màu, nút Go to Level 2
+
+**Yêu cầu:** (1) thẻ từ kéo thả vào ô trống, mỗi từ một màu, (2) nút Go to Level 2 luôn có ở cuối nhưng chỉ bấm được khi đúng cả 8, (3) sau đó đổi ý: tất cả thẻ một màu, nút Level 2 nổi bật và nằm bên phải. Cách kéo A: kéo thả có sẵn của trình duyệt, giữ cách bấm làm dự phòng. Phương án đầy đủ.
+**Kết quả cuối:** đạt. Lint, build sạch ngay lần đầu ở cả hai đợt. 29 kiểm tra trong Chrome thật đều đạt (hai "FAIL" lúc đầu chỉ là đo trong lúc hiệu ứng chuyển, đã đo lại sau khi chờ). Log: PASS.
+
+| Đợt | AI | Việc | Thời gian | Token | Kết quả |
+|---|---|---|---|---|---|
+| 1 | Groq | `WordBank`: kéo, màu theo từ | 3s | 5.958 | Đúng ngay |
+| 1 | OpenRouter | `SentenceCard` (ô nhận thả), `FillBlankExercise`, `ExercisesPage` (state cấp độ), CSS | 16s đến 48s | 6.170 đến 10.436 | Đúng ngay, build sạch |
+| 1 | Gemini | Rà kéo thả | 1s, rồi 32s | 5.328, 6.673 | Lần 1 chỉ trả "PASS", lần 2 bị cắt cụt |
+| 2 | Groq | `WordBank`, `FillBlankExercise`: xóa màu theo từ | 2s, 4s | 2.982, 5.437 | Đúng |
+| 2 | OpenRouter | `SentenceCard` (xóa màu, sửa dragleave), CSS (một màu, nút Level 2 bên phải) | 22s, 36s | 3.588, 7.954 | Đúng |
+
+### Lỗi theo từng bên
+**Groq và OpenRouter: 0 lỗi build.** Cả 9 lần sửa file đều qua lint và build ngay, không có import thừa hay lỗi kiểu.
+
+**Lỗi thật còn sót: 1.** `SentenceCard`: `dragleave` nổi lên từ nút con trong ô, làm hiệu ứng làm sáng ô nhấp nháy khi kéo qua. Gemini xác nhận ở lần trả lời bị cắt. Gộp việc sửa vào đợt 2 và đã kiểm tra bằng sự kiện giả lập.
+
+**Gemini: không dùng được.** Lần 1 trả đúng một chữ "PASS" và bỏ qua 7 mục yêu cầu (1 giây). Lần 2 gửi lại có nhắc lỗi, bị 503 một lần, rồi trả lời bị cắt giữa mục 1. Chỉ có 1 mục (mục 1) có giá trị. Tôi định chuyển bước rà cho OpenRouter theo quy tắc, nhưng người dùng ngắt lệnh đó nên không chạy.
+
+### Claude đã làm
+- Viết `tasks/exercise-spec-v2.md` (kéo thả, màu, nút Level 2) và thêm 6 text vào `siteText.ts`, thêm `key` ở `App.tsx`.
+- Dựng bản preview ở cổng riêng và thử trong Chrome thật bằng Playwright: kéo thả, thả vào ô đã điền bị bỏ qua, thẻ đã dùng không kéo lại được, cách bấm vẫn chạy, nút Level 2 tắt khi sai và mở khi 8/8, màn hình Level 2, vị trí nút (bên phải), độ nổi bật (xanh, 18px, có viền sáng), dragleave giả lập. Tính tương phản 16 cặp màu của bản 8 màu: tất cả từ 5.59:1.
+- Hai bài thử đầu tôi viết ẩu: đo màu đúng lúc hiệu ứng chuyển (2 "FAIL" giả), và màn hình thử 800px cao làm các lần kéo xuống câu 3, 4, 7, 8 không thành. Tôi nhận ra nguyên nhân và chạy lại với màn hình cao và có chờ.
+- Tôi tắt máy chủ preview mình bật sau mỗi lần thử, không đụng vào dev server của người dùng.
+- **Chưa kiểm tra:** kéo thả trên điện thoại hoặc màn hình cảm ứng, Firefox và Safari (nút `draggable` trong Firefox có thể không kéo được), và việc phải cuộn khi kéo xuống các câu thấp ở màn hình 360px (cách bấm là phương án dự phòng).
+
+### Điểm
+| Bên | Điểm | Lý do ngắn |
+|---|---|---|
+| Groq | **8.5/10** | Mọi file đúng ngay, nhanh, không lỗi |
+| OpenRouter | **8.5/10** | Nhận ô thả, CSS, state cấp độ đều chạy ngay, sửa dragleave đúng |
+| Gemini | **3.5/10** | Một chữ "PASS", rồi bị cắt cụt, chỉ 1 mục có ích |
+| Claude | **7.5/10** | Kiểm tra kỹ bằng Chrome thật, nhưng hai bài thử đầu ẩu và không tự bắt lỗi dragleave trước |
+| **Cả tác vụ** | **7.9/10** | Đạt, các AI viết code tốt, phần review bằng Gemini kém |
+
+### Rút ra cho lần sau
+- Bước review của Gemini không ổn định khi prompt dài nhiều mục: chia thành các mục ngắn hoặc dùng OpenRouter làm người rà chính.
+- Kiểm tra trong Chrome thật cần: màn hình đủ cao, chờ hiệu ứng chuyển xong trước khi đo style.
+- Kéo thả có sẵn của trình duyệt cần kiểm tra thêm trên cảm ứng nếu app dùng trên điện thoại.
