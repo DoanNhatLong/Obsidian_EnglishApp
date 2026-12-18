@@ -13,7 +13,7 @@ import time
 import tomllib
 from pathlib import Path
 
-from ai_log import log_calls
+from ai_log import log_calls, set_area
 from ai_providers import PROVIDERS, VAULT, describe_changes, load_env, strip_code_fence
 
 FENCED_BLOCK = re.compile(r"```[\w-]*\n(.*?)\n```", re.DOTALL)
@@ -53,8 +53,10 @@ def call_with_retry(ai: str, env: dict, prompt: str) -> tuple[str, int]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("task", type=Path, help="TOML task file")
+    parser.add_argument("--area", choices=["fe", "be"], default="fe", help="Which log to write: fe or be")
     parser.add_argument("--steps", help="Only run these step numbers, e.g. 3,4")
     args = parser.parse_args()
+    set_area(args.area)
 
     task = tomllib.loads(args.task.read_text(encoding="utf-8"))
     env = load_env(VAULT / ".env")

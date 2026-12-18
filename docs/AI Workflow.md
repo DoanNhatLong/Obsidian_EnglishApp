@@ -2,6 +2,8 @@
 
 Cách Claude điều phối các AI khác trong dự án này. File này dành cho Claude và người dùng, không gửi cho các AI.
 
+**Phạm vi: chỉ frontend (`src/`).** Backend xem `docs/AI Workflow - BE.md`, database xem `docs/DB Workflow.md` (phần DB do Claude tự làm, không gọi AI). Log frontend ghi vào `AI Log.md` và `AI Evaluation.md`.
+
 ## Ai làm gì
 
 | AI | Hợp với việc | Lưu ý từ dự án `learn-dotnet` |

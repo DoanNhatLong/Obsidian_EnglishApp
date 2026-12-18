@@ -3,14 +3,22 @@
 API calls are logged automatically by ai_task.py. After reviewing the result,
 add the final decision to the latest entry:
 
-    python tools/ai_log.py --verdict MINOR --chosen "Gemini review" --edits "Fixed one broken link"
+    python tools/ai_log.py --area be --verdict MINOR --chosen "Gemini review" --edits "Fixed one broken link"
 """
 import argparse
 import sys
 from datetime import datetime
 from pathlib import Path
 
-LOG_FILE = Path(__file__).resolve().parent.parent / "AI Log.md"
+ROOT = Path(__file__).resolve().parent.parent
+LOG_NAMES = {"fe": "AI Log.md", "be": "AI Log - BE.md"}
+LOG_FILE = ROOT / LOG_NAMES["fe"]
+
+
+def set_area(area: str) -> None:
+    """Pick which log file to write: fe (front end, default) or be (back end)."""
+    global LOG_FILE
+    LOG_FILE = ROOT / LOG_NAMES[area]
 HEADER = """---
 type: log
 tags: [ai, log]
@@ -65,10 +73,12 @@ def log_decision(verdict: str, chosen: str, edits: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--area", choices=list(LOG_NAMES), default="fe", help="Which log: fe or be")
     parser.add_argument("--verdict", required=True, choices=["PASS", "MINOR", "FAIL"])
     parser.add_argument("--chosen", required=True, help="Whose version was kept and why")
     parser.add_argument("--edits", default="None", help="What Claude changed afterwards")
     args = parser.parse_args()
+    set_area(args.area)
 
     if not LOG_FILE.exists():
         print("No log entry to add a decision to")
