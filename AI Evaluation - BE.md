@@ -14,3 +14,13 @@ Mức đầy đủ: 3 file viết bằng OpenRouter, rà bằng Gemini, một v�
 | Gemini | Rà 7 mục theo `Code Rules - BE.md` | Báo PASS 7/7 nhưng bỏ sót lỗi hình dạng phản hồi (đã thấy qua `curl`); nêu một "lỗi" sai (test xáo trộn có thể trùng ngẫu nhiên, thực tế xác suất không đáng kể). Bỏ qua host và user viết cứng dù quy tắc lúc đó cấm | 5.0/10 |
 | Claude | Viết quy tắc, khung project, task, chạy `curl` và thử tắt DB, gửi lỗi lại | Quy tắc tự mâu thuẫn (cấm host/user trong code nhưng prompt bắt dùng), đã sửa quy tắc | 7.5/10 |
 | Cả tác vụ | Endpoint đúng yêu cầu, có test | | 7.7/10 |
+
+## 2026-12-18 - `words` của round chỉ gồm 10 từ đáp án (sửa `GetRoundEndpoint`)
+
+Yêu cầu của người dùng: thẻ từ ở Level 2 chỉ là 10 từ tương ứng 10 câu, không còn 20. Một task, hai file, OpenRouter. Kiểm tra bằng 7 test trên bản sao trong thư mục tạm (server đang chạy của người dùng khóa thư mục build), chưa kiểm tra trên server thật.
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| OpenRouter | Đổi SQL để trả cả từ của từng câu, `words` = từ của các câu đã chọn (xáo riêng), kiểm tra tồn tại unit bằng `COUNT(*)`; viết lại test (test mới: lượt chơi ngẫu nhiên, câu không chứa từ đáp án; thay `Assert.Equal` bằng `Assert.Single` ở chỗ cần) | Không có lỗi. Còn 1 cảnh báo xUnit2013 ở chỗ kiểm tra "đúng một thuộc tính" của thân lỗi (cố ý, không sửa) | 9.2/10 |
+| Claude | Giao việc rõ (không gửi từ cùng câu), kiểm tra trên bản sao | Chưa kiểm tra trên server thật | 8.0/10 |
+| Cả tác vụ | | | 8.8/10 |

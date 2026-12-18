@@ -30,10 +30,11 @@ public sealed class RoundEndpointTests : IClassFixture<WebApplicationFactory<Pro
         Assert.False(root.TryGetProperty("error", out _));
 
         var words = root.GetProperty("words").EnumerateArray().Select(x => x.GetString()!).ToList();
-        Assert.Equal(20, words.Count);
-        Assert.Equal(20, words.Distinct().Count());
-
         var questions = root.GetProperty("questions").EnumerateArray().ToList();
+
+        Assert.Equal(words.Count, questions.Count);
+        Assert.Equal(words.Count, words.Distinct().Count());
+
         Assert.InRange(questions.Count, 1, 10);
 
         for (int i = 0; i < questions.Count; i++)
@@ -51,16 +52,38 @@ public sealed class RoundEndpointTests : IClassFixture<WebApplicationFactory<Pro
     }
 
     [Fact]
-    public async Task Shuffling_ChangesWordsOrder()
+    public async Task Rounds_AreRandom()
     {
-        var first = await GetWordsAsync();
+        var firstIds = await GetQuestionIdsAsync();
         var different = false;
         for (int i = 0; i < 10; i++)
         {
-            var next = await GetWordsAsync();
-            if (!first.SequenceEqual(next)) { different = true; break; }
+            var nextIds = await GetQuestionIdsAsync();
+            if (!firstIds.SequenceEqual(nextIds)) { different = true; break; }
         }
         Assert.True(different);
+    }
+
+    [Fact]
+    public async Task Questions_ContainNoWord()
+    {
+        var resp = await _client.GetAsync("/api/units/2/level2/round");
+        Assert.Equal(HttpStatusCode.OK, resp.StatusCode);
+
+        using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
+        var root = doc.RootElement;
+
+        var words = root.GetProperty("words").EnumerateArray().Select(x => x.GetString()!).ToList();
+        var questions = root.GetProperty("questions").EnumerateArray().ToList();
+
+        foreach (var q in questions)
+        {
+            var sentence = q.GetProperty("sentence").GetString()!;
+            foreach (var w in words)
+            {
+                Assert.DoesNotContain(w, sentence);
+            }
+        }
     }
 
     [Theory]
@@ -90,11 +113,14 @@ public sealed class RoundEndpointTests : IClassFixture<WebApplicationFactory<Pro
         Assert.Equal(HttpStatusCode.BadRequest, resp.StatusCode);
     }
 
-    private async Task<List<string>> GetWordsAsync()
+    private async Task<List<int>> GetQuestionIdsAsync()
     {
         var resp = await _client.GetAsync("/api/units/2/level2/round");
         resp.EnsureSuccessStatusCode();
         using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
-        return doc.RootElement.GetProperty("words").EnumerateArray().Select(x => x.GetString()!).ToList();
+        return doc.RootElement.GetProperty("questions")
+            .EnumerateArray()
+            .Select(q => q.GetProperty("id").GetInt32())
+            .ToList();
     }
 }

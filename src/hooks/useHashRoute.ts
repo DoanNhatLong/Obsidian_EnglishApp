@@ -4,7 +4,7 @@ export type Route =
   | { page: "home" }
   | { page: "other"; slug: string }
   | { page: "unit"; unit: number; skill: string }
-  | { page: "exercises"; unit: number; skill: string }
+  | { page: "exercises"; unit: number; skill: string; level: number }
   | { page: "notFound" };
 
 export function parseRoute(hash: string): Route {
@@ -40,10 +40,22 @@ export function parseRoute(hash: string): Route {
     return { page: "unit", unit: unitNumber, skill };
   }
 
+  // Exercises routes
   if (segments.length === 3 && segments[2] === "exercises") {
-    return { page: "exercises", unit: unitNumber, skill };
+    // level 1
+    return { page: "exercises", unit: unitNumber, skill, level: 1 };
   }
 
+  if (
+    segments.length === 4 &&
+    segments[2] === "exercises" &&
+    segments[3] === "level-2"
+  ) {
+    // level 2
+    return { page: "exercises", unit: unitNumber, skill, level: 2 };
+  }
+
+  // Any other case with 4+ segments or wrong 4th segment
   return { page: "notFound" };
 }
 

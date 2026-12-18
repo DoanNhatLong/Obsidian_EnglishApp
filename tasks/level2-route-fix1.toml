@@ -1,0 +1,19 @@
+title = "English app FE: remove duplicated header in ExercisesPage"
+request = "ExercisesPage repeats the same header three times"
+output = "`src/components/ExercisesPage.tsx`"
+
+[[steps]]
+ai = "openrouter"
+task = "Single header"
+save = "D:/0 CS/english-app/src/components/ExercisesPage.tsx"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/src/components/ExercisesPage.tsx",
+]
+prompt = '''
+Refactor this component without changing behaviour or rendered output. Today the <main> with the practice banner header is written three times (Level 2 vocabulary, Level 2 other skills, Level 1). Render ONE <main className="page page--exercises" data-skill={skill}> with ONE header, and choose only the body below the header:
+- level === 2 and skill === "vocabulary": h2 level title (TEXT.levelTwoTitle), <Level2Exercise key={`${unit}-${skill}`} unit={unit} />, then the back button.
+- level === 2 and any other skill: the placeholder div with TEXT.exercisesPlaceholder, then the back button.
+- otherwise (Level 1): exactly the current Level 1 body (level1 data -> h2 + FillBlankExercise, else the placeholder).
+Keep handleBackToLevel1 and the same hash targets. No early returns that repeat markup. Output only the complete file.
+'''

@@ -68,7 +68,7 @@ export const TEXT = {
   levelTwoTitle: "Level 2",
   levelNotReady: "Level 2 is not ready yet.",
   backToLevelOne: "Back to Level 1",
-  level2Instruction: "Fill each blank with the word that fits best. The word bank has more words than blanks, so some words stay unused.",
+  level2Instruction: "Fill each blank with the word that fits best. Each word in the bank is used exactly once.",
   roundLoading: "Loading sentences...",
   roundError: "Cannot reach the server. Start it with dotnet run in the server folder.",
   roundRetry: "Try again",

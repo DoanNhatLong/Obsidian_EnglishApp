@@ -1,0 +1,56 @@
+title = "English app FE: Level 2 gets its own hash route"
+request = "Go to Level 2 changes the URL to .../exercises/level-2 so F5 stays on Level 2"
+output = "`src/hooks/useHashRoute.ts`, `scripts/check-route.mjs`, `src/App.tsx`, `src/components/ExercisesPage.tsx`"
+
+[[steps]]
+ai = "groq"
+task = "useHashRoute.ts level"
+save = "D:/0 CS/english-app/src/hooks/useHashRoute.ts"
+inputs = ["D:/0 CS/english-app/src/hooks/useHashRoute.ts"]
+prompt = '''
+Edit this file. The route variant `{ page: "exercises"; unit: number; skill: string }` gets a new field `level: number`.
+parseRoute rules for the exercises page:
+- 3 segments ending in "exercises" (e.g. unit-2/reading/exercises) -> level 1.
+- 4 segments where the 4th is exactly "level-2" -> level 2.
+- Any other 4th segment or more than 4 segments -> { page: "notFound" } (as before).
+Change nothing else. Output only the complete file.
+'''
+
+[[steps]]
+ai = "groq"
+task = "check-route.mjs"
+save = "D:/0 CS/english-app/scripts/check-route.mjs"
+inputs = ["D:/0 CS/english-app/scripts/check-route.mjs"]
+prompt = '''
+Edit this test script for the new `level` field of the exercises route:
+- The existing case "#/unit-2/reading/exercises" now expects `{ page: "exercises", unit: 2, skill: "reading", level: 1 }`.
+- Add cases: "#/unit-2/vocabulary/exercises/level-2" -> level 2 with skill "vocabulary"; "#/unit-2/vocabulary/exercises/level-2/" (trailing slash) -> the same; "#/unit-2/vocabulary/exercises/level-3" -> { page: "notFound" }; "#/unit-2/vocabulary/exercises/level-2/extra" -> { page: "notFound" }.
+Keep every other case. Output only the complete file.
+'''
+
+[[steps]]
+ai = "groq"
+task = "App.tsx level prop"
+save = "D:/0 CS/english-app/src/App.tsx"
+inputs = ["D:/0 CS/english-app/src/App.tsx"]
+prompt = '''
+Edit this file: the exercises case must also pass `level={route.level}` to ExercisesPage. Keep the same key. Change nothing else. Output only the complete file.
+'''
+
+[[steps]]
+ai = "openrouter"
+task = "ExercisesPage.tsx from route"
+save = "D:/0 CS/english-app/src/components/ExercisesPage.tsx"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/src/components/ExercisesPage.tsx",
+]
+prompt = '''
+Edit this component. The current level now comes from the URL instead of state.
+- Props gain `level: number`. Remove the `level` useState and the unused useState import.
+- Level 1 branch: `onNextLevel` sets `window.location.hash` to `#/unit-${unit}/${skill}/exercises/level-2`.
+- Level 2 branch (level === 2): if skill === "vocabulary" render what it renders now (the level title, Level2Exercise with the same key, then the back button). For any other skill render the existing placeholder paragraph with TEXT.exercisesPlaceholder and the back button.
+- The "Back to Level 1" button onClick sets `window.location.hash` to `#/unit-${unit}/${skill}/exercises`.
+- Anything other than level 2 renders the Level 1 branch exactly as now.
+Change nothing else. Output only the complete file.
+'''

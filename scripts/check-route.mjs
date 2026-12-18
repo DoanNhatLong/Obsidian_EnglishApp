@@ -8,7 +8,15 @@ const tests = [
   ["#/unit-2", { page: "unit", unit: 2, skill: "vocabulary" }],
   ["#/unit-2/reading", { page: "unit", unit: 2, skill: "reading" }],
   ["#/unit-2/reading/", { page: "unit", unit: 2, skill: "reading" }],
-  ["#/unit-2/reading/exercises", { page: "exercises", unit: 2, skill: "reading" }],
+  // Updated expectation: includes default level 1
+  ["#/unit-2/reading/exercises", { page: "exercises", unit: 2, skill: "reading", level: 1 }],
+
+  // New cases for vocabulary exercises with level handling
+  ["#/unit-2/vocabulary/exercises/level-2", { page: "exercises", unit: 2, skill: "vocabulary", level: 2 }],
+  ["#/unit-2/vocabulary/exercises/level-2/", { page: "exercises", unit: 2, skill: "vocabulary", level: 2 }],
+  ["#/unit-2/vocabulary/exercises/level-3", { page: "notFound" }],
+  ["#/unit-2/vocabulary/exercises/level-2/extra", { page: "notFound" }],
+
   ["#/unit-9", { page: "notFound" }],
   ["#/unit-2/music", { page: "notFound" }],
   ["#/unit-2/reading/exercises/extra", { page: "notFound" }],

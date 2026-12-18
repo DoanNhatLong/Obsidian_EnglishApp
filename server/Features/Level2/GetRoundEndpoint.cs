@@ -36,21 +36,20 @@ public sealed class GetRoundEndpoint : Endpoint<GetRoundEndpoint.Request, GetRou
         {
             await using var conn = await _db.OpenConnectionAsync(ct);
 
-            var words = await conn.QueryAsync<string>(
-                "SELECT Word FROM Words WHERE Unit = @unit",
+            var count = await conn.ExecuteScalarAsync<int>(
+                "SELECT COUNT(*) FROM Words WHERE Unit = @unit",
                 new { unit = req.Unit });
 
-            var wordList = words.ToList();
-            if (wordList.Count == 0)
+            if (count == 0)
             {
                 await SendResultAsync(Results.Json(new ErrorResponse("Unit not found."), statusCode: 404));
                 return;
             }
 
-            var questions = await conn.QueryAsync<QuestionRow>(@"
-                SELECT s.Id, s.Sentence
+            var rows = await conn.QueryAsync<QuestionRow>(@"
+                SELECT s.Id, s.Sentence, w.Word
                 FROM (
-                    SELECT w.Id
+                    SELECT w.Id, w.Word
                     FROM Words w
                     WHERE w.Unit = @unit
                       AND EXISTS (SELECT 1 FROM Level2Sentences x WHERE x.WordId = w.Id)
@@ -65,16 +64,24 @@ public sealed class GetRoundEndpoint : Endpoint<GetRoundEndpoint.Request, GetRou
                     LIMIT 1
                 )", new { unit = req.Unit });
 
-            var rng = Random.Shared;
-            wordList.Shuffle(rng);
+            var rowList = rows.ToList();
+            if (rowList.Count == 0)
+            {
+                await SendResultAsync(Results.Json(new ErrorResponse("Unit not found."), statusCode: 404));
+                return;
+            }
 
-            var qList = questions.ToList();
-            qList.Shuffle(rng);
+            var rng = Random.Shared;
+
+            var words = rowList.Select(r => r.Word).Distinct().ToList();
+            words.Shuffle(rng);
+
+            rowList.Shuffle(rng);
 
             var resp = new RoundResponse
             {
-                Words = wordList,
-                Questions = qList.Select((q, i) => new RoundResponse.Question(q.Id, i + 1, q.Sentence)).ToList()
+                Words = words,
+                Questions = rowList.Select((q, i) => new RoundResponse.Question(q.Id, i + 1, q.Sentence)).ToList()
             };
 
             await SendAsync(resp, 200, ct);
@@ -100,7 +107,7 @@ public sealed class GetRoundEndpoint : Endpoint<GetRoundEndpoint.Request, GetRou
 
     public sealed record ErrorResponse(string Error);
 
-    private sealed record QuestionRow(int Id, string Sentence);
+    private sealed record QuestionRow(int Id, string Sentence, string Word);
 }
 
 file static class ListExtensions

@@ -294,3 +294,14 @@ Mức đầy đủ: 6 file do Groq và OpenRouter viết, Gemini rà, một vòn
 | Gemini | Rà 7 mục | 6/7 mục đúng. Báo "FAIL" ở mục chạy đua giữa các request, nhưng sai: `abort()` làm `fetch` bị từ chối nên `.then` của request cũ không chạy (Chrome thật, bấm New round liên tục vẫn ra màn hình nhất quán). Không phát hiện cảnh báo lint hay lỗi màu | 5.5/10 |
 | Claude | Giao việc, tự chọn mặc định cho 3 câu bạn chưa trả lời, kiểm tra bằng Chrome thật, tính tương phản màu | Lỗi thử nghiệm của chính mình (dùng `127.0.0.1` thay vì `localhost` cho preview, đếm lỗi console do mình chặn mạng) | 8.0/10 |
 | Cả tác vụ | Level 2 hoạt động đầy đủ trừ chấm bài | | 7.6/10 |
+
+## 2026-12-18 - Level 2 có địa chỉ riêng (`#/unit-N/<skill>/exercises/level-2`)
+
+Yêu cầu của người dùng: bấm Go to Level 2 đổi địa chỉ, F5 vẫn ở Level 2 và lấy 10 câu mới. 4 file, Groq (3 file nhỏ) và OpenRouter (`ExercisesPage`), một vòng sửa. Kiểm tra bằng lint, build, `check-route` (16 trường hợp) và 13 kiểm tra trong Chrome thật (đổi địa chỉ, F5, nút Back và Forward của trình duyệt, mở thẳng địa chỉ, 360px, địa chỉ sai, không lỗi console). Phần "10 thẻ" cần server mới nên chưa thấy được trong Chrome.
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| Groq | `useHashRoute.ts` (thêm `level`), `check-route.mjs` (thêm 4 trường hợp), `App.tsx` | Không có lỗi | 9.3/10 |
+| OpenRouter | `ExercisesPage.tsx`: lấy level từ route thay vì state | Lần đầu chép nguyên phần header 3 lần (64 dòng), trái quy tắc "Minimal code"; gửi lại, còn một header và 84 dòng | 7.0/10 |
+| Claude | Giao việc, thử bằng Chrome thật, sửa trực tiếp dòng chữ hướng dẫn (1 chuỗi) | Không phát hiện lỗi lặp header ngay từ đầu bằng prompt (chỉ nhận ra khi đọc diff) | 8.0/10 |
+| Cả tác vụ | | | 8.0/10 |

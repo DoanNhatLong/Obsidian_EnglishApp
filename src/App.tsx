@@ -19,7 +19,7 @@ export default function App() {
     case "unit":
       return <UnitPage unit={route.unit} skill={route.skill} />;
     case "exercises":
-      return <ExercisesPage key={`${route.unit}-${route.skill}`} unit={route.unit} skill={route.skill} />;
+      return <ExercisesPage key={`${route.unit}-${route.skill}`} unit={route.unit} skill={route.skill} level={route.level} />;
     case "notFound":
       return (
         <PlaceholderPage title={TEXT.notFoundTitle} body={TEXT.notFoundBody} />

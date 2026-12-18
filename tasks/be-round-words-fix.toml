@@ -1,0 +1,40 @@
+title = "English app BE: round returns only the answer words"
+request = "words must be the words of the picked questions (same count as questions), not all words of the unit"
+output = "`D:/0 CS/english-app/server/Features/Level2/GetRoundEndpoint.cs`, `server.tests/RoundEndpointTests.cs`"
+
+[[steps]]
+ai = "openrouter"
+task = "Words are only the answers"
+save = "D:/0 CS/english-app/server/Features/Level2/GetRoundEndpoint.cs"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules - BE.md",
+  "D:/0 CS/english-app/init.sql",
+  "D:/0 CS/english-app/server/Features/Level2/GetRoundEndpoint.cs",
+]
+prompt = '''
+Change this FastEndpoints file. Keep everything else (route, validation 400, 404, 500, response shapes, ErrorResponse, shuffling extension).
+
+New behaviour: the "words" array of the 200 response must contain ONLY the answer words of the picked questions: exactly one word per question (so words.Count == questions.Count, all distinct), shuffled in an order independent of the questions order. It must no longer contain all words of the unit.
+
+How:
+1. Replace the query that loads all words of the unit with a cheap existence check: `SELECT COUNT(*) FROM Words WHERE Unit = @unit` (ExecuteScalarAsync<int>). Zero means 404 "Unit not found." exactly as before.
+2. Change the questions SQL so that it also returns the word of each picked row: the derived table selects `w.Id, w.Word` and the outer SELECT returns `s.Id, s.Sentence, w.Word`. Keep the random selection logic (at most 10 words that have sentences, one random sentence each).
+3. QuestionRow becomes a record with Id, Sentence and Word. Build words = rows' Word values, shuffled with a separate shuffle; build questions by shuffling the rows and numbering 1..n as now. The Question record in the response must still contain only Id, Number and Sentence: the word of a question must NEVER be sent together with its question.
+Output only the complete corrected file.
+'''
+
+[[steps]]
+ai = "openrouter"
+task = "Update tests"
+save = "D:/0 CS/english-app/server.tests/RoundEndpointTests.cs"
+inputs = [
+  "D:/0 CS/english-app/server/Features/Level2/GetRoundEndpoint.cs",
+  "D:/0 CS/english-app/server.tests/RoundEndpointTests.cs",
+]
+prompt = '''
+Update this xUnit test file for the changed endpoint (words are now only the answers of the picked questions). Keep the existing tests that still apply. Changes:
+1. In Unit2_Returns200_WithValidStructure: replace the two assertions on 20 words with: words.Count equals questions.Count, and words are all distinct. Use Assert.Single where a collection must hold one item (fixes warning xUnit2013).
+2. Replace the test Shuffling_ChangesWordsOrder with Rounds_AreRandom: call the endpoint up to 10 times and assert that at least one call returns a different set of question ids than the first call (the database holds 100 sentences, so this proves random selection).
+3. Add a test Questions_ContainNoWord: in a 200 response, for each question the sentence must not contain any of the words of that round's "words" array (the answers must not be written inside the sentences).
+Helper GetWordsAsync may be replaced by a helper that returns the question ids. Output only the complete corrected file.
+'''
