@@ -1,6 +1,7 @@
 import { SKILLS, TEXT } from "../data/siteText.ts";
 import { getExercises } from "../data/exercises.ts";
 import FillBlankExercise from "./FillBlankExercise.tsx";
+import Level2Exercise from "./Level2Exercise.tsx";
 import { useState } from "react";
 
 type Props = {
@@ -44,12 +45,10 @@ export default function ExercisesPage({ unit, skill }: Props) {
       ) : (
         <>
           <h2 className="level-title">{TEXT.levelTwoTitle}</h2>
-          <div className="practice-placeholder">
-            <p>{TEXT.levelNotReady}</p>
-            <button type="button" className="back-level-button" onClick={() => setLevel(1)}>
-              {TEXT.backToLevelOne}
-            </button>
-          </div>
+          <Level2Exercise key={`${unit}-${skill}`} unit={unit} />
+          <button type="button" className="back-level-button" onClick={() => setLevel(1)}>
+            {TEXT.backToLevelOne}
+          </button>
         </>
       )}
     </main>

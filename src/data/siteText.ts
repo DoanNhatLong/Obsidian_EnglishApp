@@ -67,5 +67,11 @@ export const TEXT = {
   nextLevelHint: "Get every answer right to unlock Level 2.",
   levelTwoTitle: "Level 2",
   levelNotReady: "Level 2 is not ready yet.",
-  backToLevelOne: "Back to Level 1"
+  backToLevelOne: "Back to Level 1",
+  level2Instruction: "Fill each blank with the word that fits best. The word bank has more words than blanks, so some words stay unused.",
+  roundLoading: "Loading sentences...",
+  roundError: "Cannot reach the server. Start it with dotnet run in the server folder.",
+  roundRetry: "Try again",
+  roundEmpty: "No sentences are available for this unit yet.",
+  newRoundButton: "New round"
 } as const;

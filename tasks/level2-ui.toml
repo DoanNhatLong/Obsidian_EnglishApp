@@ -1,0 +1,117 @@
+title = "English app FE: Level 2 screen fed by the round API"
+request = "Go to Level 2 loads a round from GET /api/units/{unit}/level2/round and shows blanks with a 20-word bank, Reset and New round (no Check yet)"
+output = "`D:/0 CS/english-app/vite.config.ts`, `src/data/round.ts`, `src/data/siteText.ts`, `src/components/Level2Exercise.tsx`, `src/components/Level2Exercise.css`, `src/components/ExercisesPage.tsx`"
+
+[[steps]]
+ai = "groq"
+task = "vite.config.ts proxy"
+save = "D:/0 CS/english-app/vite.config.ts"
+inputs = ["D:/0 CS/english-app/vite.config.ts"]
+prompt = '''
+Edit this Vite config. Keep the react plugin. Add a proxy so that requests starting with /api go to http://127.0.0.1:5080, for BOTH the dev server (`server.proxy`) and `vite preview` (`preview.proxy`), using one shared constant for the proxy object. Keep the file short. Output only the complete file.
+'''
+
+[[steps]]
+ai = "groq"
+task = "round.ts"
+save = "D:/0 CS/english-app/src/data/round.ts"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/src/data/exercises.ts",
+]
+prompt = '''
+Write src/data/round.ts (TypeScript, same style as exercises.ts: explicit types, no extra libraries).
+Export:
+  export interface RoundQuestion { id: number; number: number; sentence: string }
+  export interface Round { words: string[]; questions: RoundQuestion[] }
+  export async function fetchRound(unit: number, signal?: AbortSignal): Promise<Round>
+fetchRound calls fetch(`/api/units/${unit}/level2/round`, { signal }). On a response that is not ok, read the JSON body if possible and throw new Error(body.error when it is a string, otherwise `Request failed with status ${status}`). On success return the parsed JSON typed as Round. Network failures simply propagate (do not catch them). Output only the code.
+'''
+
+[[steps]]
+ai = "openrouter"
+task = "siteText.ts new keys"
+save = "D:/0 CS/english-app/src/data/siteText.ts"
+inputs = ["D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Edit this file. Inside the TEXT object, after the existing key backToLevelOne, add these keys (keep a comma after backToLevelOne and use the same quoting style as the neighbours):
+  level2Instruction: "Fill each blank with the word that fits best. The word bank has more words than blanks, so some words stay unused.",
+  roundLoading: "Loading sentences...",
+  roundError: "Cannot reach the server. Start it with dotnet run in the server folder.",
+  roundRetry: "Try again",
+  roundEmpty: "No sentences are available for this unit yet.",
+  newRoundButton: "New round"
+Change nothing else. Output only the complete file.
+'''
+
+[[steps]]
+ai = "openrouter"
+task = "Level2Exercise.tsx"
+save = "D:/0 CS/english-app/src/components/Level2Exercise.tsx"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/src/components/FillBlankExercise.tsx",
+  "D:/0 CS/english-app/src/components/WordBank.tsx",
+  "D:/0 CS/english-app/src/components/SentenceCard.tsx",
+  "D:/0 CS/english-app/src/lib/fillBlank.ts",
+  "D:/0 CS/english-app/src/data/round.ts",
+]
+prompt = '''
+Write src/components/Level2Exercise.tsx (React 19 + TypeScript, default export, props `{ unit: number }`). Follow the style of FillBlankExercise.tsx and reuse WordBank, SentenceCard and the helpers placeWord / removeWord from src/lib/fillBlank.ts. Import "./FillBlankExercise.css" and "./Level2Exercise.css". All visible text comes from TEXT in ../data/siteText.ts (keys: level2Instruction, dragHint, wordBankHeading, sentencesHeading, resetButton, roundLoading, roundError, roundRetry, roundEmpty, newRoundButton).
+
+Behaviour:
+- State: status ("loading" | "ready" | "error"), round (Round | null), placements (Placements), selected (string | null), attempt (number, starts at 0).
+- A useEffect depending on [unit, attempt] creates an AbortController, sets status "loading", calls fetchRound(unit, signal). On success: store the round, set placements to an array of round.questions.length nulls, selected null, status "ready". On failure (ignore AbortError): status "error". The cleanup aborts the controller. Do not use any other library.
+- loading: render <p className="round-status" role="status"> with TEXT.roundLoading.
+- error: render <div className="round-error" role="alert"> with a <p> TEXT.roundError and a button (type="button", className="reset-button") TEXT.roundRetry that increments attempt.
+- ready with zero questions: <p className="round-status"> TEXT.roundEmpty plus the New round button.
+- ready with questions: a root <div className="exercise"> containing: <p className="exercise-instruction"> TEXT.level2Instruction, <p className="drag-hint"> TEXT.dragHint, <WordBank words={round.words} usedWords={placed words} selected onSelect> (selecting a used word does nothing, selecting the same word again deselects, exactly like Level 1), <h3> TEXT.sentencesHeading, then <ol className="sentence-list"> with one <SentenceCard> per question (key = question.id, number, sentence, placed = placements[index], result={null}, answer="", onBlankClick and onDropWord with the same logic as FillBlankExercise: clicking an empty blank with a selected word places it, clicking a filled blank removes it, dropping a word places it), then <div className="exercise-actions"> with two buttons (type="button"): Reset (className="reset-button", clears placements and selected) and New round (className="reset-button new-round-button", increments attempt).
+- There is NO Check button and no scoring.
+- Keep the code short. No comments except a one-line why where needed. Output only the code.
+'''
+
+[[steps]]
+ai = "groq"
+task = "Level2Exercise.css"
+save = "D:/0 CS/english-app/src/components/Level2Exercise.css"
+inputs = ["D:/0 CS/english-app/src/components/FillBlankExercise.css"]
+prompt = '''
+Write src/components/Level2Exercise.css with styles for: `.round-status` (a calm muted text line, same colour family and font size as `.exercise-instruction` in the input file), `.round-error` (a bordered box using the same border radius as other boxes in the input file, with a visible warning look using a red-ish colour that keeps contrast of at least 4.5:1 on the dark exercises background used in the input file, padding, and the button below the text with a small top margin) and `.new-round-button` (only `margin-left: 0.5rem`). Reuse the CSS custom properties the input file already uses; do not invent new variables. Keep it under 30 lines. Output only the CSS.
+'''
+
+[[steps]]
+ai = "openrouter"
+task = "ExercisesPage.tsx Level 2 branch"
+save = "D:/0 CS/english-app/src/components/ExercisesPage.tsx"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/src/components/ExercisesPage.tsx",
+  "D:/0 CS/english-app/src/components/Level2Exercise.tsx",
+]
+prompt = '''
+Edit this file. Replace the Level 2 branch (the part that renders `.practice-placeholder` with TEXT.levelNotReady) so it renders: the existing <h2 className="level-title"> with TEXT.levelTwoTitle, then <Level2Exercise key={`${unit}-${skill}`} unit={unit} />, then the existing "Back to Level 1" button (same className and onClick as now) placed after the exercise. Import Level2Exercise from "./Level2Exercise.tsx". Change nothing else (keep imports order style, Level 1 branch untouched). Output only the complete file.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "Review Level 2 screen"
+save = "D:/0 CS/english-app/tasks/level2-ui-review.md"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/src/data/round.ts",
+  "D:/0 CS/english-app/src/components/Level2Exercise.tsx",
+  "D:/0 CS/english-app/src/components/Level2Exercise.css",
+  "D:/0 CS/english-app/src/components/ExercisesPage.tsx",
+  "D:/0 CS/english-app/vite.config.ts",
+]
+prompt = '''
+Review these files against Code Rules.md. Answer each item with PASS or FAIL and one sentence of evidence (quote the line):
+1. Every visible string comes from TEXT, none is hardcoded in the components.
+2. The fetch effect aborts on cleanup, ignores AbortError, and cannot set state after unmount or after a newer request started.
+3. Clicking New round or Try again triggers exactly one new request and resets placements and selection.
+4. Placing a word, removing a word and the word bank behave like Level 1 (a used word cannot be placed twice, selecting twice deselects).
+5. Loading uses role="status", the error uses role="alert", all buttons have type="button" and visible text.
+6. There is no Check button, no scoring and no answer data anywhere.
+7. The proxy covers both dev server and preview, and ExercisesPage keeps the Level 1 branch unchanged.
+Then list real bugs only, ordered by severity. Do not suggest extra features.
+'''

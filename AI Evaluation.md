@@ -282,3 +282,15 @@ OpenRouter viết script (305 dòng), một vòng sửa. Không dùng Gemini rà
 | OpenRouter | Viết script đọc vault, kiểm tra, tạo `db/seed-level2.sql` | Lỗi logic: `parseTable` bỏ dòng tiêu đề nhưng hàm gọi lại coi dòng dữ liệu đầu là tiêu đề, nên vault đúng cũng bị báo sai (đã gửi lại, sửa 3 dòng). Còn lại: chỉ báo lỗi đầu tiên của mỗi unit (đề bài yêu cầu gom hết), tiền tố "Unit 2: Unit 2:" bị lặp, lỗi thiếu note Vocabulary báo nhầm thành "Word not in vocabulary" | 7.0/10 |
 | Claude | Giao việc, thử 8 trường hợp lỗi, nạp DB hai lần (vẫn 100 câu), thử luồng init rồi seed trên DB tạm | Không để ý đề bài "gom hết lỗi" chưa được kiểm tra | 8.0/10 |
 | Cả tác vụ | Seed đúng 20 từ, 100 câu, chạy lại không nhân đôi; round trả đủ 10 câu | | 7.4/10 |
+
+## 2026-12-18 - Màn Level 2 gọi API round (`Level2Exercise`, `round.ts`, proxy `/api`)
+
+Mức đầy đủ: 6 file do Groq và OpenRouter viết, Gemini rà, một vòng sửa. Kiểm tra bằng lint, build, `check-route`, `check-fillblank` và bộ test Chrome thật (Playwright) ở 360px và 1280px với API và DB thật: 100 câu, 18 kiểm tra mỗi cỡ màn hình, tất cả qua.
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| Groq | `vite.config.ts` (proxy dev và preview), `round.ts`, `Level2Exercise.css` | CSS: viền lỗi `#b91c1c` tương phản chỉ 2.57:1 (đã gửi lại, nay 6.02:1); `margin-left` thừa làm nút New round lệch ở 360px (Claude xóa, 3 dòng) | 7.5/10 |
+| OpenRouter | `siteText.ts` (6 khóa), `Level2Exercise.tsx`, `ExercisesPage.tsx` | Cảnh báo lint `set-state-in-effect` (đặt `loading` ngay trong effect), đã gửi lại và sửa đúng. Logic tải, hủy, thử lại, kéo thả, New round đều đúng ngay lần đầu | 8.0/10 |
+| Gemini | Rà 7 mục | 6/7 mục đúng. Báo "FAIL" ở mục chạy đua giữa các request, nhưng sai: `abort()` làm `fetch` bị từ chối nên `.then` của request cũ không chạy (Chrome thật, bấm New round liên tục vẫn ra màn hình nhất quán). Không phát hiện cảnh báo lint hay lỗi màu | 5.5/10 |
+| Claude | Giao việc, tự chọn mặc định cho 3 câu bạn chưa trả lời, kiểm tra bằng Chrome thật, tính tương phản màu | Lỗi thử nghiệm của chính mình (dùng `127.0.0.1` thay vì `localhost` cho preview, đếm lỗi console do mình chặn mạng) | 8.0/10 |
+| Cả tác vụ | Level 2 hoạt động đầy đủ trừ chấm bài | | 7.6/10 |

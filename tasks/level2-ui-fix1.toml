@@ -1,0 +1,23 @@
+title = "English app FE: fix lint warning and error colour in Level 2 screen"
+request = "Fix react(set-state-in-effect) in Level2Exercise.tsx and the low-contrast error border"
+output = "`D:/0 CS/english-app/src/components/Level2Exercise.tsx`, `src/components/Level2Exercise.css`"
+
+[[steps]]
+ai = "openrouter"
+task = "Fix set-state-in-effect"
+save = "D:/0 CS/english-app/src/components/Level2Exercise.tsx"
+inputs = ["D:/0 CS/english-app/src/components/Level2Exercise.tsx"]
+prompt = '''
+Fix one lint warning in this React component and change nothing else: oxlint reports react(set-state-in-effect) because the useEffect calls setStatus("loading") synchronously.
+Fix: remove that setStatus("loading") call from the effect (the initial state is already "loading"). Add a function `reload` that calls setStatus("loading") and then setAttempt((a) => a + 1), and use `reload` instead of the three inline `setAttempt((a) => a + 1)` onClick handlers (the Try again button, the New round button in the empty case, and the New round button in the ready case). The effect still depends on [unit, attempt] and still sets status to "ready" or "error" only inside the promise callbacks.
+Output only the complete corrected file.
+'''
+
+[[steps]]
+ai = "groq"
+task = "Fix error colour"
+save = "D:/0 CS/english-app/src/components/Level2Exercise.css"
+inputs = ["D:/0 CS/english-app/src/components/Level2Exercise.css"]
+prompt = '''
+Edit this CSS and change only `.round-error`: use `border: 2px solid #f87171;` (the old colour #b91c1c has a contrast of only 2.9:1 on the dark background) and `color: var(--practice-text);` instead of var(--muted). Remove the non-ASCII dash character in the comment (use a plain hyphen). Keep everything else. Output only the complete CSS.
+'''

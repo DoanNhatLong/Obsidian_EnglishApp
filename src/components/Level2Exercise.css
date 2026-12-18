@@ -1,0 +1,20 @@
+/* Level2Exercise specific styles */
+
+.round-status {
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;          /* same size as other muted hints */
+  color: var(--muted);          /* calm muted colour */
+}
+
+.round-error {
+  margin-top: 1rem;
+  padding: 0.75rem;
+  border: 2px solid #f87171;   /* red-ish warning colour */
+  border-radius: 0.375rem;     /* same radius as other boxes */
+  background: var(--practice-surface);
+  color: var(--practice-text);
+}
+
+.round-error button {
+  margin-top: 0.25rem;          /* small space before the button */
+}
