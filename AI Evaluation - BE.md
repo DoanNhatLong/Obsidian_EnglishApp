@@ -36,3 +36,14 @@ Không viết test (theo yêu cầu). Kiểm tra: build, gọi 20 lượt với 
 | Groq | Rà soát | 2 trong 3 ý sai (đòi dùng bảng Vocabulary; cho rằng `RAND()` trong cửa sổ không chạy được) | 3.0/10 |
 | Claude | Giao việc, kiểm tra | Không | 8.5/10 |
 | Cả tác vụ | | | 8.5/10 |
+
+## 2026-12-21 - Gộp API lượt Level 2, thêm `count`
+
+Không viết test mới. Kiểm tra: build BE và FE, 7 test cũ qua, gọi thật cả hai phần với nhiều `count` (mỗi loại 10 lượt, câu chia đều theo từ), đầu vào sai 400/404.
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| Gemini | Gộp endpoint (một lần 503, tự thử lại) | Để lại câu SQL thừa không dùng, join lặp, một `using` thừa; chạy đúng | 7.0/10 |
+| Groq | Rà soát | Một ý (400 thay cho 404 khi sai `skill`), không áp dụng vì đề bài yêu cầu 404 | 6.0/10 |
+| Claude | Giao việc, dọn code, sửa địa chỉ, kiểm tra | Script kiểm tra viết sai một lần, sửa rồi chạy lại | 8.5/10 |
+| Cả tác vụ | | | 8.0/10 |

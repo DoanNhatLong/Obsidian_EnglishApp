@@ -1,0 +1,39 @@
+title = "English app BE: one round endpoint for vocabulary and grammar, with count"
+request = "Merge the two Level 2 round endpoints into GET /api/units/{unit}/{skill}/level2/round?count=N. No new tests."
+output = "`server/Features/Level2/GetRoundEndpoint.cs`"
+
+[[steps]]
+ai = "gemini"
+task = "Merged GetRoundEndpoint.cs"
+save = "D:/0 CS/english-app/server/Features/Level2/GetRoundEndpoint.cs"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules - BE.md",
+  "D:/0 CS/english-app/server/Features/Level2/GetRoundEndpoint.cs",
+  "D:/0 CS/english-app/server/Features/Grammar/GetGrammarRoundEndpoint.cs",
+]
+prompt = '''
+Merge these two endpoints into one file, server/Features/Level2/GetRoundEndpoint.cs (namespace Server.Features.Level2, class GetRoundEndpoint). The grammar file will be deleted.
+
+Route: GET /api/units/{unit}/{skill}/level2/round?count=N
+- skill is exactly "vocabulary" or "grammar", otherwise 404 with the error record. Pick table names and default count from a fixed map in code, never from the raw input:
+  vocabulary: Words + Level2Sentences, default count 10
+  grammar: GrammarWords + GrammarSentences, default count 18
+- Both pairs have the same columns: words(Id, Unit, Word), sentences(Id, WordId, Sentence).
+- count is an optional query value. It must be an integer from 1 to 100, otherwise 400. If fewer sentences exist, return all of them.
+- Questions are spread evenly over the words. Use one MySQL 8 query: ROW_NUMBER() OVER (PARTITION BY w.Id ORDER BY RAND()) AS rn over the join for the unit, then ORDER BY rn, RAND() LIMIT @count.
+- words in the response: the distinct words of the picked questions only, shuffled. Questions shuffled and numbered 1..n.
+- No rows for the unit: 404 "Unit not found.".
+Keep unit validation, the response shape, error records and MySqlException handling as they are. No unused usings. Do not write tests. Output only the code.
+'''
+
+[[steps]]
+ai = "groq"
+task = "Review merged endpoint"
+save = "D:/0 CS/english-app/tasks/be-round-merge-review.md"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules - BE.md",
+  "D:/0 CS/english-app/server/Features/Level2/GetRoundEndpoint.cs",
+]
+prompt = '''
+Review this endpoint for real bugs only (SQL injection, wrong status codes, count handling). All four tables named in the code exist, and RAND() in a window ORDER BY works in MySQL 8. One line per bug, or "No bugs".
+'''

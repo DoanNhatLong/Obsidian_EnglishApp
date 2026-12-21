@@ -1,0 +1,1 @@
+- Returns **404** when the `skill` path value isn’t found in the static `Config`; this is a client‑input validation error and should return **400 Bad Request** instead of “not found”.

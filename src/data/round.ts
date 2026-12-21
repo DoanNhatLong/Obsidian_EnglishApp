@@ -13,7 +13,7 @@ export async function fetchRound(
   unit: number,
   signal?: AbortSignal
 ): Promise<Round> {
-  const response = await fetch(`/api/units/${unit}/level2/round`, { signal })
+  const response = await fetch(`/api/units/${unit}/vocabulary/level2/round`, { signal })
   if (!response.ok) {
     let message = `Request failed with status ${response.status}`
     try {

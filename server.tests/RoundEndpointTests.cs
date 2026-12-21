@@ -18,7 +18,7 @@ public sealed class RoundEndpointTests : IClassFixture<WebApplicationFactory<Pro
     [Fact]
     public async Task Unit2_Returns200_WithValidStructure()
     {
-        var resp = await _client.GetAsync("/api/units/2/level2/round");
+        var resp = await _client.GetAsync("/api/units/2/vocabulary/level2/round");
         Assert.Equal(HttpStatusCode.OK, resp.StatusCode);
 
         using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
@@ -67,7 +67,7 @@ public sealed class RoundEndpointTests : IClassFixture<WebApplicationFactory<Pro
     [Fact]
     public async Task Questions_ContainNoWord()
     {
-        var resp = await _client.GetAsync("/api/units/2/level2/round");
+        var resp = await _client.GetAsync("/api/units/2/vocabulary/level2/round");
         Assert.Equal(HttpStatusCode.OK, resp.StatusCode);
 
         using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
@@ -92,7 +92,7 @@ public sealed class RoundEndpointTests : IClassFixture<WebApplicationFactory<Pro
     [InlineData(99)]
     public async Task InvalidUnit_ReturnsErrorResponse(int unit)
     {
-        var resp = await _client.GetAsync($"/api/units/{unit}/level2/round");
+        var resp = await _client.GetAsync($"/api/units/{unit}/vocabulary/level2/round");
         Assert.True(resp.StatusCode == HttpStatusCode.BadRequest || resp.StatusCode == HttpStatusCode.NotFound);
 
         using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
@@ -109,13 +109,13 @@ public sealed class RoundEndpointTests : IClassFixture<WebApplicationFactory<Pro
     [Fact]
     public async Task NonNumericUnit_Returns400()
     {
-        var resp = await _client.GetAsync("/api/units/abc/level2/round");
+        var resp = await _client.GetAsync("/api/units/abc/vocabulary/level2/round");
         Assert.Equal(HttpStatusCode.BadRequest, resp.StatusCode);
     }
 
     private async Task<List<int>> GetQuestionIdsAsync()
     {
-        var resp = await _client.GetAsync("/api/units/2/level2/round");
+        var resp = await _client.GetAsync("/api/units/2/vocabulary/level2/round");
         resp.EnsureSuccessStatusCode();
         using var doc = JsonDocument.Parse(await resp.Content.ReadAsStringAsync());
         return doc.RootElement.GetProperty("questions")

@@ -1,7 +1,5 @@
-using System.Data;
 using Dapper;
 using FastEndpoints;
-using Microsoft.AspNetCore.Http.HttpResults;
 using MySqlConnector;
 using MySqlDataSource = MySqlConnector.MySqlDataSource;
 
@@ -11,11 +9,17 @@ public sealed class GetRoundEndpoint : Endpoint<GetRoundEndpoint.Request, GetRou
 {
     private readonly MySqlDataSource _db;
 
+    private static readonly Dictionary<string, (string WordsTable, string SentencesTable, int DefaultCount)> Config = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["vocabulary"] = ("Words", "Level2Sentences", 10),
+        ["grammar"] = ("GrammarWords", "GrammarSentences", 18)
+    };
+
     public GetRoundEndpoint(MySqlDataSource db) => _db = db;
 
     public override void Configure()
     {
-        Get("/api/units/{unit}/level2/round");
+        Get("/api/units/{unit}/{skill}/level2/round");
         AllowAnonymous();
         Description(d => d.ClearDefaultProduces(StatusCodes.Status200OK)
             .Produces<RoundResponse>(StatusCodes.Status200OK)
@@ -32,37 +36,55 @@ public sealed class GetRoundEndpoint : Endpoint<GetRoundEndpoint.Request, GetRou
             return;
         }
 
+        if (!Config.TryGetValue(req.Skill, out var tableConfig))
+        {
+            await SendResultAsync(Results.Json(new ErrorResponse("Skill not found."), statusCode: 404));
+            return;
+        }
+
+        int count;
+        if (req.Count.HasValue)
+        {
+            if (req.Count.Value < 1 || req.Count.Value > 100)
+            {
+                await SendResultAsync(Results.Json(new ErrorResponse("Count must be between 1 and 100."), statusCode: 400));
+                return;
+            }
+            count = req.Count.Value;
+        }
+        else
+        {
+            count = tableConfig.DefaultCount;
+        }
+
         try
         {
             await using var conn = await _db.OpenConnectionAsync(ct);
 
-            var count = await conn.ExecuteScalarAsync<int>(
-                "SELECT COUNT(*) FROM Words WHERE Unit = @unit",
+            var unitCheck = await conn.ExecuteScalarAsync<int>(
+                $"SELECT COUNT(*) FROM {tableConfig.WordsTable} WHERE Unit = @unit",
                 new { unit = req.Unit });
 
-            if (count == 0)
+            if (unitCheck == 0)
             {
                 await SendResultAsync(Results.Json(new ErrorResponse("Unit not found."), statusCode: 404));
                 return;
             }
 
-            var rows = await conn.QueryAsync<QuestionRow>(@"
-                SELECT s.Id, s.Sentence, w.Word
+            // rn = 1 for every word comes first, so the picked questions are spread evenly over the words.
+            var sql = $@"
+                SELECT Id, Sentence, Word
                 FROM (
-                    SELECT w.Id, w.Word
-                    FROM Words w
+                    SELECT s.Id, s.Sentence, w.Word,
+                           ROW_NUMBER() OVER (PARTITION BY w.Id ORDER BY RAND()) AS rn
+                    FROM {tableConfig.WordsTable} w
+                    JOIN {tableConfig.SentencesTable} s ON s.WordId = w.Id
                     WHERE w.Unit = @unit
-                      AND EXISTS (SELECT 1 FROM Level2Sentences x WHERE x.WordId = w.Id)
-                    ORDER BY RAND()
-                    LIMIT 10
-                ) w
-                JOIN Level2Sentences s ON s.Id = (
-                    SELECT y.Id
-                    FROM Level2Sentences y
-                    WHERE y.WordId = w.Id
-                    ORDER BY RAND()
-                    LIMIT 1
-                )", new { unit = req.Unit });
+                ) t
+                ORDER BY rn, RAND()
+                LIMIT @count";
+
+            var rows = await conn.QueryAsync<QuestionRow>(sql, new { unit = req.Unit, count });
 
             var rowList = rows.ToList();
             if (rowList.Count == 0)
@@ -95,6 +117,8 @@ public sealed class GetRoundEndpoint : Endpoint<GetRoundEndpoint.Request, GetRou
     public sealed record Request
     {
         public int Unit { get; init; }
+        public string Skill { get; init; } = string.Empty;
+        public int? Count { get; init; }
     }
 
     public sealed record RoundResponse
