@@ -10,9 +10,16 @@ export interface ExerciseLevel {
   items: ExerciseItem[]
 }
 
+export interface Opinion {
+  question: string
+  agree: string[]
+  disagree: string[]
+}
+
 export interface ExercisesData {
   unit: number
   levels: ExerciseLevel[]
+  opinion?: Opinion
 }
 
 const exercisesMap = import.meta.glob(

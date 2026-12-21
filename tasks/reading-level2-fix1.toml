@@ -1,0 +1,15 @@
+title = "English app: parse Level 2 only for Reading"
+request = "The opinion parser also runs on the Vocabulary Exercises note and puts opinion in the wrong place"
+output = "`scripts/build-data.mjs`"
+
+[[steps]]
+ai = "gemini"
+task = "Move Level 2 opinion parsing"
+save = "D:/0 CS/english-app/scripts/build-data.mjs"
+inputs = ["D:/0 CS/english-app/scripts/build-data.mjs"]
+prompt = '''
+Fix two bugs, change nothing else:
+1. parseExercisesNote parses "## Level 2" for every exercises note. The Vocabulary Exercises note has its own "## Level 2" table (100 rows), so the script fails: "Level 2 table: expected 6 rows but found 100". Move the whole Level 2 opinion parsing out of parseExercisesNote into a new function parseOpinion(content, unitNum) that returns the opinion object or undefined, and call it ONLY for the Reading Exercises note. parseExercisesNote returns the level 1 object as before.
+2. The field must be top level in the reading JSON: { unit, levels: [level1], opinion }, omitted when there is no section.
+Output ONLY the JavaScript source of the file. No markdown fences, no "=== FILE" or "=== END FILE" marker lines.
+'''

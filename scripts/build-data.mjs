@@ -165,6 +165,71 @@ function parseReadingNote(content, unitNum) {
   return { topic, rows };
 }
 
+function parseOpinion(content, unitNum) {
+  const lines = content.split(/\r?\n/);
+  const level2Idx = lines.findIndex(l => l.startsWith("## Level 2"));
+  if (level2Idx === -1) return undefined;
+
+  const nextAfterLevel2 = lines.findIndex((l, i) => i > level2Idx && l.startsWith("## "));
+  const level2EndIdx = nextAfterLevel2 === -1 ? lines.length : nextAfterLevel2;
+
+  let question = "";
+  for (let i = level2Idx + 1; i < level2EndIdx; i++) {
+    const line = lines[i].trim();
+    if (line && !line.startsWith("|")) {
+      question = line;
+      break;
+    }
+  }
+  if (!question) {
+    throw new Error(`Unit ${unitNum}: Exercises Level 2: question line not found`);
+  }
+
+  const { rows: l2Rows } = parseTable(lines, level2Idx, level2EndIdx, "Level 2 table", unitNum, 3, (cell, colIdx) => {
+    if (colIdx === 2) return cleanSentenceCell(cell);
+    return cleanCell(cell);
+  });
+
+  if (l2Rows.length !== 6) {
+    throw new Error(`Unit ${unitNum}: Level 2 table: expected 6 rows but found ${l2Rows.length}`);
+  }
+
+  for (let i = 0; i < l2Rows.length; i++) {
+    const num = Number(l2Rows[i][0]);
+    if (num !== i + 1) {
+      throw new Error(`Unit ${unitNum}: Level 2 table, row ${i + 1}: expected # ${i + 1} but found ${num}`);
+    }
+  }
+
+  const agree = [];
+  const disagree = [];
+  const sentenceSet = new Set();
+
+  for (let i = 0; i < l2Rows.length; i++) {
+    const side = l2Rows[i][1].toLowerCase();
+    if (side !== "agree" && side !== "disagree") {
+      throw new Error(`Unit ${unitNum}: Level 2 table, row ${i + 1}: Side must be exactly "agree" or "disagree"`);
+    }
+    const sentence = l2Rows[i][2];
+    if (sentenceSet.has(sentence)) {
+      throw new Error(`Unit ${unitNum}: Level 2 table, row ${i + 1}: Duplicate sentence "${sentence}"`);
+    }
+    sentenceSet.add(sentence);
+
+    if (side === "agree") {
+      agree.push(sentence);
+    } else {
+      disagree.push(sentence);
+    }
+  }
+
+  if (agree.length !== 3 || disagree.length !== 3) {
+    throw new Error(`Unit ${unitNum}: Level 2 table: expected exactly 3 rows per side`);
+  }
+
+  return { question, agree, disagree };
+}
+
 function parseExercisesNote(content, unitNum, validWords, expectedRowCount, wordErrorMsg) {
   const lines = content.split(/\r?\n/);
   if (!lines[0].startsWith("# Unit ")) {
@@ -227,7 +292,7 @@ function parseExercisesNote(content, unitNum, validWords, expectedRowCount, word
     usedAnswers.add(answer);
   }
 
-  return {
+  const result = {
     level: 1,
     instruction,
     items: rows.map((r, i) => ({
@@ -236,6 +301,8 @@ function parseExercisesNote(content, unitNum, validWords, expectedRowCount, word
       answer: r[2]
     }))
   };
+
+  return result;
 }
 
 function findUnitFolders() {
@@ -320,8 +387,13 @@ function main() {
       const reading = readingResults.find(r => r.unitData.unit === num);
       if (!reading) throw new Error(`Unit ${num}: has a Reading Exercises note but no Reading note`);
 
-      const level1 = parseExercisesNote(readUtf8(readingExercisesPath), num, reading.allReadingWords, 20, "one of the unit's 20 words");
+      const content = readUtf8(readingExercisesPath);
+      const level1 = parseExercisesNote(content, num, reading.allReadingWords, 20, "one of the unit's 20 words");
+      const opinion = parseOpinion(content, num);
       const exercisesData = { unit: num, levels: [level1] };
+      if (opinion !== undefined) {
+        exercisesData.opinion = opinion;
+      }
       readingExerciseResults.push({ exercisesData, outFile: join(OUT_DIR, `unit-${num}-reading-exercises.json`) });
     }
   }

@@ -1,0 +1,66 @@
+title = "English app: Reading Level 2, pick a side and see 3 opening sentences"
+request = "Reading Level 2: show the question, Agree/Disagree buttons, then 3 suggested opening sentences for the chosen side"
+output = "`scripts/build-data.mjs`, `src/data/exercises.ts`, `src/data/siteText.ts`, `src/components/OpinionExercise.tsx`, `.css`, `ExercisesPage.tsx`"
+
+[[steps]]
+ai = "gemini"
+task = "build-data parses Reading Level 2"
+save = "D:/0 CS/english-app/scripts/build-data.mjs"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/scripts/build-data.mjs"]
+prompt = '''
+Extend this script minimally. In "Unit N - Reading Exercises.md" an OPTIONAL "## Level 2" section (ends at the next "## " heading or end of file) holds: one question line (first non-empty line that does not start with "|"), then one table # | Side | Sentence. Rules: numbers 1..6, Side is exactly "agree" or "disagree", exactly 3 rows per side, no duplicate sentences. When present, add to that unit's reading exercises JSON a top-level field: "opinion": { "question": string, "agree": [3 strings], "disagree": [3 strings] }. An invalid section is an error (nothing is written). Everything else (other outputs, messages, Level 1) stays identical. Output only the complete file.
+'''
+
+[[steps]]
+ai = "groq"
+task = "Opinion type"
+save = "D:/0 CS/english-app/src/data/exercises.ts"
+inputs = ["D:/0 CS/english-app/src/data/exercises.ts"]
+prompt = '''
+Add `export interface Opinion { question: string; agree: string[]; disagree: string[] }` and an optional field `opinion?: Opinion` to ExercisesData. Follow the file's style. Change nothing else. Output only the complete file.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "siteText keys"
+save = "D:/0 CS/english-app/src/data/siteText.ts"
+inputs = ["D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Add to TEXT after `levelTwoTitle`: agreeButton: "I agree", disagreeButton: "I disagree", opinionPrompt: "Do you agree or disagree? Choose a side.", starterHeading: "Opening sentences you could use". Change nothing else. Output only the complete file.
+'''
+
+[[steps]]
+ai = "groq"
+task = "OpinionExercise.tsx"
+save = "D:/0 CS/english-app/src/components/OpinionExercise.tsx"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/src/components/FillBlankExercise.tsx",
+  "D:/0 CS/english-app/src/data/exercises.ts",
+  "D:/0 CS/english-app/src/data/siteText.ts",
+]
+prompt = '''
+Write src/components/OpinionExercise.tsx (React 19 + TypeScript, default export, props `{ opinion: Opinion }`, import the type with `import type { Opinion } from "../data/exercises.ts"`). Import "./OpinionExercise.css". All labels come from TEXT in "../data/siteText.ts".
+Render <div className="opinion">: <p className="opinion-question">{opinion.question}</p>, <p>{TEXT.opinionPrompt}</p>, two buttons (type="button", className="side-button", aria-pressed true for the chosen side) TEXT.agreeButton and TEXT.disagreeButton. State side: "agree" | "disagree" | null, start null. When a side is chosen, show <h3>{TEXT.starterHeading}</h3> and an <ol className="starter-list"> with the 3 sentences of that side. Nothing else. Output only the code.
+'''
+
+[[steps]]
+ai = "groq"
+task = "OpinionExercise.css"
+save = "D:/0 CS/english-app/src/components/OpinionExercise.css"
+inputs = ["D:/0 CS/english-app/src/components/FillBlankExercise.css", "D:/0 CS/english-app/src/index.css"]
+prompt = '''
+Write CSS under 40 lines for: .opinion (same surface box as .exercise), .opinion-question (larger, bold), .side-button (styled like .reset-button, margin-right 0.5rem, visible :focus-visible), .side-button[aria-pressed="true"] (filled with var(--practice-accent), dark text #0b1020), .starter-list (spaced items). Reuse existing CSS variables only. Output only the CSS.
+'''
+
+[[steps]]
+ai = "groq"
+task = "ExercisesPage Level 2 for reading"
+save = "D:/0 CS/english-app/src/components/ExercisesPage.tsx"
+inputs = ["D:/0 CS/english-app/src/components/ExercisesPage.tsx", "D:/0 CS/english-app/src/components/OpinionExercise.tsx"]
+prompt = '''
+Edit this component with two changes only:
+1. In the level === 2 case: if exercisesData?.opinion exists, render the same h2 level title, <OpinionExercise key={`${unit}-${skill}`} opinion={exercisesData.opinion} />, then the back button (same as the vocabulary branch). Keep the vocabulary branch and the placeholder branch.
+2. The onNextLevel prop must be passed when skill === "vocabulary" OR exercisesData?.opinion exists, otherwise undefined.
+Import OpinionExercise from "./OpinionExercise.tsx". Change nothing else. Output only the complete file.
+'''

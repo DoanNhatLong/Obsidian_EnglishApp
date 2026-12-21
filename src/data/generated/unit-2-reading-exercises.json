@@ -107,5 +107,18 @@
         }
       ]
     }
-  ]
+  ],
+  "opinion": {
+    "question": "Every student should be required to join at least one extracurricular activity. Do you agree or disagree?",
+    "agree": [
+      "I strongly agree that every student should join a club, because it helps them develop skills that lessons alone cannot teach.",
+      "In my opinion, compulsory activities are a good idea, as they give all students the opportunity to become more independent.",
+      "Although some people argue that it adds pressure, I believe the benefits of joining an activity clearly outweigh this drawback."
+    ],
+    "disagree": [
+      "I disagree with this idea, because students should be allowed to decide how to spend their own free time.",
+      "In my view, forcing students to join activities can lead to more pressure and make their schedule less manageable.",
+      "Although clubs can be useful, I believe academic study should remain the priority, so joining them should not be required."
+    ]
+  }
 }

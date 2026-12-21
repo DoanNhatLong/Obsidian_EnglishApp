@@ -327,3 +327,14 @@ Claude viết hai note trong vault. Code do Gemini và Groq (OpenRouter trả HT
 | Groq | `vocabulary.ts`, `VocabularyTable.tsx`, `UnitPage.tsx`, `ExercisesPage.tsx` | Không có lỗi | 9.3/10 |
 | Claude | Viết note, giao việc, khôi phục file hỏng, kiểm tra | Bước rà soát chạy khi một file đã hỏng, đáng lẽ phải build trước khi rà | 8.0/10 |
 | Cả tác vụ | | | 8.2/10 |
+
+## 2026-12-21 - Reading Level 2: chọn đồng ý/phản đối, xem 3 câu mở bài
+
+Claude viết đề và 6 câu trong vault. Gemini và Groq viết code. Kiểm tra: build, lint, `check-route`, 16 kiểm tra Chrome thật (360px và 1280px), một trường hợp dữ liệu sai.
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| Gemini | `build-data.mjs`, `siteText.ts`, một vòng sửa | Chèn dòng `=== FILE` và `=== END FILE` vào file (không build được); phần đọc Level 2 chạy cả trên file Vocabulary và đặt `opinion` sai chỗ. Sau vòng sửa: đúng | 6.0/10 |
+| Groq | `exercises.ts`, `OpinionExercise.tsx`, CSS, `ExercisesPage.tsx` | Không có lỗi (có đổi định dạng vài nút không liên quan) | 9.0/10 |
+| Claude | Viết nội dung, giao việc, kiểm tra, xóa dòng thừa | Lời giao việc không nói rõ "chỉ file Reading", góp phần gây lỗi của Gemini | 7.5/10 |
+| Cả tác vụ | | | 7.8/10 |

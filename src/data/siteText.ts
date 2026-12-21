@@ -67,6 +67,10 @@ export const TEXT = {
   nextLevelButton: "Go to Level 2",
   nextLevelHint: "Get every answer right to unlock Level 2.",
   levelTwoTitle: "Level 2",
+  agreeButton: "I agree",
+  disagreeButton: "I disagree",
+  opinionPrompt: "Choose a side.",
+  starterHeading: "Opening sentences you could use",
   levelNotReady: "Level 2 is not ready yet.",
   backToLevelOne: "Back to Level 1",
   level2Instruction: "Fill each blank with the word that fits best. Each word in the bank is used exactly once.",
@@ -76,3 +80,4 @@ export const TEXT = {
   roundEmpty: "No sentences are available for this unit yet.",
   newRoundButton: "New round"
 } as const;
+
