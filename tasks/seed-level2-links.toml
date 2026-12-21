@@ -1,0 +1,15 @@
+title = "English app: seed-level2.mjs accepts Obsidian links in the Word column"
+request = "The Word column of the Level 2 table now holds [[word]] links; the script must read the plain word"
+output = "`D:/0 CS/english-app/scripts/seed-level2.mjs`"
+
+[[steps]]
+ai = "openrouter"
+task = "Strip wikilinks from the Word cell"
+save = "D:/0 CS/english-app/scripts/seed-level2.mjs"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/scripts/seed-level2.mjs",
+]
+prompt = '''
+Change this script minimally. In the Level 2 table the Word cell may now be an Obsidian link: `[[take up]]` or `[[take up|display text]]`. Before validating the word against the vocabulary list, convert the cell to the plain word: for `[[target]]` use `target`; for `[[target|alias]]` use `target`; a cell without brackets stays unchanged. Only the Word column of the Level 2 table is affected (not the sentence text, not the Vocabulary note). Everything else must stay exactly as it is, including error messages (the error for an unknown word must show the plain word). Add the conversion as one small helper function. Output only the complete corrected file.
+'''

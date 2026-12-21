@@ -29,6 +29,11 @@ function escapeSqlString(str) {
   return str.replace(/\\/g, "\\\\").replace(/'/g, "''");
 }
 
+function extractPlainWord(cell) {
+  const m = cell.match(/^\[\[([^\]|]+)(?:\|[^\]]*)?\]\]$/);
+  return m ? m[1] : cell;
+}
+
 function parseVocabulary(content, unitNum) {
   const lines = content.split(/\r?\n/);
   if (!lines[0].startsWith("# Unit ")) {
@@ -137,12 +142,14 @@ function parseLevel2Exercises(content, unitNum, vocabWords) {
   const dataRows = rows;
   for (let i = 0; i < dataRows.length; i++) {
     const rowNum = i + 1;
-    const [numStr, word, sentence] = dataRows[i];
+    const [numStr, wordCell, sentence] = dataRows[i];
 
     const num = Number(numStr);
     if (!Number.isInteger(num) || num !== rowNum) {
       throw new Error(`Unit ${unitNum}: Level 2 table, row ${rowNum}: expected # ${rowNum} but found ${numStr}`);
     }
+
+    const word = extractPlainWord(wordCell);
 
     if (!vocabSet.has(word)) {
       throw new Error(`Unit ${unitNum}: Level 2 table, row ${rowNum}: Word "${word}" is not in the unit's vocabulary`);

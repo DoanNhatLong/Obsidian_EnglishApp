@@ -305,3 +305,13 @@ Yêu cầu của người dùng: bấm Go to Level 2 đổi địa chỉ, F5 v�
 | OpenRouter | `ExercisesPage.tsx`: lấy level từ route thay vì state | Lần đầu chép nguyên phần header 3 lần (64 dòng), trái quy tắc "Minimal code"; gửi lại, còn một header và 84 dòng | 7.0/10 |
 | Claude | Giao việc, thử bằng Chrome thật, sửa trực tiếp dòng chữ hướng dẫn (1 chuỗi) | Không phát hiện lỗi lặp header ngay từ đầu bằng prompt (chỉ nhận ra khi đọc diff) | 8.0/10 |
 | Cả tác vụ | | | 8.0/10 |
+
+## 2026-12-18 - Liên kết Obsidian cho cột Word (`[[từ]]`) và 20 ghi chú từ
+
+Yêu cầu của người dùng: mỗi từ một ghi chú, cột Word của bảng Level 2 thành liên kết để Obsidian hiện Backlinks. Claude tạo 20 ghi chú `Unit 2/Words/*.md` và đổi 100 ô bằng script tạm (nội dung vault, không phải code ứng dụng). OpenRouter sửa `seed-level2.mjs` để bỏ dấu `[[ ]]`.
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| OpenRouter | Thêm một hàm nhỏ bỏ `[[ ]]` (+8/-1 dòng) | Không có lỗi: SQL sinh ra giống từng byte so với trước (cùng md5), link gõ nhầm vẫn bị báo lỗi với từ thật | 9.5/10 |
+| Claude | Sao lưu, tạo ghi chú, thử script cũ trên vault mới (xác nhận nó hỏng trước khi sửa), mô phỏng Backlinks bằng máy (20 ghi chú, mỗi cái đúng 5), thử 3 biến thể link | Đề xuất ban đầu nhắc dạng bí danh `[[a|b]]` mà không lường trước nó hỏng trong bảng Markdown | 8.0/10 |
+| Cả tác vụ | | | 8.8/10 |
