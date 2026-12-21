@@ -4,7 +4,8 @@
       "unit": 2,
       "topic": "extracurricular activities",
       "skills": {
-        "vocabulary": "unit-2-vocabulary.json"
+        "vocabulary": "unit-2-vocabulary.json",
+        "reading": "unit-2-reading.json"
       }
     }
   ]

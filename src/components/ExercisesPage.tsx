@@ -52,9 +52,9 @@ export default function ExercisesPage({ unit, skill, level }: Props) {
             key={`${unit}-${skill}`}
             instruction={level1.instruction}
             items={level1.items}
-            onNextLevel={() => {
+            onNextLevel={skill === "vocabulary" ? () => {
               window.location.hash = `#/unit-${unit}/${skill}/exercises/level-2`;
-            }}
+            } : undefined}
           />
         </>
       );

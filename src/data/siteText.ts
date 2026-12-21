@@ -39,6 +39,7 @@ export const TEXT = {
   otherPlaceholder: "This page has no content yet.",
   notFoundTitle: "Page not found",
   notFoundBody: "The page you are looking for does not exist.",
+  allWords: "Words",
   keyWords: "Key words",
   otherWords: "Other words",
   tableScrollLabel: "Vocabulary table, scrollable",

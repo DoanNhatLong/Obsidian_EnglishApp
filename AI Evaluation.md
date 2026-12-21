@@ -315,3 +315,15 @@ Yêu cầu của người dùng: mỗi từ một ghi chú, cột Word của b�
 | OpenRouter | Thêm một hàm nhỏ bỏ `[[ ]]` (+8/-1 dòng) | Không có lỗi: SQL sinh ra giống từng byte so với trước (cùng md5), link gõ nhầm vẫn bị báo lỗi với từ thật | 9.5/10 |
 | Claude | Sao lưu, tạo ghi chú, thử script cũ trên vault mới (xác nhận nó hỏng trước khi sửa), mô phỏng Backlinks bằng máy (20 ghi chú, mỗi cái đúng 5), thử 3 biến thể link | Đề xuất ban đầu nhắc dạng bí danh `[[a|b]]` mà không lường trước nó hỏng trong bảng Markdown | 8.0/10 |
 | Cả tác vụ | | | 8.8/10 |
+
+## 2026-12-21 - Unit 2 Reading: bảng 20 từ và Level 1 (20 câu)
+
+Claude viết hai note trong vault. Code do Gemini và Groq (OpenRouter trả HTTP 400 hai lần nên bị thay). Kiểm tra: lint, build, `check-route`, `check-fillblank`, 5 trường hợp lỗi của `build-data` trên vault tạm, 10 kiểm tra Chrome thật ở 360px và 1280px.
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| OpenRouter | Được giao 3 bước | HTTP 400, không tạo ra gì | Không chấm |
+| Gemini | `build-data.mjs`, `FillBlankExercise.tsx`, rà soát | Trả `ExercisesPage.tsx` bị cắt cụt (file không build được); một lần HTTP 503. Script đúng ngay lần đầu. Rà soát nêu đúng file bị cắt | 7.0/10 |
+| Groq | `vocabulary.ts`, `VocabularyTable.tsx`, `UnitPage.tsx`, `ExercisesPage.tsx` | Không có lỗi | 9.3/10 |
+| Claude | Viết note, giao việc, khôi phục file hỏng, kiểm tra | Bước rà soát chạy khi một file đã hỏng, đáng lẽ phải build trước khi rà | 8.0/10 |
+| Cả tác vụ | | | 8.2/10 |

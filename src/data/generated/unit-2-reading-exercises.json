@@ -1,0 +1,111 @@
+{
+  "unit": 2,
+  "levels": [
+    {
+      "level": 1,
+      "instruction": "Fill in each blank with one of the words.",
+      "items": [
+        {
+          "number": 1,
+          "sentence": "I try to ___ thirty minutes every evening for reading.",
+          "answer": "set aside"
+        },
+        {
+          "number": 2,
+          "sentence": "According to the ___, the first class starts at eight and the last one ends at four.",
+          "answer": "schedule"
+        },
+        {
+          "number": 3,
+          "sentence": "Shy students often ___ joining a reading club, because they practise speaking in a small, friendly group.",
+          "answer": "benefit from"
+        },
+        {
+          "number": 4,
+          "sentence": "Splitting a big project into small steps makes it much more ___.",
+          "answer": "manageable"
+        },
+        {
+          "number": 5,
+          "sentence": "It is your ___ to feed the dog, so do not expect anyone else to do it.",
+          "answer": "responsibility"
+        },
+        {
+          "number": 6,
+          "sentence": "It is hard to ___ your homework when the television is on.",
+          "answer": "concentrate on"
+        },
+        {
+          "number": 7,
+          "sentence": "My top ___ this year is passing the exam; everything else can wait.",
+          "answer": "priority"
+        },
+        {
+          "number": 8,
+          "sentence": "Some people ___ that homework should be banned, while others disagree.",
+          "answer": "argue"
+        },
+        {
+          "number": 9,
+          "sentence": "Winning the national science prize was her greatest ___.",
+          "answer": "achievement"
+        },
+        {
+          "number": 10,
+          "sentence": "Her ___ results are excellent, especially in maths and science.",
+          "answer": "academic"
+        },
+        {
+          "number": 11,
+          "sentence": "Many teenagers feel under ___ to get high marks in every exam.",
+          "answer": "pressure"
+        },
+        {
+          "number": 12,
+          "sentence": "Playing in a team helps children ___ social skills.",
+          "answer": "develop"
+        },
+        {
+          "number": 13,
+          "sentence": "She did not become fluent overnight; her English got better ___ over two years.",
+          "answer": "gradually"
+        },
+        {
+          "number": 14,
+          "sentence": "For most students, the advantages of joining a club ___ the disadvantages.",
+          "answer": "outweigh"
+        },
+        {
+          "number": 15,
+          "sentence": "My parents ___ me to stay out until ten o'clock at weekends.",
+          "answer": "allow"
+        },
+        {
+          "number": 16,
+          "sentence": "The only ___ of the course is that it is very expensive.",
+          "answer": "drawback"
+        },
+        {
+          "number": 17,
+          "sentence": "Living alone taught him to be ___ and to cook for himself.",
+          "answer": "independent"
+        },
+        {
+          "number": 18,
+          "sentence": "The exchange programme gave me the ___ to live in London for a month.",
+          "answer": "opportunity"
+        },
+        {
+          "number": 19,
+          "sentence": "Too little sleep can ___ serious health problems.",
+          "answer": "lead to"
+        },
+        {
+          "number": 20,
+          "sentence": "The coach praised her ___ to the team: she never missed a single practice, even in winter.",
+          "answer": "commitment"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "unit": 2,
+  "topic": "extracurricular activities",
+  "words": [
+    {
+      "number": 1,
+      "word": "argue",
+      "type": "verb",
+      "meaning": "tranh luận, lập luận rằng",
+      "example": "Scientists argue about the causes of the problem.",
+      "isKey": false
+    },
+    {
+      "number": 2,
+      "word": "benefit from",
+      "type": "phrasal verb",
+      "meaning": "hưởng lợi từ",
+      "example": "Young people benefit from outdoor activities.",
+      "isKey": false
+    },
+    {
+      "number": 3,
+      "word": "allow",
+      "type": "verb",
+      "meaning": "cho phép",
+      "example": "The school does not allow phones in class.",
+      "isKey": false
+    },
+    {
+      "number": 4,
+      "word": "develop",
+      "type": "verb",
+      "meaning": "phát triển, rèn luyện",
+      "example": "Reading helps you develop your imagination.",
+      "isKey": false
+    },
+    {
+      "number": 5,
+      "word": "concentrate on",
+      "type": "phrasal verb",
+      "meaning": "tập trung vào",
+      "example": "This term I will concentrate on writing.",
+      "isKey": false
+    },
+    {
+      "number": 6,
+      "word": "lead to",
+      "type": "phrasal verb",
+      "meaning": "dẫn đến",
+      "example": "Hard work can lead to success.",
+      "isKey": false
+    },
+    {
+      "number": 7,
+      "word": "set aside",
+      "type": "phrasal verb",
+      "meaning": "dành ra (thời gian, tiền)",
+      "example": "We set aside some money every month.",
+      "isKey": false
+    },
+    {
+      "number": 8,
+      "word": "outweigh",
+      "type": "verb",
+      "meaning": "quan trọng hơn, lớn hơn",
+      "example": "The benefits outweigh the risks.",
+      "isKey": false
+    },
+    {
+      "number": 9,
+      "word": "academic",
+      "type": "adjective",
+      "meaning": "thuộc về học thuật, học tập",
+      "example": "The academic year begins in September.",
+      "isKey": false
+    },
+    {
+      "number": 10,
+      "word": "independent",
+      "type": "adjective",
+      "meaning": "độc lập, tự lập",
+      "example": "She is an independent young woman.",
+      "isKey": false
+    },
+    {
+      "number": 11,
+      "word": "responsibility",
+      "type": "noun",
+      "meaning": "trách nhiệm",
+      "example": "Parents have a responsibility to their children.",
+      "isKey": false
+    },
+    {
+      "number": 12,
+      "word": "commitment",
+      "type": "noun",
+      "meaning": "sự cam kết, sự tận tâm",
+      "example": "Volunteering requires a serious commitment.",
+      "isKey": false
+    },
+    {
+      "number": 13,
+      "word": "schedule",
+      "type": "noun",
+      "meaning": "lịch trình, thời gian biểu",
+      "example": "I have a busy schedule this week.",
+      "isKey": false
+    },
+    {
+      "number": 14,
+      "word": "pressure",
+      "type": "noun",
+      "meaning": "áp lực",
+      "example": "He works well under pressure.",
+      "isKey": false
+    },
+    {
+      "number": 15,
+      "word": "drawback",
+      "type": "noun",
+      "meaning": "hạn chế, điểm bất lợi",
+      "example": "One drawback of city life is the noise.",
+      "isKey": false
+    },
+    {
+      "number": 16,
+      "word": "priority",
+      "type": "noun",
+      "meaning": "ưu tiên",
+      "example": "Safety is our first priority.",
+      "isKey": false
+    },
+    {
+      "number": 17,
+      "word": "opportunity",
+      "type": "noun",
+      "meaning": "cơ hội",
+      "example": "This job offers an opportunity to travel.",
+      "isKey": false
+    },
+    {
+      "number": 18,
+      "word": "gradually",
+      "type": "adverb",
+      "meaning": "dần dần",
+      "example": "The weather gradually became warmer.",
+      "isKey": false
+    },
+    {
+      "number": 19,
+      "word": "manageable",
+      "type": "adjective",
+      "meaning": "có thể quản lý, xoay xở được",
+      "example": "The workload is busy but manageable.",
+      "isKey": false
+    },
+    {
+      "number": 20,
+      "word": "achievement",
+      "type": "noun",
+      "meaning": "thành tích, thành tựu",
+      "example": "Finishing the marathon was a real achievement.",
+      "isKey": false
+    }
+  ]
+}

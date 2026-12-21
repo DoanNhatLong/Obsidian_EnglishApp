@@ -1,0 +1,86 @@
+title = "English app: Unit Reading words and Level 1 exercise"
+request = "Reading page shows 20 words; Reading exercises have a Level 1 with 20 fill-in sentences and no Level 2 button"
+output = "`scripts/build-data.mjs`, `src/data/vocabulary.ts`, `src/components/VocabularyTable.tsx`, `UnitPage.tsx`, `FillBlankExercise.tsx`, `ExercisesPage.tsx`"
+
+[[steps]]
+ai = "gemini"
+task = "build-data.mjs reads Reading notes"
+save = "D:/0 CS/english-app/scripts/build-data.mjs"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/scripts/build-data.mjs"]
+prompt = '''
+Extend this script to also read the Reading notes. Keep all existing Vocabulary behaviour and output byte-identical, keep "validate everything first, write only if all pass".
+Per unit folder "Unit N":
+- "Unit N - Reading.md" (optional): first line starts with "# Unit ", has a "Topic:" line, and a "## Words" section (ends at "## Notes" or end of file) with one table of 5 columns # | Word | Type | Meaning | Example. Exactly 20 rows, numbered 1..20, words all distinct. Write unit-N-reading.json with the same shape as the vocabulary JSON: { unit, topic, words: [{ number, word, type, meaning, example, isKey: false }] }.
+- "Unit N - Reading Exercises.md" (optional): same format as the Vocabulary Exercises note, Level 1 table # | Sentence | Answer, but exactly 20 rows, every Answer is one of the 20 reading words and each is used exactly once. Write unit-N-reading-exercises.json with the same shape as the vocabulary exercises JSON. A Reading Exercises note without a Reading note is an error.
+- index.json: add "reading": "unit-N-reading.json" to a unit's skills when it has a Reading note. Units are still listed only if they have a Vocabulary note.
+Reuse the existing functions: give parseExercisesNote the expected row count and wording for the error messages as parameters (error messages for Reading must say Reading and "the unit's 20 words", not "8 key words") instead of copying the function.
+Output only the complete file.
+'''
+
+[[steps]]
+ai = "groq"
+task = "vocabulary.ts per skill"
+save = "D:/0 CS/english-app/src/data/vocabulary.ts"
+inputs = ["D:/0 CS/english-app/src/data/vocabulary.ts"]
+prompt = '''
+Change getVocabulary to `getVocabulary(unit: number, skill: string): VocabularyData | undefined`. The glob must include both "./generated/unit-*-vocabulary.json" and "./generated/unit-*-reading.json" (pass an array to import.meta.glob), and the lookup suffix is `/unit-${unit}-${skill}.json`. Keep the types. Output only the complete file.
+'''
+
+[[steps]]
+ai = "groq"
+task = "VocabularyTable single list"
+save = "D:/0 CS/english-app/src/components/VocabularyTable.tsx"
+inputs = ["D:/0 CS/english-app/src/components/VocabularyTable.tsx"]
+prompt = '''
+Change VocabularyTable so that when no word has isKey true it renders ONE Block with all words, title TEXT.allWords and variant "other". When there are key words, behave exactly as now. Change nothing else. Output only the complete file.
+'''
+
+[[steps]]
+ai = "groq"
+task = "UnitPage shows reading words"
+save = "D:/0 CS/english-app/src/components/UnitPage.tsx"
+inputs = ["D:/0 CS/english-app/src/components/UnitPage.tsx"]
+prompt = '''
+getVocabulary now takes (unit, skill) and returns data for the "vocabulary" and "reading" skills, undefined otherwise. Call it with both arguments and render <VocabularyTable> whenever it returns data, else the existing TEXT.noContent paragraph. Change nothing else. Output only the complete file.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "FillBlankExercise optional next level"
+save = "D:/0 CS/english-app/src/components/FillBlankExercise.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/src/components/FillBlankExercise.tsx"]
+prompt = '''
+Make the prop `onNextLevel` optional. When it is not given, render neither the next-level button nor its hint paragraph. When given, behave exactly as now. Change nothing else. Output only the complete file.
+'''
+
+[[steps]]
+ai = "groq"
+task = "ExercisesPage next level only for vocabulary"
+save = "D:/0 CS/english-app/src/components/ExercisesPage.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/src/components/ExercisesPage.tsx"]
+prompt = '''
+Only one change: pass `onNextLevel` to FillBlankExercise only when skill === "vocabulary", otherwise pass undefined (the prop is now optional). Change nothing else. Output only the complete file.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "Review"
+save = "D:/0 CS/english-app/tasks/reading-level1-review.md"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/scripts/build-data.mjs",
+  "D:/0 CS/english-app/src/data/vocabulary.ts",
+  "D:/0 CS/english-app/src/components/VocabularyTable.tsx",
+  "D:/0 CS/english-app/src/components/UnitPage.tsx",
+  "D:/0 CS/english-app/src/components/FillBlankExercise.tsx",
+  "D:/0 CS/english-app/src/components/ExercisesPage.tsx",
+]
+prompt = '''
+Review against Code Rules.md. Answer each with PASS or FAIL plus one line of evidence:
+1. build-data writes nothing if any note is invalid.
+2. Reading needs exactly 20 words and exactly 20 sentences, each answer used once.
+3. Vocabulary parsing and output are unchanged (8 key words, 8 sentences).
+4. The vocabulary lookup cannot confuse unit 1 with unit 11 or vocabulary with reading.
+5. Only the vocabulary skill shows the next-level button.
+Then list real bugs only. No feature suggestions.
+'''

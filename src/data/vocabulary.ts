@@ -14,12 +14,18 @@ export interface VocabularyData {
 }
 
 const vocabMap = import.meta.glob(
-  "./generated/unit-*-vocabulary.json",
+  [
+    "./generated/unit-*-vocabulary.json",
+    "./generated/unit-*-reading.json",
+  ],
   { eager: true, import: "default" }
 ) as Record<string, VocabularyData>
 
-export function getVocabulary(unit: number): VocabularyData | undefined {
-  const suffix = `unit-${unit}-vocabulary.json`
+export function getVocabulary(
+  unit: number,
+  skill: string
+): VocabularyData | undefined {
+  const suffix = `/unit-${unit}-${skill}.json`
   for (const [path, data] of Object.entries(vocabMap)) {
     if (path.endsWith(suffix)) return data
   }

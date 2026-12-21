@@ -120,7 +120,52 @@ function parseVocabularyNote(content, unitNum) {
   return { topic, rows: allRows };
 }
 
-function parseExercisesNote(content, unitNum, keyWords) {
+function parseReadingNote(content, unitNum) {
+  const lines = content.split(/\r?\n/);
+  if (!lines[0].startsWith("# Unit ")) {
+    throw new Error(`Unit ${unitNum}: first line is not a unit heading`);
+  }
+
+  let topic = "";
+  for (const line of lines) {
+    if (line.startsWith("Topic:")) {
+      topic = line.slice(6).trim();
+      break;
+    }
+  }
+  if (!topic) throw new Error(`Unit ${unitNum}: missing Topic line`);
+
+  const wordsIdx = lines.findIndex(l => l.startsWith("## Words"));
+  if (wordsIdx === -1) throw new Error(`Unit ${unitNum}: missing Words section`);
+  const notesIdx = lines.findIndex(l => l.startsWith("## Notes"));
+  const endIdx = notesIdx === -1 ? lines.length : notesIdx;
+
+  const { rows } = parseTable(lines, wordsIdx, endIdx, "Words table", unitNum, 5);
+
+  if (rows.length !== 20) {
+    throw new Error(`Unit ${unitNum}: Words table: expected 20 rows but found ${rows.length}`);
+  }
+
+  for (let i = 0; i < rows.length; i++) {
+    const num = Number(rows[i][0]);
+    if (num !== i + 1) {
+      throw new Error(`Unit ${unitNum}: Words table, row ${i + 1}: expected # ${i + 1} but found ${num}`);
+    }
+  }
+
+  const wordSet = new Set();
+  for (let i = 0; i < rows.length; i++) {
+    const w = rows[i][1];
+    if (wordSet.has(w)) {
+      throw new Error(`Unit ${unitNum}: Words table, row ${i + 1}: Duplicate word "${w}"`);
+    }
+    wordSet.add(w);
+  }
+
+  return { topic, rows };
+}
+
+function parseExercisesNote(content, unitNum, validWords, expectedRowCount, wordErrorMsg) {
   const lines = content.split(/\r?\n/);
   if (!lines[0].startsWith("# Unit ")) {
     throw new Error(`Unit ${unitNum}: Exercises: first line is not a unit heading`);
@@ -152,8 +197,8 @@ function parseExercisesNote(content, unitNum, keyWords) {
     return cleanCell(cell);
   });
 
-  if (rows.length !== 8) {
-    throw new Error(`Unit ${unitNum}: Level 1 table: expected 8 rows but found ${rows.length}`);
+  if (rows.length !== expectedRowCount) {
+    throw new Error(`Unit ${unitNum}: Level 1 table: expected ${expectedRowCount} rows but found ${rows.length}`);
   }
 
   for (let i = 0; i < rows.length; i++) {
@@ -173,8 +218,8 @@ function parseExercisesNote(content, unitNum, keyWords) {
       throw new Error(`Unit ${unitNum}: Level 1 table, row ${i + 1}: Sentence must have exactly one ___ but found ${underscores}`);
     }
 
-    if (!keyWords.includes(answer)) {
-      throw new Error(`Unit ${unitNum}: Level 1 table, row ${i + 1}: Answer "${answer}" is not one of the unit's 8 key words`);
+    if (!validWords.includes(answer)) {
+      throw new Error(`Unit ${unitNum}: Level 1 table, row ${i + 1}: Answer "${answer}" is not ${wordErrorMsg}`);
     }
     if (usedAnswers.has(answer)) {
       throw new Error(`Unit ${unitNum}: Level 1 table, row ${i + 1}: Answer "${answer}" is used more than once`);
@@ -213,19 +258,21 @@ function writeJson(filePath, data) {
 function main() {
   const units = findUnitFolders();
   const vocabResults = [];
-  const exerciseResults = [];
+  const vocabExerciseResults = [];
+  const readingResults = [];
+  const readingExerciseResults = [];
 
-  // First pass: parse all vocabulary notes
+  // First pass: parse all vocabulary and reading notes
   for (const { num, dir } of units) {
     const vocabPath = join(dir, `Unit ${num} - Vocabulary.md`);
     if (!existsSync(vocabPath)) {
       console.log(`Skipped Unit ${num}: no Vocabulary note`);
       continue;
     }
-    const content = readUtf8(vocabPath);
-    const { topic, rows } = parseVocabularyNote(content, num);
+    const vocabContent = readUtf8(vocabPath);
+    const { topic: vocabTopic, rows: vocabRows } = parseVocabularyNote(vocabContent, num);
 
-    const words = rows.map((r, i) => ({
+    const vocabWords = vocabRows.map((r, i) => ({
       number: i + 1,
       word: r[1],
       type: r[2],
@@ -234,22 +281,49 @@ function main() {
       isKey: i < 8
     }));
 
-    const keyWords = words.filter(w => w.isKey).map(w => w.word);
-    vocabResults.push({ unitData: { unit: num, topic, words }, outFile: join(OUT_DIR, `unit-${num}-vocabulary.json`), keyWords });
+    const keyWords = vocabWords.filter(w => w.isKey).map(w => w.word);
+    vocabResults.push({ unitData: { unit: num, topic: vocabTopic, words: vocabWords }, outFile: join(OUT_DIR, `unit-${num}-vocabulary.json`), keyWords });
+
+    const readingPath = join(dir, `Unit ${num} - Reading.md`);
+    if (existsSync(readingPath)) {
+      const readingContent = readUtf8(readingPath);
+      const { topic: readingTopic, rows: readingRows } = parseReadingNote(readingContent, num);
+
+      const readingWords = readingRows.map((r, i) => ({
+        number: i + 1,
+        word: r[1],
+        type: r[2],
+        meaning: r[3],
+        example: r[4],
+        isKey: false
+      }));
+
+      const allReadingWords = readingWords.map(w => w.word);
+      readingResults.push({ unitData: { unit: num, topic: readingTopic, words: readingWords }, outFile: join(OUT_DIR, `unit-${num}-reading.json`), allReadingWords });
+    }
   }
 
-  // Second pass: parse exercises notes using key words from vocabulary
+  // Second pass: parse exercises notes
   for (const { num, dir } of units) {
-    const exercisesPath = join(dir, `Unit ${num} - Vocabulary Exercises.md`);
-    if (!existsSync(exercisesPath)) continue;
+    const vocabExercisesPath = join(dir, `Unit ${num} - Vocabulary Exercises.md`);
+    if (existsSync(vocabExercisesPath)) {
+      const vocab = vocabResults.find(v => v.unitData.unit === num);
+      if (!vocab) throw new Error(`Unit ${num}: has an Exercises note but no Vocabulary note`);
 
-    const vocab = vocabResults.find(v => v.unitData.unit === num);
-    if (!vocab) throw new Error(`Unit ${num}: has an Exercises note but no Vocabulary note`);
+      const level1 = parseExercisesNote(readUtf8(vocabExercisesPath), num, vocab.keyWords, 8, "one of the unit's 8 key words");
+      const exercisesData = { unit: num, levels: [level1] };
+      vocabExerciseResults.push({ exercisesData, outFile: join(OUT_DIR, `unit-${num}-vocabulary-exercises.json`) });
+    }
 
-    const level1 = parseExercisesNote(readUtf8(exercisesPath), num, vocab.keyWords);
+    const readingExercisesPath = join(dir, `Unit ${num} - Reading Exercises.md`);
+    if (existsSync(readingExercisesPath)) {
+      const reading = readingResults.find(r => r.unitData.unit === num);
+      if (!reading) throw new Error(`Unit ${num}: has a Reading Exercises note but no Reading note`);
 
-    const exercisesData = { unit: num, levels: [level1] };
-    exerciseResults.push({ exercisesData, outFile: join(OUT_DIR, `unit-${num}-vocabulary-exercises.json`) });
+      const level1 = parseExercisesNote(readUtf8(readingExercisesPath), num, reading.allReadingWords, 20, "one of the unit's 20 words");
+      const exercisesData = { unit: num, levels: [level1] };
+      readingExerciseResults.push({ exercisesData, outFile: join(OUT_DIR, `unit-${num}-reading-exercises.json`) });
+    }
   }
 
   // All units parsed successfully, now write
@@ -258,17 +332,33 @@ function main() {
     writeJson(outFile, unitData);
     console.log(`Wrote ${outFile.split(/[/\\]/).pop()} (${unitData.words.length} words)`);
   }
-  for (const { exercisesData, outFile } of exerciseResults) {
+  for (const { exercisesData, outFile } of vocabExerciseResults) {
+    writeJson(outFile, exercisesData);
+    console.log(`Wrote ${outFile.split(/[/\\]/).pop()} (${exercisesData.levels[0].items.length} items)`);
+  }
+  for (const { unitData, outFile } of readingResults) {
+    writeJson(outFile, unitData);
+    console.log(`Wrote ${outFile.split(/[/\\]/).pop()} (${unitData.words.length} words)`);
+  }
+  for (const { exercisesData, outFile } of readingExerciseResults) {
     writeJson(outFile, exercisesData);
     console.log(`Wrote ${outFile.split(/[/\\]/).pop()} (${exercisesData.levels[0].items.length} items)`);
   }
 
   const indexData = {
-    units: vocabResults.map(({ unitData }) => ({
-      unit: unitData.unit,
-      topic: unitData.topic,
-      skills: { vocabulary: `unit-${unitData.unit}-vocabulary.json` }
-    }))
+    units: vocabResults.map(({ unitData }) => {
+      const unitNum = unitData.unit;
+      const skills = { vocabulary: `unit-${unitNum}-vocabulary.json` };
+      const reading = readingResults.find(r => r.unitData.unit === unitNum);
+      if (reading) {
+        skills.reading = `unit-${unitNum}-reading.json`;
+      }
+      return {
+        unit: unitNum,
+        topic: unitData.topic,
+        skills
+      };
+    })
   };
   const indexPath = join(OUT_DIR, "index.json");
   writeJson(indexPath, indexData);

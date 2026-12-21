@@ -50,6 +50,11 @@ function Block({ title, words, variant }: BlockProps) {
 
 export default function VocabularyTable({ words }: Props) {
   const keyWords = words.filter((w) => w.isKey);
+  if (keyWords.length === 0) {
+    // No key words – render a single block with all words
+    return <Block title={TEXT.allWords} words={words} variant="other" />;
+  }
+
   const otherWords = words.filter((w) => !w.isKey);
   return (
     <>

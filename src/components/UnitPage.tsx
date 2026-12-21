@@ -9,7 +9,7 @@ interface Props {
 }
 
 export default function UnitPage({ unit, skill }: Props) {
-  const vocabData = getVocabulary(unit);
+  const vocabData = getVocabulary(unit, skill);
 
   return (
     <main className="page page--unit" data-skill={skill}>
@@ -38,7 +38,7 @@ export default function UnitPage({ unit, skill }: Props) {
       </nav>
 
       <section className="skill-content">
-        {skill === "vocabulary" && vocabData ? (
+        {vocabData ? (
           <VocabularyTable words={vocabData.words} />
         ) : (
           <p>{TEXT.noContent}</p>

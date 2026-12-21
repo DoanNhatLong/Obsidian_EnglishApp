@@ -9,7 +9,7 @@ import { useState } from "react";
 interface FillBlankExerciseProps {
   instruction: string;
   items: ExerciseItem[];
-  onNextLevel: () => void;
+  onNextLevel?: () => void;
 }
 
 export default function FillBlankExercise({ instruction, items, onNextLevel }: FillBlankExerciseProps) {
@@ -98,16 +98,20 @@ export default function FillBlankExercise({ instruction, items, onNextLevel }: F
           {TEXT.scoreLabel}: {graded.score}/{items.length}
         </p>
       )}
-      <button
-        type="button"
-        className="next-level-button"
-        onClick={onNextLevel}
-        disabled={!allCorrect}
-        aria-describedby={allCorrect ? undefined : "next-level-hint"}
-      >
-        {TEXT.nextLevelButton}
-      </button>
-      {!allCorrect && <p className="next-level-hint" id="next-level-hint">{TEXT.nextLevelHint}</p>}
+      {onNextLevel && (
+        <>
+          <button
+            type="button"
+            className="next-level-button"
+            onClick={onNextLevel}
+            disabled={!allCorrect}
+            aria-describedby={allCorrect ? undefined : "next-level-hint"}
+          >
+            {TEXT.nextLevelButton}
+          </button>
+          {!allCorrect && <p className="next-level-hint" id="next-level-hint">{TEXT.nextLevelHint}</p>}
+        </>
+      )}
     </div>
   );
 }
