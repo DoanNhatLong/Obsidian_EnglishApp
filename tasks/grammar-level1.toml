@@ -1,0 +1,18 @@
+title = "English app: Grammar Level 1 data"
+request = "Build unit-N-grammar-exercises.json from the vault so the existing fill-in screen shows Grammar Level 1"
+output = "`scripts/build-data.mjs`"
+
+[[steps]]
+ai = "groq"
+task = "Read Grammar notes in build-data"
+save = "D:/0 CS/english-app/scripts/build-data.mjs"
+inputs = ["D:/0 CS/english-app/scripts/build-data.mjs"]
+prompt = '''
+Add Grammar Level 1 support to this script, change nothing else.
+- For each unit that is already processed (has a Vocabulary note), if "Unit N - Grammar Exercises.md" exists:
+  - "Unit N - Grammar.md" must exist, otherwise throw. It has a "## Words" table with 6 columns "# | Word | Pair | Followed by | Meaning | Example", ending before "## Notes". Words must be distinct.
+  - Parse the exercises note with the existing parseExercisesNote: valid answers are those words, expected row count is the number of words, error message "one of the unit's grammar words". (Its "## Level 2" table is already ignored by that function.)
+  - Write unit-N-grammar-exercises.json as { unit, levels: [level1] }, in the same write-after-everything-parsed phase and with the same log line as the others.
+- Do not add grammar to index.json and do not write a grammar words JSON.
+Output ONLY the JavaScript source of the file. No markdown fences, no marker lines.
+'''

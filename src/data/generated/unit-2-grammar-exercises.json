@@ -1,0 +1,41 @@
+{
+  "unit": 2,
+  "levels": [
+    {
+      "level": 1,
+      "instruction": "Fill in each blank with one of the 6 words. Each word is used once.",
+      "items": [
+        {
+          "number": 1,
+          "sentence": "We cancelled the picnic ___ it was raining heavily.",
+          "answer": "because"
+        },
+        {
+          "number": 2,
+          "sentence": "We cancelled the picnic ___ the heavy rain.",
+          "answer": "because of"
+        },
+        {
+          "number": 3,
+          "sentence": "He passed the exam ___ he did not study much.",
+          "answer": "although"
+        },
+        {
+          "number": 4,
+          "sentence": "She finished the race ___ her injured leg.",
+          "answer": "despite"
+        },
+        {
+          "number": 5,
+          "sentence": "There are ___ students in the library today than yesterday.",
+          "answer": "fewer"
+        },
+        {
+          "number": 6,
+          "sentence": "I drink ___ coffee now than I did last year.",
+          "answer": "less"
+        }
+      ]
+    }
+  ]
+}

@@ -338,3 +338,15 @@ Claude viết đề và 6 câu trong vault. Gemini và Groq viết code. Kiểm 
 | Groq | `exercises.ts`, `OpinionExercise.tsx`, CSS, `ExercisesPage.tsx` | Không có lỗi (có đổi định dạng vài nút không liên quan) | 9.0/10 |
 | Claude | Viết nội dung, giao việc, kiểm tra, xóa dòng thừa | Lời giao việc không nói rõ "chỉ file Reading", góp phần gây lỗi của Gemini | 7.5/10 |
 | Cả tác vụ | | | 7.8/10 |
+
+## 2026-12-21 - Grammar Level 1 trên app
+
+Màn hình điền từ dùng lại nguyên, chỉ thêm script đọc vault. Kiểm tra: build, lint, `check-route`, Chrome thật 360px và 1280px (điền đủ 6 câu, 6/6, không lỗi console).
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| OpenRouter | Sửa `build-data.mjs` | HTTP 400, không ra gì | 0.0/10 |
+| Gemini | Sửa `build-data.mjs` (thay) | HTTP 503 ba lần | 0.0/10 |
+| Groq | Lần 1 sửa file dài; lần 2 viết script ngắn | Lần 1 bị cắt. Lần 2 lấy tiêu đề làm câu hướng dẫn, bỏ qua im lặng khi thiếu file, một khoảng trắng lạ | 6.5/10 |
+| Claude | Chia nhỏ việc, sửa lỗi, kiểm tra | Viết sót dòng hướng dẫn trong vault trước đó | 8.0/10 |
+| Cả tác vụ | | | 7.5/10 |

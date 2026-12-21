@@ -1,0 +1,20 @@
+title = "English app: Grammar Level 1 data (small separate script)"
+request = "Build unit-N-grammar-exercises.json from the vault so the existing fill-in screen shows Grammar Level 1"
+output = "`scripts/build-grammar.mjs`"
+
+[[steps]]
+ai = "groq"
+task = "Write build-grammar.mjs"
+save = "D:/0 CS/english-app/scripts/build-grammar.mjs"
+inputs = ["D:/0 CS/english-app/scripts/seed-grammar.mjs"]
+prompt = '''
+Write scripts/build-grammar.mjs (Node ESM, built-in modules only, about 60 lines), in the style of seed-grammar.mjs.
+Vault: "D:/0 CS/English" (optional first CLI argument overrides it). Output folder: src/data/generated next to the scripts folder (resolve from import.meta.url, use fileURLToPath).
+For every folder "Unit N" that has "Unit N - Grammar Exercises.md":
+- "Unit N - Grammar.md" must exist. Its "## Words" table columns: # | Word | Pair | Followed by | Meaning | Example. Words must be distinct.
+- The exercises note has "## Level 1": first one instruction text line, then a table # | Sentence | Answer. Read only that section (it ends at the next "## " heading; a "## Level 2" section follows and is ignored).
+- Validate: instruction present; row count equals the number of words; # runs 1..n; each sentence has exactly one ___; each answer is one of the words and used once. Remove backticks and * from the instruction and sentences (keep ___).
+- Output unit-N-grammar-exercises.json (2-space JSON, utf8): { "unit": N, "levels": [ { "level": 1, "instruction": "...", "items": [ { "number": 1, "sentence": "...", "answer": "..." } ] } ] }
+Validate all units first, write files only if everything is valid. On error print "Error: Unit N: ..." and set a non-zero exit code. Log "Wrote <file> (<n> items)" per file.
+Output only the code.
+'''
