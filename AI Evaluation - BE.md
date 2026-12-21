@@ -24,3 +24,15 @@ Yêu cầu của người dùng: thẻ từ ở Level 2 chỉ là 10 từ tươn
 | OpenRouter | Đổi SQL để trả cả từ của từng câu, `words` = từ của các câu đã chọn (xáo riêng), kiểm tra tồn tại unit bằng `COUNT(*)`; viết lại test (test mới: lượt chơi ngẫu nhiên, câu không chứa từ đáp án; thay `Assert.Equal` bằng `Assert.Single` ở chỗ cần) | Không có lỗi. Còn 1 cảnh báo xUnit2013 ở chỗ kiểm tra "đúng một thuộc tính" của thân lỗi (cố ý, không sửa) | 9.2/10 |
 | Claude | Giao việc rõ (không gửi từ cùng câu), kiểm tra trên bản sao | Chưa kiểm tra trên server thật | 8.0/10 |
 | Cả tác vụ | | | 8.8/10 |
+
+## 2026-12-21 - API lượt Grammar Level 2
+
+Không viết test (theo yêu cầu). Kiểm tra: build, gọi 20 lượt với DB thật và đối chiếu vault (18 câu, mỗi từ 3, gặp đủ 60 câu), đầu vào sai 400/404, API Vocabulary vẫn 200.
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| OpenRouter | Viết endpoint | HTTP 400, không ra gì | 0.0/10 |
+| Gemini | Viết endpoint (thay OpenRouter) | Một `using` thừa | 9.0/10 |
+| Groq | Rà soát | 2 trong 3 ý sai (đòi dùng bảng Vocabulary; cho rằng `RAND()` trong cửa sổ không chạy được) | 3.0/10 |
+| Claude | Giao việc, kiểm tra | Không | 8.5/10 |
+| Cả tác vụ | | | 8.5/10 |

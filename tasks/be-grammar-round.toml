@@ -1,0 +1,36 @@
+title = "English app BE: GET grammar round endpoint (Level 2)"
+request = "GET /api/units/{unit}/grammar/level2/round returning the unit's grammar words and 3 random sentences per word, shuffled. No tests."
+output = "`server/Features/Grammar/GetGrammarRoundEndpoint.cs`"
+
+[[steps]]
+ai = "gemini"
+task = "GetGrammarRoundEndpoint.cs"
+save = "D:/0 CS/english-app/server/Features/Grammar/GetGrammarRoundEndpoint.cs"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules - BE.md",
+  "D:/0 CS/english-app/server/Program.cs",
+  "D:/0 CS/english-app/server/Features/Level2/GetRoundEndpoint.cs",
+]
+prompt = '''
+Write server/Features/Grammar/GetGrammarRoundEndpoint.cs: a FastEndpoints endpoint for GET /api/units/{unit}/grammar/level2/round, namespace Server.Features.Grammar.
+Follow GetRoundEndpoint.cs exactly for style, unit validation (400), 404, 500 on MySqlException, response shape and error records.
+
+Differences:
+- Tables: GrammarWords(Id, Unit, Word, Pair) and GrammarSentences(Id, WordId, Sentence). Names are case sensitive.
+- words: every GrammarWords.Word of the unit, ordered by Id (NOT shuffled). 404 when the unit has none.
+- questions: exactly 3 random sentences for EACH word of the unit (fewer only if a word has fewer), in one MySQL 8 query using ROW_NUMBER() OVER (PARTITION BY WordId ORDER BY RAND()) and keeping row numbers 1..3. Then shuffle in C# and number 1..n.
+- The response is { words, questions: [{ id, number, sentence }] }. Never reveal which word answers a question.
+- Keep it short. Do not write tests. Output only the code.
+'''
+
+[[steps]]
+ai = "groq"
+task = "Review grammar endpoint"
+save = "D:/0 CS/english-app/tasks/be-grammar-round-review.md"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules - BE.md",
+  "D:/0 CS/english-app/server/Features/Grammar/GetGrammarRoundEndpoint.cs",
+]
+prompt = '''
+Review this endpoint against Code Rules - BE.md. The tables GrammarWords(Id, Unit, Word, Pair) and GrammarSentences(Id, WordId, Sentence) exist. It must return the unit's words and 3 random sentences per word, shuffled, without revealing answers. List only real bugs, ordered by severity, one line each. If there are none, say "No bugs". Do not suggest extra features or tests.
+'''

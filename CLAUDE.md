@@ -5,6 +5,7 @@ Self-study app for IELTS English. It reads the user's notes in `D:\0 CS\English`
 - Communicate with the user in Vietnamese.
 - Claude does not write the app code. For frontend (`src/`) and backend (`server/`) Claude delegates it to Groq, OpenRouter and Gemini, then checks the result.
 - All database work (`init.sql`, `docker-compose.yml`, the `english_mysql` container) is done by Claude itself. Never call an agent or AI for it, and never send DB content or passwords to one.
+- Write tests only when the user asks for them. By default a backend task delivers the API only (no test files); still check it by building and calling it.
 - All display and UI is built with React (see `docs/Code Rules.md`).
 - Never change the notes in `D:\0 CS\English` from a code task. The app only reads them.
 - Before a task likely to use more than ~10,000 tokens, tell the user what will be done, the estimate and a cheaper option, then wait for agreement.

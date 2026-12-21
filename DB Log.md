@@ -19,3 +19,10 @@ Nhật ký thay đổi database, cũ nhất ở trên. Claude tự làm và tự
 - **Vì sao:** `GET round` đọc từ DB; với 5 câu mẫu chỉ ra 1 câu mỗi lượt.
 - **Đã thử:** MySQL tạm (init rồi seed: 0 dòng rồi 20 từ, 100 câu) và container thật (nạp 2 lần: vẫn 20 từ, 100 câu, mỗi từ đúng 5 câu). `GET round` trả 10 câu khác nhau mỗi lượt.
 - **Áp lên `english_mysql`:** có (người dùng đồng ý làm phần B). Dữ liệu cũ bị thay: 5 câu mẫu `compulsory` (cùng nội dung đã nằm trong 100 câu mới).
+
+## 2026-12-21 - Thêm bảng và 60 câu Grammar của Unit 2
+
+- **Thay đổi:** thêm vào `init.sql` hai bảng `GrammarWords` (Unit, Word, Pair) và `GrammarSentences`; thêm `scripts/seed-grammar.mjs` sinh `db/seed-grammar.sql` từ vault (6 từ, mỗi từ 10 câu).
+- **Vì sao:** Level 2 Grammar lấy ngẫu nhiên 18 câu (mỗi từ 3). Tách bảng để 6 từ này không lọt vào lượt Vocabulary và nạp lại bên này không xóa bên kia.
+- **Đã thử:** MySQL 8.0 tạm (init 2 lần, seed 2 lần, mỗi từ 10 câu, CHECK chặn câu không có chỗ trống), đã xóa container tạm.
+- **Áp lên `english_mysql`:** có, chỉ chạy 2 lệnh `CREATE TABLE` mới và seed; dữ liệu Vocabulary giữ nguyên.
