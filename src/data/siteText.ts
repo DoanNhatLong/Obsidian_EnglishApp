@@ -76,8 +76,10 @@ export const TEXT = {
   level2Instruction: "Fill each blank with the word that fits best. Each word in the bank is used exactly once.",
   roundLoading: "Loading sentences...",
   roundError: "Cannot reach the server. Start it with dotnet run in the server folder.",
+  checkError: "Could not check your answers. Try again.",
   roundRetry: "Try again",
   roundEmpty: "No sentences are available for this unit yet.",
+  grammarRoundInstruction: "Choose the correct word for each sentence.",
+  grammarAnswered: "Answered",
   newRoundButton: "New round"
 } as const;
-

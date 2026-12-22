@@ -1,0 +1,80 @@
+title = "English app: check Level 2 answers (vocabulary and grammar)"
+request = "POST check endpoint and a Check button on both Level 2 screens"
+output = "`CheckAnswersEndpoint.cs`, `round.ts`, `siteText.ts`, `Level2Exercise.tsx`, `GrammarRoundExercise.tsx/.css`"
+
+[[steps]]
+ai = "groq"
+task = "BE: CheckAnswersEndpoint.cs"
+save = "D:/0 CS/english-app/server/Features/Level2/CheckAnswersEndpoint.cs"
+inputs = ["D:/0 CS/english-app/docs/Code Rules - BE.md", "D:/0 CS/english-app/server/Features/Level2/GetRoundEndpoint.cs"]
+prompt = '''
+Write server/Features/Level2/CheckAnswersEndpoint.cs, same namespace and style as GetRoundEndpoint.cs.
+POST /api/units/{unit}/{skill}/level2/check, AllowAnonymous.
+Body: { "answers": [ { "id": 52, "word": "less" } ] } where id is a sentence id.
+200: { "score": n, "total": n, "results": [ { "id": 52, "correct": true, "answer": "less" } ] } in request order. Comparison ignores case and surrounding spaces.
+- unit 1..255 else 400; skill looked up in GetRoundEndpoint.Skills (reuse it, do not copy it) else 404.
+- answers required, 1..100 items, no null item, no null or blank word, ids unique, else 400.
+- One parameterized Dapper query: sentence id and word for the ids, joined to words WHERE Unit = @unit (IN @ids). If any id is not found in that unit and skill: 400.
+- MySqlException: 500 "Database error.", same error record as GetRoundEndpoint.ErrorResponse (reuse it).
+- Do not name any member "Config".
+Include the Request, AnswerItem, Response, ResultItem and row types. No tests. Output only the complete C# file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "FE: round.ts"
+save = "D:/0 CS/english-app/src/data/round.ts"
+inputs = ["D:/0 CS/english-app/src/data/round.ts"]
+prompt = '''
+Add, without changing existing code:
+export interface CheckResult { score: number; total: number; results: { id: number; correct: boolean; answer: string }[] }
+export async function checkAnswers(unit: number, skill: "vocabulary" | "grammar", answers: { id: number; word: string }[]): Promise<CheckResult>
+It POSTs JSON { answers } to /api/units/{unit}/{skill}/level2/check and throws an Error when the response is not ok.
+Output only the whole TypeScript file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "FE: siteText"
+save = "D:/0 CS/english-app/src/data/siteText.ts"
+inputs = ["D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Add to TEXT only: checkError: "Could not check your answers. Try again.". Change nothing else.
+Output only the whole TypeScript file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "FE: Check in Level2Exercise.tsx"
+save = "D:/0 CS/english-app/src/components/Level2Exercise.tsx"
+inputs = ["D:/0 CS/english-app/src/components/Level2Exercise.tsx", "D:/0 CS/english-app/src/components/FillBlankExercise.tsx", "D:/0 CS/english-app/src/components/SentenceCard.tsx", "D:/0 CS/english-app/src/data/round.ts", "D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Add answer checking to Level2Exercise.tsx, change nothing else.
+- A Check button (class "check-button", TEXT.checkButton) as the first button in .exercise-actions, disabled until every blank is filled (show TEXT.checkHint like FillBlankExercise does) and while a request is running.
+- On click call checkAnswers(unit, "vocabulary", answers) with answers = question id + placed word.
+- Keep the result in state together with the key JSON.stringify([question ids, placements]) taken at click time. Show the result only while that key equals the current one, so editing, Reset or New round hides it, even if the response arrives late.
+- While shown: pass result "correct"/"wrong" and the right answer (matched by id) to SentenceCard, and show <p className="score" role="status">{TEXT.scoreLabel}: {score}/{total}</p>.
+- On failure show <p role="alert">{TEXT.checkError}</p>; clear it on the next click.
+Keep .ts/.tsx extensions in imports. Output only the whole TSX file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "FE: Check in GrammarRoundExercise.tsx"
+save = "D:/0 CS/english-app/src/components/GrammarRoundExercise.tsx"
+inputs = ["D:/0 CS/english-app/src/components/GrammarRoundExercise.tsx", "D:/0 CS/english-app/src/components/Level2Exercise.tsx", "D:/0 CS/english-app/src/data/round.ts", "D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Add answer checking to GrammarRoundExercise.tsx exactly the way Level2Exercise.tsx does it (same button, hint, result key, score, error), with skill "grammar" and the chosen words. Change nothing else.
+While a result is shown, each <li> gets the extra class "is-correct" or "is-wrong" and shows <span className="result-label">{TEXT.correctLabel or TEXT.wrongLabel}</span>, and for a wrong one <p className="answer-note">{TEXT.answerLabel}: {answer}</p>.
+Output only the whole TSX file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "FE: result colours"
+save = "D:/0 CS/english-app/src/components/GrammarRoundExercise.css"
+inputs = ["D:/0 CS/english-app/src/components/GrammarRoundExercise.css", "D:/0 CS/english-app/src/components/FillBlankExercise.css"]
+prompt = '''
+Add rules for .choice-card.is-correct and .choice-card.is-wrong (and .result-label / .answer-note inside a .choice-card) using the same colours that FillBlankExercise.css uses for .sentence-card results. Change nothing else.
+Output only the whole CSS file, no markdown fences, no marker lines.
+'''

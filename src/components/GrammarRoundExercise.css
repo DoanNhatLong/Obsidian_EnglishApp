@@ -1,0 +1,106 @@
+.choice-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.choice-card {
+  background: var(--practice-surface);
+  color: var(--practice-text);
+  padding: 0.75rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* highlighted word that has been chosen */
+.choice-blank {
+  background: var(--practice-accent);
+  color: #0b1020;
+  padding: 0 0.25rem;
+  border-radius: 0.25rem;
+}
+
+/* container for the option buttons */
+.choice-card > div[role="group"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* option buttons */
+.choice-button {
+  min-height: 2.75rem;               /* ≈44 px */
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+}
+
+/* pressed (selected) state */
+.choice-button[aria-pressed="true"] {
+  background: var(--practice-accent);
+  color: #0b1020;
+}
+
+/* hover */
+.choice-button:hover {
+  border-color: var(--practice-accent);
+}
+
+/* focus-visible */
+.choice-button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* result styling for choice cards */
+.choice-card.is-correct {
+  border-left: 4px solid #4ade80;
+}
+
+.choice-card.is-wrong {
+  border-left: 4px solid #f87171;
+}
+
+.choice-card.is-correct .result-label {
+  color: #4ade80;
+}
+
+.choice-card.is-wrong .result-label {
+  color: #f87171;
+}
+
+.choice-card.is-correct .answer-note {
+  color: #4ade80;
+}
+
+.choice-card.is-wrong .answer-note {
+  color: #f87171;
+}
+
+/* ensure no horizontal scroll on small screens */
+@media (max-width: 360px) {
+  .choice-list,
+  .choice-card > div[role="group"] {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* reduced‑motion */
+@media (prefers-reduced-motion: no-preference) {
+  .choice-button,
+  .choice-blank {
+    transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, outline 0.15s ease;
+  }
+}

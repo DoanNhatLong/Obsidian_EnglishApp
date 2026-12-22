@@ -1,7 +1,7 @@
 using Dapper;
 using FastEndpoints;
 using MySqlConnector;
-using MySqlDataSource = MySqlConnector.MySqlDataSource;
+using System.Text.Json.Serialization;
 
 namespace Server.Features.Level2;
 
@@ -9,7 +9,7 @@ public sealed class GetRoundEndpoint : Endpoint<GetRoundEndpoint.Request, GetRou
 {
     private readonly MySqlDataSource _db;
 
-    private static readonly Dictionary<string, (string WordsTable, string SentencesTable, int DefaultCount)> Config = new(StringComparer.OrdinalIgnoreCase)
+    internal static readonly Dictionary<string, (string WordsTable, string SentencesTable, int DefaultCount)> Skills = new(StringComparer.OrdinalIgnoreCase)
     {
         ["vocabulary"] = ("Words", "Level2Sentences", 10),
         ["grammar"] = ("GrammarWords", "GrammarSentences", 18)
@@ -36,7 +36,7 @@ public sealed class GetRoundEndpoint : Endpoint<GetRoundEndpoint.Request, GetRou
             return;
         }
 
-        if (!Config.TryGetValue(req.Skill, out var tableConfig))
+        if (!Skills.TryGetValue(req.Skill, out var tableConfig))
         {
             await SendResultAsync(Results.Json(new ErrorResponse("Skill not found."), statusCode: 404));
             return;
@@ -93,17 +93,42 @@ public sealed class GetRoundEndpoint : Endpoint<GetRoundEndpoint.Request, GetRou
                 return;
             }
 
+            // Load options for grammar skill: words sharing the same Pair, ordered by Id
+            var optionsMap = new Dictionary<int, List<string>>();
+            if (req.Skill.Equals("grammar", StringComparison.OrdinalIgnoreCase))
+            {
+                var pairData = await conn.QueryAsync<PairRow>("SELECT Word, Pair FROM GrammarWords WHERE Unit = @unit ORDER BY Id", new { unit = req.Unit });
+                var wordToPair = pairData.ToDictionary(x => x.Word, x => x.Pair);
+                var pairOptions = pairData
+                    .GroupBy(x => x.Pair)
+                    .ToDictionary(g => g.Key, g => g.Select(x => x.Word).ToList());
+                foreach (var row in rowList)
+                {
+                    if (wordToPair.TryGetValue(row.Word, out var pair) && pairOptions.TryGetValue(pair, out var opts))
+                    {
+                        optionsMap[row.Id] = opts.Take(2).ToList();
+                    }
+                }
+            }
+
             var rng = Random.Shared;
 
             var words = rowList.Select(r => r.Word).Distinct().ToList();
             words.Shuffle(rng);
-
             rowList.Shuffle(rng);
+
+            var questions = rowList.Select((q, i) => new RoundResponse.Question
+            {
+                Id = q.Id,
+                Number = i + 1,
+                Sentence = q.Sentence,
+                Options = optionsMap.TryGetValue(q.Id, out var opt) ? opt : null
+            }).ToList();
 
             var resp = new RoundResponse
             {
                 Words = words,
-                Questions = rowList.Select((q, i) => new RoundResponse.Question(q.Id, i + 1, q.Sentence)).ToList()
+                Questions = questions
             };
 
             await SendAsync(resp, 200, ct);
@@ -126,12 +151,21 @@ public sealed class GetRoundEndpoint : Endpoint<GetRoundEndpoint.Request, GetRou
         public List<string> Words { get; init; } = [];
         public List<Question> Questions { get; init; } = [];
 
-        public sealed record Question(int Id, int Number, string Sentence);
+        public sealed record Question
+        {
+            public int Id { get; init; }
+            public int Number { get; init; }
+            public string Sentence { get; init; } = string.Empty;
+            [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+            public List<string>? Options { get; init; } = null;
+        }
     }
 
     public sealed record ErrorResponse(string Error);
 
     private sealed record QuestionRow(int Id, string Sentence, string Word);
+
+    private sealed record PairRow(string Word, string Pair);
 }
 
 file static class ListExtensions

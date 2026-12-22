@@ -3,6 +3,7 @@ import { getExercises } from "../data/exercises.ts";
 import FillBlankExercise from "./FillBlankExercise.tsx";
 import Level2Exercise from "./Level2Exercise.tsx";
 import OpinionExercise from "./OpinionExercise.tsx";
+import GrammarRoundExercise from "./GrammarRoundExercise.tsx";
 
 type Props = {
   unit: number;
@@ -27,6 +28,20 @@ export default function ExercisesPage({ unit, skill, level }: Props) {
         <>
           <h2 className="level-title">{TEXT.levelTwoTitle}</h2>
           <Level2Exercise key={`${unit}-${skill}`} unit={unit} />
+          <button
+            type="button"
+            className="back-level-button"
+            onClick={handleBackToLevel1}
+          >
+            {TEXT.backToLevelOne}
+          </button>
+        </>
+      );
+    } else if (skill === "grammar") {
+      body = (
+        <>
+          <h2 className="level-title">{TEXT.levelTwoTitle}</h2>
+          <GrammarRoundExercise key={`${unit}-${skill}`} unit={unit} />
           <button
             type="button"
             className="back-level-button"
@@ -79,7 +94,9 @@ export default function ExercisesPage({ unit, skill, level }: Props) {
             instruction={level1.instruction}
             items={level1.items}
             onNextLevel={
-              skill === "vocabulary" || !!exercisesData?.opinion
+              skill === "vocabulary" ||
+              skill === "grammar" ||
+              !!exercisesData?.opinion
                 ? () => {
                     window.location.hash = `#/unit-${unit}/${skill}/exercises/level-2`;
                   }

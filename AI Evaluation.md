@@ -350,3 +350,25 @@ Màn hình điền từ dùng lại nguyên, chỉ thêm script đọc vault. Ki
 | Groq | Lần 1 sửa file dài; lần 2 viết script ngắn | Lần 1 bị cắt. Lần 2 lấy tiêu đề làm câu hướng dẫn, bỏ qua im lặng khi thiếu file, một khoảng trắng lạ | 6.5/10 |
 | Claude | Chia nhỏ việc, sửa lỗi, kiểm tra | Viết sót dòng hướng dẫn trong vault trước đó | 8.0/10 |
 | Cả tác vụ | | | 7.5/10 |
+
+## 2026-12-21 - Grammar Level 2 (2 nút mỗi câu)
+
+BE trả thêm `options` cho câu Grammar, FE có màn hình chọn. Không viết test. Kiểm tra: build BE/FE, lint, `check-route`, gọi API cả hai phần, Chrome thật 360px và 1280px (từ Level 1 sang, chọn 18 câu, Reset, New round, F5).
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| OpenRouter (model mới) | Endpoint, `GrammarRoundExercise.tsx` | Chậm (khoảng 5 phút mỗi file). `[property:]` làm `JsonIgnore` vô hiệu, lỗi build TS, thừa dấu `$`, thiếu số câu | 6.5/10 |
+| Groq | `round.ts`, `siteText.ts`, CSS, `ExercisesPage.tsx` | Hover trông giống đã chọn | 8.5/10 |
+| Claude | Giao việc, sửa lỗi nhỏ, kiểm tra | Không | 8.5/10 |
+| Cả tác vụ | | | 7.8/10 |
+
+## 2026-12-21 - Chấm đúng sai Level 2 (Vocabulary và Grammar)
+
+API `POST .../level2/check`, nút Check ở hai màn hình. Không viết test mới. Kiểm tra: build, lint, `check-route`, test cũ, gọi API (đúng hết, một câu sai, hoa thường, 9 đầu vào sai), Chrome thật 360px và 1280px.
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| Gemini | Endpoint (lần đầu), hai màn hình (vài lần 503) | File endpoint bị cắt cụt mà không báo lỗi. Hai màn hình đúng | 6.5/10 |
+| Groq | Endpoint (làm lại), `round.ts`, `siteText.ts`, CSS | Trả lại từ người học gửi thay vì đáp án đúng; một cảnh báo tên, một `using` thừa | 7.0/10 |
+| Claude | Giao việc, sửa lỗi, kiểm tra | Không | 9.0/10 |
+| Cả tác vụ | | | 7.8/10 |

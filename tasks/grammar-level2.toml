@@ -1,0 +1,74 @@
+title = "English app: Grammar Level 2 (two buttons per sentence)"
+request = "18 random grammar sentences, each with the two words of its confusing pair as buttons. No checking yet."
+output = "`GetRoundEndpoint.cs`, `round.ts`, `GrammarRoundExercise.tsx/.css`, `siteText.ts`, `ExercisesPage.tsx`"
+
+[[steps]]
+ai = "openrouter"
+task = "BE: options for grammar questions"
+save = "D:/0 CS/english-app/server/Features/Level2/GetRoundEndpoint.cs"
+inputs = ["D:/0 CS/english-app/docs/Code Rules - BE.md", "D:/0 CS/english-app/server/Features/Level2/GetRoundEndpoint.cs"]
+prompt = '''
+Change GetRoundEndpoint.cs as little as possible. The table GrammarWords has an extra column Pair (two words of a unit share a Pair value, e.g. "because" and "because of").
+For skill grammar only, each question in the response gets "options": the words of the same unit that share the Pair of the sentence's word (the two choices), ordered by Id. Load them with one extra query (SELECT Word, Pair FROM GrammarWords WHERE Unit = @unit ORDER BY Id) and map in C#.
+For vocabulary the "options" property must be absent from the JSON (use [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] on a nullable List<string>? Options).
+Output only the whole C# file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "FE: round.ts"
+save = "D:/0 CS/english-app/src/data/round.ts"
+inputs = ["D:/0 CS/english-app/src/data/round.ts"]
+prompt = '''
+Change only this: RoundQuestion gets "options?: string[]", and fetchRound gets a third parameter skill: "vocabulary" | "grammar" = "vocabulary" used in the URL /api/units/{unit}/{skill}/level2/round. Existing callers must keep working unchanged.
+Output only the whole TypeScript file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "FE: siteText strings"
+save = "D:/0 CS/english-app/src/data/siteText.ts"
+inputs = ["D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Add to TEXT only: grammarRoundInstruction: "Choose the correct word for each sentence.", grammarAnswered: "Answered". Change nothing else.
+Output only the whole TypeScript file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "openrouter"
+task = "FE: GrammarRoundExercise.tsx"
+save = "D:/0 CS/english-app/src/components/GrammarRoundExercise.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/src/components/Level2Exercise.tsx", "D:/0 CS/english-app/src/data/round.ts", "D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Write src/components/GrammarRoundExercise.tsx, default export, props { unit: number }.
+Copy the structure of Level2Exercise.tsx for loading, error/retry, empty, Reset and New round (same TEXT strings and class names), but:
+- call fetchRound(unit, controller.signal, "grammar");
+- no word bank, no drag and drop, no SentenceCard;
+- instruction TEXT.grammarRoundInstruction; then <ol className="choice-list">, one <li className="choice-card"> per question: the number, the sentence with its "___" replaced by the chosen word (in <strong className="choice-blank">) or "___" when nothing is chosen, then one <button type="button" className="choice-button" aria-pressed={chosen === option}> per question.options inside a <div role="group" aria-label={`${TEXT.blankLabel} ${question.number}`}>. Clicking a button sets that question's choice (it can be changed).
+- below the list show `${TEXT.grammarAnswered}: ${answered}/${total}` with role="status". No checking, the server sends no answers.
+Imports: "./FillBlankExercise.css", "./Level2Exercise.css", "./GrammarRoundExercise.css". Imports of TS files keep the .ts/.tsx extension.
+Output only the whole TSX file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "FE: GrammarRoundExercise.css"
+save = "D:/0 CS/english-app/src/components/GrammarRoundExercise.css"
+inputs = ["D:/0 CS/english-app/src/components/GrammarRoundExercise.tsx", "D:/0 CS/english-app/src/components/OpinionExercise.css", "D:/0 CS/english-app/src/components/FillBlankExercise.css"]
+prompt = '''
+Write GrammarRoundExercise.css for .choice-list, .choice-card, .choice-blank and .choice-button (with [aria-pressed="true"], :hover, :focus-visible). Use the same colours/variables and look as the given CSS files (dark theme, readable contrast), buttons at least 44px high, no horizontal scroll at 360px. Short.
+Output only CSS, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "FE: ExercisesPage"
+save = "D:/0 CS/english-app/src/components/ExercisesPage.tsx"
+inputs = ["D:/0 CS/english-app/src/components/ExercisesPage.tsx"]
+prompt = '''
+Change only this:
+1. Import GrammarRoundExercise from "./GrammarRoundExercise.tsx".
+2. In the level 2 branch add a case for skill === "grammar", exactly like the vocabulary case but rendering <GrammarRoundExercise key={`${unit}-${skill}`} unit={unit} />.
+3. onNextLevel is also passed when skill === "grammar".
+Keep every other line as it is. Output only the whole TSX file, no markdown fences, no marker lines.
+'''
