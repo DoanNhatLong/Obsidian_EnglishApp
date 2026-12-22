@@ -1,0 +1,28 @@
+.speak-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  min-height: 32px;
+  margin-left: 0.4rem;
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  border-radius: 0.25rem;
+  transition: background 0.15s ease, color 0.15s ease, outline 0.15s ease;
+}
+
+/* hover state – subtle tint */
+.speak-button:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
+/* focus‑visible – clear outline */
+.speak-button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}

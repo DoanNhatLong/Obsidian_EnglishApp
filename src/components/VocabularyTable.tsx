@@ -1,5 +1,13 @@
+import "./VocabularyTable.css";
 import type { VocabularyWord } from "../data/vocabulary.ts";
 import { TEXT } from "../data/siteText.ts";
+
+function speak(text: string) {
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = "en-GB";
+  window.speechSynthesis.speak(u);
+}
 
 type Props = {
   words: VocabularyWord[];
@@ -35,7 +43,19 @@ function Block({ title, words, variant }: BlockProps) {
             {words.map((w) => (
               <tr key={w.number}>
                 <td>{w.number}</td>
-                <td>{w.word}</td>
+                <td>
+                  {w.word}
+                  {"speechSynthesis" in window && (
+                    <button
+                      type="button"
+                      className="speak-button"
+                      aria-label={`${TEXT.speakLabel} ${w.word}`}
+                      onClick={() => speak(w.word)}
+                    >
+                      🔊
+                    </button>
+                  )}
+                </td>
                 <td>{w.type}</td>
                 <td>{w.meaning}</td>
                 <td>{w.example}</td>
@@ -51,7 +71,6 @@ function Block({ title, words, variant }: BlockProps) {
 export default function VocabularyTable({ words }: Props) {
   const keyWords = words.filter((w) => w.isKey);
   if (keyWords.length === 0) {
-    // No key words – render a single block with all words
     return <Block title={TEXT.allWords} words={words} variant="other" />;
   }
 

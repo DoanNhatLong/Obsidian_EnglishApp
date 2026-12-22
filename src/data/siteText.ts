@@ -79,6 +79,7 @@ export const TEXT = {
   checkError: "Could not check your answers. Try again.",
   roundRetry: "Try again",
   roundEmpty: "No sentences are available for this unit yet.",
+  speakLabel: "Listen to",
   grammarRoundInstruction: "Choose the correct word for each sentence.",
   grammarAnswered: "Answered",
   newRoundButton: "New round"

@@ -1,0 +1,28 @@
+title = "English app: Writing words and Level 1"
+request = "Build unit-N-writing.json and unit-N-writing-exercises.json from the vault so the existing table and fill-in screens show Writing."
+output = "`scripts/build-writing.mjs`, `src/data/vocabulary.ts`"
+
+[[steps]]
+ai = "openrouter"
+task = "Write build-writing.mjs"
+save = "D:/0 CS/english-app/scripts/build-writing.mjs"
+inputs = ["D:/0 CS/english-app/scripts/build-grammar.mjs", "D:/0 CS/English/Unit 2/Unit 2 - Writing.md", "D:/0 CS/English/Unit 2/Unit 2 - Writing Exercises.md"]
+prompt = '''
+Write scripts/build-writing.mjs (Node ESM, built-in modules only), in the style of build-grammar.mjs (same vault default, same output folder, same validate-everything-then-write approach, same error style "Error: Unit N: ...", non-zero exit code on error).
+For every folder "Unit N" that has "Unit N - Writing.md":
+- First line must start with "# Unit ". A line "Topic: ..." gives the topic (required).
+- "## Key words" (its heading may continue, e.g. "(first 8)") has a table of exactly 8 rows and "## Other words" a table of exactly 12 rows. Columns: # | Word | Type | Meaning | Example, every cell non-empty. # runs 1..20 across both tables, words distinct. Remove backticks and * from cells.
+- Write unit-N-writing.json: { "unit": N, "topic": "...", "words": [ { "number": 1, "word": "...", "type": "...", "meaning": "...", "example": "...", "isKey": true } ] } with isKey true for the first 8.
+- If "Unit N - Writing Exercises.md" exists: "## Level 1" has one instruction line then a table # | Sentence | Answer, exactly 8 rows, # 1..8, each sentence has exactly one ___, each answer is one of the 8 key words and used once (remove backticks and * from the instruction and sentences). Write unit-N-writing-exercises.json: { "unit": N, "levels": [ { "level": 1, "instruction": "...", "items": [ { "number": 1, "sentence": "...", "answer": "..." } ] } ] }.
+The instruction line is the first non-empty line after the "## Level 1" heading line that is not a table row (skip the heading line itself). Log "Wrote <file>" per file. Output only the code.
+'''
+
+[[steps]]
+ai = "groq"
+task = "vocabulary.ts"
+save = "D:/0 CS/english-app/src/data/vocabulary.ts"
+inputs = ["D:/0 CS/english-app/src/data/vocabulary.ts"]
+prompt = '''
+Add "./generated/unit-*-writing.json" to the import.meta.glob list, change nothing else.
+Output only the whole TypeScript file, no markdown fences, no marker lines.
+'''

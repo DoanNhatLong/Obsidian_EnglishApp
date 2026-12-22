@@ -1,0 +1,35 @@
+title = "English app: listen button for each word"
+request = "A button next to each word in the words table that reads the word aloud with the browser speech synthesis."
+output = "`VocabularyTable.tsx`, `VocabularyTable.css`, `siteText.ts`"
+
+[[steps]]
+ai = "groq"
+task = "siteText"
+save = "D:/0 CS/english-app/src/data/siteText.ts"
+inputs = ["D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Add to TEXT only: speakLabel: "Listen to". Change nothing else.
+Output only the whole TypeScript file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "VocabularyTable.tsx"
+save = "D:/0 CS/english-app/src/components/VocabularyTable.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/src/components/VocabularyTable.tsx"]
+prompt = '''
+In the Word cell of each row, after the word, add <button type="button" className="speak-button" aria-label={`${TEXT.speakLabel} ${w.word}`} onClick={() => speak(w.word)}>🔊</button>.
+Add at module level: function speak(text: string) { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = "en-GB"; window.speechSynthesis.speak(u); }
+Render the button only when "speechSynthesis" in window. Import "./VocabularyTable.css". Change nothing else; keep .ts/.tsx extensions in imports.
+Output only the whole TSX file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "VocabularyTable.css"
+save = "D:/0 CS/english-app/src/components/VocabularyTable.css"
+inputs = ["D:/0 CS/english-app/src/components/VocabularyTable.tsx", "D:/0 CS/english-app/src/components/GrammarRoundExercise.css"]
+prompt = '''
+Write VocabularyTable.css for .speak-button: a small transparent button next to the word (margin-left 0.4rem), min 44x44px touch area is NOT required inside a table but it must be at least 32x32px, cursor pointer, visible :focus-visible outline, :hover background tint. Use the same CSS variables as the given CSS (dark theme).
+Output only CSS, no markdown fences, no marker lines.
+'''
