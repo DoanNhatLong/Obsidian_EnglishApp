@@ -372,3 +372,15 @@ API `POST .../level2/check`, nút Check ở hai màn hình. Không viết test m
 | Groq | Endpoint (làm lại), `round.ts`, `siteText.ts`, CSS | Trả lại từ người học gửi thay vì đáp án đúng; một cảnh báo tên, một `using` thừa | 7.0/10 |
 | Claude | Giao việc, sửa lỗi, kiểm tra | Không | 9.0/10 |
 | Cả tác vụ | | | 7.8/10 |
+
+## 2026-12-22 - Nút nghe từ và Writing Unit 2 (Level 1)
+
+Hai việc: nút 🔊 đọc từ trong bảng (Web Speech) và Writing (bảng 20 từ, Level 1 8 câu). Kiểm tra: build, lint, `check-route`, 2 trường hợp dữ liệu sai (đáp án lạ, thiếu một từ), Chrome thật 360px và 1280px (bảng 20 từ, 20 nút nghe, nút gọi đúng từ và giọng en-GB, điền 8/8, Vocabulary và Reading vẫn đúng).
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| Groq | Nút nghe (3 file), `vocabulary.ts` | Không có lỗi | 9.5/10 |
+| Groq | Script Writing, lần đầu | Bị cắt vì quá giới hạn đầu ra | 0.0/10 |
+| OpenRouter | Script Writing (thay Groq), mất 6,5 phút | Sai tên hàm import (không chạy được), chỉ xuất 8/20 từ, Unit không có file Writing thì báo lỗi, biến `catch` thừa | 5.0/10 |
+| Claude | Giao việc, sửa 4 lỗi, kiểm tra | Không | 8.0/10 |
+| Cả tác vụ | | | 7.0/10 |

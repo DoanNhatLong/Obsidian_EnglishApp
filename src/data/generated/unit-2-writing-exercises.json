@@ -1,0 +1,51 @@
+{
+  "unit": 2,
+  "levels": [
+    {
+      "level": 1,
+      "instruction": "Fill in each blank with one of the key words.",
+      "items": [
+        {
+          "number": 1,
+          "sentence": "He began to ___ cycling after his doctor's advice.",
+          "answer": "get into"
+        },
+        {
+          "number": 2,
+          "sentence": "I am really ___ playing in the school sports day.",
+          "answer": "look forward to"
+        },
+        {
+          "number": 3,
+          "sentence": "After a stressful week, I go for a swim to ___ and clear my mind.",
+          "answer": "unwind"
+        },
+        {
+          "number": 4,
+          "sentence": "She jogs every morning to ___ and stay healthy.",
+          "answer": "keep fit"
+        },
+        {
+          "number": 5,
+          "sentence": "If you practise every day, you will ___ quickly.",
+          "answer": "make progress"
+        },
+        {
+          "number": 6,
+          "sentence": "It took me a few lessons to ___ playing the guitar.",
+          "answer": "get the hang of"
+        },
+        {
+          "number": 7,
+          "sentence": "I will never forget that day: it was truly ___.",
+          "answer": "memorable"
+        },
+        {
+          "number": 8,
+          "sentence": "Coaching young children is hard work, but it is very ___ when they win.",
+          "answer": "rewarding"
+        }
+      ]
+    }
+  ]
+}

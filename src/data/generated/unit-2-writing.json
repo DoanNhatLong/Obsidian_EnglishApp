@@ -1,0 +1,166 @@
+{
+  "unit": 2,
+  "topic": "extracurricular activities",
+  "words": [
+    {
+      "number": 1,
+      "word": "get into",
+      "type": "phrasal verb",
+      "meaning": "bắt đầu thích, bắt đầu say mê",
+      "example": "She got into yoga after a friend invited her.",
+      "isKey": true
+    },
+    {
+      "number": 2,
+      "word": "look forward to",
+      "type": "phrasal verb",
+      "meaning": "mong chờ, háo hức đợi",
+      "example": "I look forward to the school sports day.",
+      "isKey": true
+    },
+    {
+      "number": 3,
+      "word": "unwind",
+      "type": "verb",
+      "meaning": "thư giãn, xả hơi",
+      "example": "Swimming helps me unwind after exams.",
+      "isKey": true
+    },
+    {
+      "number": 4,
+      "word": "keep fit",
+      "type": "verb phrase",
+      "meaning": "giữ dáng, giữ sức khỏe",
+      "example": "He plays football to keep fit.",
+      "isKey": true
+    },
+    {
+      "number": 5,
+      "word": "make progress",
+      "type": "verb phrase",
+      "meaning": "tiến bộ",
+      "example": "You will make progress if you practise daily.",
+      "isKey": true
+    },
+    {
+      "number": 6,
+      "word": "get the hang of",
+      "type": "verb phrase",
+      "meaning": "nắm được cách làm, quen tay",
+      "example": "It took me a month to get the hang of skateboarding.",
+      "isKey": true
+    },
+    {
+      "number": 7,
+      "word": "memorable",
+      "type": "adjective",
+      "meaning": "đáng nhớ",
+      "example": "Our trip to the mountains was memorable.",
+      "isKey": true
+    },
+    {
+      "number": 8,
+      "word": "rewarding",
+      "type": "adjective",
+      "meaning": "đáng làm, mang lại cảm giác thỏa mãn",
+      "example": "Teaching children to swim is very rewarding.",
+      "isKey": true
+    },
+    {
+      "number": 9,
+      "word": "tournament",
+      "type": "noun",
+      "meaning": "giải đấu",
+      "example": "Our school won the badminton tournament.",
+      "isKey": false
+    },
+    {
+      "number": 10,
+      "word": "contestant",
+      "type": "noun",
+      "meaning": "thí sinh, người dự thi",
+      "example": "Each contestant has five minutes to perform.",
+      "isKey": false
+    },
+    {
+      "number": 11,
+      "word": "spectator",
+      "type": "noun",
+      "meaning": "khán giả (xem thể thao)",
+      "example": "Thousands of spectators watched the final.",
+      "isKey": false
+    },
+    {
+      "number": 12,
+      "word": "court",
+      "type": "noun",
+      "meaning": "sân (tennis, cầu lông)",
+      "example": "The players walked onto the court.",
+      "isKey": false
+    },
+    {
+      "number": 13,
+      "word": "racquet",
+      "type": "noun",
+      "meaning": "vợt",
+      "example": "She bought a new racquet for the match.",
+      "isKey": false
+    },
+    {
+      "number": 14,
+      "word": "shuttlecock",
+      "type": "noun",
+      "meaning": "quả cầu lông",
+      "example": "The shuttlecock flew over the net.",
+      "isKey": false
+    },
+    {
+      "number": 15,
+      "word": "mat",
+      "type": "noun",
+      "meaning": "thảm tập",
+      "example": "Please roll out your mat before the yoga class.",
+      "isKey": false
+    },
+    {
+      "number": 16,
+      "word": "barbell",
+      "type": "noun",
+      "meaning": "tạ đòn",
+      "example": "He lifted the barbell above his head.",
+      "isKey": false
+    },
+    {
+      "number": 17,
+      "word": "spare",
+      "type": "adjective",
+      "meaning": "rảnh, dư",
+      "example": "I read in my spare time.",
+      "isKey": false
+    },
+    {
+      "number": 18,
+      "word": "set up",
+      "type": "phrasal verb",
+      "meaning": "thành lập, dựng lên",
+      "example": "Students set up a chess club last term.",
+      "isKey": false
+    },
+    {
+      "number": 19,
+      "word": "take over",
+      "type": "phrasal verb",
+      "meaning": "tiếp quản, đảm nhận thay",
+      "example": "A new captain will take over next year.",
+      "isKey": false
+    },
+    {
+      "number": 20,
+      "word": "be in charge of",
+      "type": "verb phrase",
+      "meaning": "phụ trách, chịu trách nhiệm",
+      "example": "Who is in charge of the equipment?",
+      "isKey": false
+    }
+  ]
+}

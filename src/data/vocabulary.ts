@@ -17,6 +17,7 @@ const vocabMap = import.meta.glob(
   [
     "./generated/unit-*-vocabulary.json",
     "./generated/unit-*-reading.json",
+    "./generated/unit-*-writing.json",
   ],
   { eager: true, import: "default" }
 ) as Record<string, VocabularyData>
