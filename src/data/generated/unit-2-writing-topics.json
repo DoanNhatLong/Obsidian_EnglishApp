@@ -1,0 +1,45 @@
+{
+  "unit": 2,
+  "topics": [
+    {
+      "number": 1,
+      "text": "Some people believe that the skills and values parents teach their children are more important for their future than what they learn at school. Do you agree or disagree?"
+    },
+    {
+      "number": 2,
+      "text": "Schools should spend as much time on sports and music as on academic subjects. Do you agree or disagree?"
+    },
+    {
+      "number": 3,
+      "text": "Children should start learning a foreign language in primary school rather than in secondary school. Do you agree or disagree?"
+    },
+    {
+      "number": 4,
+      "text": "Homework should be banned for primary school students. Do you agree or disagree?"
+    },
+    {
+      "number": 5,
+      "text": "Students learn more from taking part in team sports than from studying in the classroom. Do you agree or disagree?"
+    },
+    {
+      "number": 6,
+      "text": "Playing computer games does children more harm than good. Do you agree or disagree?"
+    },
+    {
+      "number": 7,
+      "text": "University education should be free for everyone. Do you agree or disagree?"
+    },
+    {
+      "number": 8,
+      "text": "Young people today spend too much time online and not enough time with their families. Do you agree or disagree?"
+    },
+    {
+      "number": 9,
+      "text": "Teenagers should be allowed to choose all the subjects they study at school. Do you agree or disagree?"
+    },
+    {
+      "number": 10,
+      "text": "It is better to spend free time on creative hobbies than on watching television. Do you agree or disagree?"
+    }
+  ]
+}

@@ -3,6 +3,7 @@ import HomePage from "./components/HomePage.tsx";
 import UnitPage from "./components/UnitPage.tsx";
 import ExercisesPage from "./components/ExercisesPage.tsx";
 import PlaceholderPage from "./components/PlaceholderPage.tsx";
+import WritingLivePage from "./components/WritingLivePage.tsx";
 import { OTHER_PAGES, TEXT } from "./data/siteText.ts";
 
 export default function App() {
@@ -20,6 +21,8 @@ export default function App() {
       return <UnitPage unit={route.unit} skill={route.skill} />;
     case "exercises":
       return <ExercisesPage key={`${route.unit}-${route.skill}`} unit={route.unit} skill={route.skill} level={route.level} />;
+    case "live":
+      return <WritingLivePage key={route.unit} unit={route.unit} />;
     case "notFound":
       return (
         <PlaceholderPage title={TEXT.notFoundTitle} body={TEXT.notFoundBody} />

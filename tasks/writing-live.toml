@@ -1,0 +1,104 @@
+title = "English app: Writing live page (10 topics and grammar check)"
+request = "A separate page #/unit-N/writing/live with a topic picker (topics from the vault) and the grammar check moved into it; a card on the Writing page links to it."
+output = "`scripts/build-writing-topics.mjs`, route, `WritingLivePage.tsx/.css`, `App.tsx`, `UnitPage.tsx`"
+
+[[steps]]
+ai = "groq"
+task = "build-writing-topics.mjs"
+save = "D:/0 CS/english-app/scripts/build-writing-topics.mjs"
+inputs = ["D:/0 CS/english-app/scripts/build-grammar.mjs", "D:/0 CS/English/Unit 2/Unit 2 - Writing Topics.md"]
+prompt = '''
+Write scripts/build-writing-topics.mjs (Node ESM, built-in modules only, about 50 lines), same style as build-grammar.mjs (same default vault and output folder, validate everything first, "Error: Unit N: ..." and a non-zero exit code on error).
+For every folder "Unit N" that has "Unit N - Writing Topics.md": read the table under the "## Topics" heading (columns # | Topic). It needs at least 1 row, # runs 1..n, every topic non-empty and distinct. Remove backticks and * from the topics. Write unit-N-writing-topics.json: { "unit": N, "topics": [ { "number": 1, "text": "..." } ] }. Log "Wrote <file> (<n> topics)". Units without the file are skipped.
+Output only the code, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "Route: live page"
+save = "D:/0 CS/english-app/src/hooks/useHashRoute.ts"
+inputs = ["D:/0 CS/english-app/src/hooks/useHashRoute.ts"]
+prompt = '''
+Change only this: add the route type { page: "live"; unit: number } and make "#/unit-N/writing/live" (also with a trailing slash) parse to { page: "live", unit: N }. It exists only for the skill "writing": "#/unit-2/reading/live" stays notFound. Everything else stays the same.
+Output only the whole TypeScript file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "Route check cases"
+save = "D:/0 CS/english-app/scripts/check-route.mjs"
+inputs = ["D:/0 CS/english-app/scripts/check-route.mjs"]
+prompt = '''
+Add three cases to the tests array, change nothing else: "#/unit-2/writing/live" -> { page: "live", unit: 2 }, "#/unit-2/writing/live/" -> { page: "live", unit: 2 }, "#/unit-2/reading/live" -> { page: "notFound" }.
+Output only the whole file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "writingTopics.ts"
+save = "D:/0 CS/english-app/src/data/writingTopics.ts"
+inputs = ["D:/0 CS/english-app/src/data/vocabulary.ts"]
+prompt = '''
+Write src/data/writingTopics.ts in the style of vocabulary.ts: export interface WritingTopic { number: number; text: string }, export interface WritingTopics { unit: number; topics: WritingTopic[] }, load "./generated/unit-*-writing-topics.json" with import.meta.glob (eager, import "default"), and export function getWritingTopics(unit: number): WritingTopics | undefined that finds the file ending with `/unit-${unit}-writing-topics.json`.
+Output only the code, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "siteText"
+save = "D:/0 CS/english-app/src/data/siteText.ts"
+inputs = ["D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Add to TEXT only, change nothing else:
+writingLiveTitle: "Writing live"
+writingLiveHint: "Choose a topic, write your answer and check your grammar."
+topicLabel: "Choose a topic"
+topicRandom: "Random topic"
+topicYours: "Your topic"
+topicsEmpty: "No topics are available for this unit yet."
+Output only the whole TypeScript file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "WritingLivePage.tsx"
+save = "D:/0 CS/english-app/src/components/WritingLivePage.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/src/components/ExercisesPage.tsx", "D:/0 CS/english-app/src/components/GrammarCheck.tsx", "D:/0 CS/english-app/src/data/writingTopics.ts", "D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Write src/components/WritingLivePage.tsx, default export, props { unit: number }. Keep .ts/.tsx extensions in imports; import "./WritingLivePage.css".
+Page structure like ExercisesPage: <main className="page page--exercises" data-skill="writing"> with a <header className="practice-banner"> (back link <a className="back-link" href={`#/unit-${unit}/writing`}>{TEXT.backToUnit}</a>, the chip <span className="chip chip--practice">{TEXT.practiceChip}</span>, <h1 className="page-title">Unit {unit} - {TEXT.writingLiveTitle}</h1>), then <p className="live-hint">{TEXT.writingLiveHint}</p>.
+Topics: const data = getWritingTopics(unit). If there are none show <p>{TEXT.topicsEmpty}</p> and nothing else below the header.
+Otherwise: state selected (the topic number, starts at the first topic). A <label htmlFor="topic-select">{TEXT.topicLabel}</label> and <select id="topic-select" className="topic-select"> with one <option value={number}> per topic showing `${number}. ${first 70 characters of the text}` (add an ellipsis when cut). A button <button type="button" className="topic-random-button"> {TEXT.topicRandom} that picks a random topic different from the current one (when there is more than one). Then <section className="topic-card" aria-live="polite"><h2>{TEXT.topicYours}</h2><p>{full text of the selected topic}</p></section>. Then <GrammarCheck />.
+Output only the whole TSX file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "WritingLivePage.css"
+save = "D:/0 CS/english-app/src/components/WritingLivePage.css"
+inputs = ["D:/0 CS/english-app/src/components/WritingLivePage.tsx", "D:/0 CS/english-app/src/components/GrammarCheck.css"]
+prompt = '''
+Write WritingLivePage.css for .live-hint (muted), .topic-select (full width, min-height 44px, same dark look and focus ring as .grammar-textarea), .topic-random-button (same look as .grammar-button, margin-top .5rem) and .topic-card (card with accent left border, readable text, margin 1rem 0). Use the same CSS variables as GrammarCheck.css. No horizontal scroll at 360px.
+Output only CSS, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "App.tsx"
+save = "D:/0 CS/english-app/src/App.tsx"
+inputs = ["D:/0 CS/english-app/src/App.tsx"]
+prompt = '''
+Change only this: import WritingLivePage from "./components/WritingLivePage.tsx" and add a case "live": return <WritingLivePage key={route.unit} unit={route.unit} />; before the "notFound" case.
+Output only the whole TSX file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "UnitPage.tsx"
+save = "D:/0 CS/english-app/src/components/UnitPage.tsx"
+inputs = ["D:/0 CS/english-app/src/components/UnitPage.tsx", "D:/0 CS/english-app/src/components/ExercisesCard.tsx"]
+prompt = '''
+Change only this: remove the GrammarCheck import and the {skill === "writing" && <GrammarCheck />} line. Right after <ExercisesCard unit={unit} skill={skill} /> add, only when skill === "writing":
+<a className="card exercises-card" href={`#/unit-${unit}/writing/live`}><span className="card-title">{TEXT.writingLiveTitle}</span><span className="card-hint">{TEXT.writingLiveHint}</span></a>
+Output only the whole TSX file, no markdown fences, no marker lines.
+'''

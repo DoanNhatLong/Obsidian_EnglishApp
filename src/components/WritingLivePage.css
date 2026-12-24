@@ -1,0 +1,73 @@
+.live-hint {
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+}
+
+/* full‑width select that looks like the textarea */
+.topic-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  box-sizing: border-box;
+}
+
+/* focus ring – same as .grammar-textarea */
+.topic-select:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* button that mimics .grammar-button */
+.topic-random-button {
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+  margin-top: 0.5rem;
+}
+
+/* focus ring – same as .grammar-button */
+.topic-random-button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* card for the selected topic */
+.topic-card {
+  background: var(--practice-surface);
+  color: var(--practice-text);
+  padding: 1rem;
+  border-radius: 0.375rem;
+  border-left: 0.5rem solid var(--practice-accent);
+  margin: 1rem 0;
+  overflow-wrap: anywhere;
+}
+
+/* prevent horizontal scroll on very small screens */
+@media (max-width: 360px) {
+  .topic-card,
+  .topic-select {
+    overflow-x: hidden;
+    word-break: break-word;
+  }
+}
+
+/* smooth transitions when the user hasn’t requested reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  .topic-select,
+  .topic-random-button {
+    transition: background 0.15s ease,
+                border-color 0.15s ease,
+                color 0.15s ease,
+                outline 0.15s ease;
+  }
+}

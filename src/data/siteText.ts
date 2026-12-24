@@ -92,5 +92,11 @@ export const TEXT = {
   grammarNoIssues: "No grammar errors found.",
   grammarIssuesTitle: "Issues found",
   grammarCheckedBy: "Checked by",
-  grammarEmptyText: "Write something first."
+  grammarEmptyText: "Write something first.",
+  writingLiveTitle: "Writing live",
+  writingLiveHint: "Choose a topic, write your answer and check your grammar.",
+  topicLabel: "Choose a topic",
+  topicRandom: "Random topic",
+  topicYours: "Your topic",
+  topicsEmpty: "No topics are available for this unit yet."
 } as const;

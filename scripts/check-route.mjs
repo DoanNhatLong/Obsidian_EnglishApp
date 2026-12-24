@@ -17,6 +17,11 @@ const tests = [
   ["#/unit-2/vocabulary/exercises/level-3", { page: "notFound" }],
   ["#/unit-2/vocabulary/exercises/level-2/extra", { page: "notFound" }],
 
+  // New cases for writing/live routes
+  ["#/unit-2/writing/live", { page: "live", unit: 2 }],
+  ["#/unit-2/writing/live/", { page: "live", unit: 2 }],
+  ["#/unit-2/reading/live", { page: "notFound" }],
+
   ["#/unit-9", { page: "notFound" }],
   ["#/unit-2/music", { page: "notFound" }],
   ["#/unit-2/reading/exercises/extra", { page: "notFound" }],

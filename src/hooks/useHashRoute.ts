@@ -5,6 +5,7 @@ export type Route =
   | { page: "other"; slug: string }
   | { page: "unit"; unit: number; skill: string }
   | { page: "exercises"; unit: number; skill: string; level: number }
+  | { page: "live"; unit: number }
   | { page: "notFound" };
 
 export function parseRoute(hash: string): Route {
@@ -38,6 +39,11 @@ export function parseRoute(hash: string): Route {
 
   if (segments.length === 2) {
     return { page: "unit", unit: unitNumber, skill };
+  }
+
+  // Live route for writing skill
+  if (segments.length === 3 && segments[2] === "live" && skill === "writing") {
+    return { page: "live", unit: unitNumber };
   }
 
   // Exercises routes

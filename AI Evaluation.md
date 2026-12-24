@@ -395,3 +395,14 @@ BE `POST /api/writing/grammar-check` gọi Groq hoặc Gemini theo nút bấm, F
 | Groq | `grammarCheck.ts`, `siteText.ts`, CSS, `UnitPage.tsx` (một lần 429, tự thử lại) | Không có lỗi | 9.5/10 |
 | Claude | Giao việc, so sánh hai AI trước khi chọn, sửa 2 lỗi, kiểm tra | Không | 9.0/10 |
 | Cả tác vụ | | | 8.6/10 |
+
+## 2026-12-24 - Trang Writing live (10 chủ đề và soát ngữ pháp)
+
+Trang riêng `#/unit-N/writing/live`: chọn chủ đề (danh sách hoặc ngẫu nhiên) và khung Grammar check chuyển vào đó. Không viết test mới. Kiểm tra: build, lint, `check-route` (có thêm 3 ca), 2 trường hợp dữ liệu sai (thiếu số 3, trùng chủ đề), Chrome thật 360px và 1280px (thẻ Writing live, 10 chủ đề, chọn ngẫu nhiên, F5, bấm Check with Groq ra 3 lỗi, trang Writing chính không còn khung check, `reading/live` là Page not found, bài tập Level 1 vẫn 8 câu, không lỗi console).
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| Groq | Script đọc chủ đề, route, 3 file dữ liệu và chữ, CSS, `App.tsx`, `UnitPage.tsx` (ba lần 429, tự thử lại) | Không có lỗi | 9.5/10 |
+| Gemini | `WritingLivePage.tsx` | Không có lỗi | 9.5/10 |
+| Claude | Giao việc, nối script, kiểm tra | Không | 9.0/10 |
+| Cả tác vụ | | | 9.3/10 |
