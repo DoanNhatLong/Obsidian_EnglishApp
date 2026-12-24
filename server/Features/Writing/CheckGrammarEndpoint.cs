@@ -63,7 +63,7 @@ public sealed class CheckGrammarEndpoint : Endpoint<CheckGrammarEndpoint.Request
             return;
         }
 
-        var prompt = $"You check English grammar for a learner. Find every grammar error in the text. Reply with ONLY a JSON object {{\"issues\": [...]}}. Each issue: {{\"wrong\": exact words copied from the text, \"fix\": the corrected words, \"reason\": at most 8 words}}. Ignore style and word choice. If there is no error reply {{\"issues\": []}}.\n\nText:\n{req.Text}";
+        var prompt = $"You check English grammar for a learner at IELTS band 5.0 to 6.0. Find every grammar error in the text. Also report a word or phrase that is repeated close together. Reply with ONLY a JSON object {{\"issues\": [...]}}. Each issue: {{\"wrong\": exact words copied from the text, \"fix\": the corrected words, \"reason\": at most 8 words}}. Write every fix in simple, common words and short sentences that a band 5 to 6 learner already knows. For a repeated word or phrase, \"wrong\" is the repeated words, \"fix\" is a simple different wording and \"reason\" starts with \"Repeated\". Ignore other style and word choice. If there is no error reply {{\"issues\": []}}.\n\nText:\n{req.Text}";
 
         try
         {
