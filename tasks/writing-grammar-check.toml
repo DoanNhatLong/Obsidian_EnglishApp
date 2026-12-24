@@ -1,0 +1,94 @@
+title = "English app: Writing grammar check with Groq or Gemini"
+request = "A textarea on the Writing page with two buttons: Check with Groq (default, primary) and Check with Gemini. The server calls the chosen AI and returns grammar issues."
+output = "`server/Features/Writing/CheckGrammarEndpoint.cs`, `src/data/grammarCheck.ts`, `siteText.ts`, `GrammarCheck.tsx/.css`, `UnitPage.tsx`"
+
+[[steps]]
+ai = "gemini"
+task = "BE: CheckGrammarEndpoint.cs"
+save = "D:/0 CS/english-app/server/Features/Writing/CheckGrammarEndpoint.cs"
+inputs = ["D:/0 CS/english-app/docs/Code Rules - BE.md", "D:/0 CS/english-app/server/Features/Level2/CheckAnswersEndpoint.cs"]
+prompt = '''
+Write server/Features/Writing/CheckGrammarEndpoint.cs (namespace Server.Features.Writing), same style as CheckAnswersEndpoint.cs: FastEndpoints, AllowAnonymous, errors as { "error": "..." } through its own private ErrorResponse record.
+POST /api/writing/grammar-check
+Body: { "text": string, "provider": "groq" | "gemini" }
+200: { "issues": [ { "wrong": string, "fix": string, "reason": string } ] }
+
+Validation (400 with a short message): text must not be blank and at most 3000 characters; provider must be exactly "groq" or "gemini".
+Call the chosen provider with a static HttpClient (Timeout 30 seconds) and this prompt, where {TEXT} is the user's text:
+  You check English grammar for a learner. Find every grammar error in the text. Reply with ONLY a JSON object {"issues": [...]}. Each issue: {"wrong": exact words copied from the text, "fix": the corrected words, "reason": at most 8 words}. Ignore style and word choice. If there is no error reply {"issues": []}.\n\nText:\n{TEXT}
+- groq: POST https://api.groq.com/openai/v1/chat/completions with header Authorization: Bearer <key>, body {"model": GROQ_MODEL, "messages": [{"role":"user","content": prompt}], "response_format": {"type":"json_object"}}; the answer is choices[0].message.content.
+- gemini: POST https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent with header x-goog-api-key, body {"contents":[{"parts":[{"text": prompt}]}],"generationConfig":{"responseMimeType":"application/json"}}; the answer is candidates[0].content.parts[0].text.
+Read GROQ_API_KEY, GROQ_MODEL, GEMINI_API_KEY, GEMINI_MODEL with Environment.GetEnvironmentVariable. A missing value for the chosen provider: 503 "This AI is not configured."
+Parse the answer with System.Text.Json (case-insensitive). If it is not valid JSON of the right shape: 502 "The AI returned an invalid answer." If the HTTP call fails, times out or returns a non-success status: 502 "The AI service is not available. Try again or use the other one." Never include the upstream body, the key or the user's text in any error or log.
+Keep only the issues whose "wrong" is a non-empty string that appears in the user's text (ordinal, ignoring case); drop the rest (they are invented). Return at most 50 issues.
+Use the Skills-style fixed approach: nothing is built from user input except the prompt text. No tests. Output only the complete C# file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "FE: grammarCheck.ts"
+save = "D:/0 CS/english-app/src/data/grammarCheck.ts"
+inputs = ["D:/0 CS/english-app/src/data/round.ts"]
+prompt = '''
+Write src/data/grammarCheck.ts in the style of round.ts:
+export type Provider = "groq" | "gemini"
+export interface GrammarIssue { wrong: string; fix: string; reason: string }
+export async function checkGrammar(text: string, provider: Provider, signal?: AbortSignal): Promise<GrammarIssue[]>
+It POSTs JSON { text, provider } to /api/writing/grammar-check and returns the "issues" array. When the response is not ok it throws an Error with the "error" string of the body (fallback "Request failed with status N").
+Output only the TypeScript file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "FE: siteText"
+save = "D:/0 CS/english-app/src/data/siteText.ts"
+inputs = ["D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Add to TEXT only these keys, change nothing else:
+grammarHeading: "Grammar check"
+grammarHint: "Write your paragraph, then check it. Groq is the default; use Gemini if Groq is out of requests."
+grammarLabel: "Your paragraph"
+grammarGroqButton: "Check with Groq"
+grammarGeminiButton: "Check with Gemini"
+grammarChecking: "Checking..."
+grammarNoIssues: "No grammar errors found."
+grammarIssuesTitle: "Issues found"
+grammarCheckedBy: "Checked by"
+grammarEmptyText: "Write something first."
+Output only the whole TypeScript file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "FE: GrammarCheck.tsx"
+save = "D:/0 CS/english-app/src/components/GrammarCheck.tsx"
+inputs = ["D:/0 CS/english-app/docs/Code Rules.md", "D:/0 CS/english-app/src/components/GrammarRoundExercise.tsx", "D:/0 CS/english-app/src/data/grammarCheck.ts", "D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Write src/components/GrammarCheck.tsx, default export, no props. Keep .ts/.tsx extensions in imports, import "./GrammarCheck.css".
+- <section className="grammar-check" aria-labelledby="grammar-check-title"> with <h2 id="grammar-check-title">{TEXT.grammarHeading}</h2>, <p className="grammar-hint">{TEXT.grammarHint}</p>.
+- A <label htmlFor="grammar-text">{TEXT.grammarLabel}</label> and a <textarea id="grammar-text" className="grammar-textarea" rows={8} maxLength={3000} value onChange />.
+- Two buttons in <div className="grammar-actions">: first <button type="button" className="grammar-button grammar-button--primary" data-provider="groq">{TEXT.grammarGroqButton}</button>, then <button type="button" className="grammar-button" data-provider="gemini">{TEXT.grammarGeminiButton}</button>. Both are disabled while a check is running; the one that was clicked shows TEXT.grammarChecking.
+- On click: if the text is blank show <p role="alert"> with TEXT.grammarEmptyText and do not call. Otherwise call checkGrammar(text, provider, signal) (abort the previous request if any, and on unmount). Store { text, provider, issues } as the result for the text that was sent. On error show the error message in <p role="alert" className="grammar-error">. Clear the old error/result when starting a new check.
+- Result (a <div className="grammar-result" role="status">): the line `${TEXT.grammarCheckedBy} ${provider === "groq" ? "Groq" : "Gemini"}`; if there are no issues, TEXT.grammarNoIssues; otherwise <h3>{TEXT.grammarIssuesTitle} ({n})</h3> and <ul className="grammar-issues">, one <li> per issue: <del>{wrong}</del> → <ins>{fix}</ins> and <span className="grammar-reason">{reason}</span>. Also show the checked text in <p className="grammar-checked-text"> where every place an issue's "wrong" appears (first occurrence each, ignoring case, skip overlaps) is wrapped in <mark>. Build the pieces with plain strings, never dangerouslySetInnerHTML.
+Output only the whole TSX file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "FE: GrammarCheck.css"
+save = "D:/0 CS/english-app/src/components/GrammarCheck.css"
+inputs = ["D:/0 CS/english-app/src/components/GrammarCheck.tsx", "D:/0 CS/english-app/src/components/GrammarRoundExercise.css", "D:/0 CS/english-app/src/components/FillBlankExercise.css"]
+prompt = '''
+Write GrammarCheck.css for the classes used in GrammarCheck.tsx: .grammar-check, .grammar-hint, .grammar-textarea (full width, min-height 10rem, resize vertical, font inherit, dark theme like the other CSS files, visible :focus-visible), .grammar-actions (flex, wrap, gap), .grammar-button (min-height 44px, same look as .choice-button) and .grammar-button--primary (accent background like .choice-button[aria-pressed="true"]), disabled state, .grammar-error (red like the existing wrong colour), .grammar-result, .grammar-issues, del (red, line-through), ins (green, no underline), .grammar-reason (muted), .grammar-checked-text and mark (accent background, dark text). Use the same CSS variables as the given files. No horizontal scroll at 360px (wrap long words).
+Output only CSS, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "FE: UnitPage"
+save = "D:/0 CS/english-app/src/components/UnitPage.tsx"
+inputs = ["D:/0 CS/english-app/src/components/UnitPage.tsx"]
+prompt = '''
+Change only this: import GrammarCheck from "./GrammarCheck.tsx" and render <GrammarCheck /> when skill === "writing", placed between the </section> of skill-content and <ExercisesCard ... />. Change nothing else.
+Output only the whole TSX file, no markdown fences, no marker lines.
+'''

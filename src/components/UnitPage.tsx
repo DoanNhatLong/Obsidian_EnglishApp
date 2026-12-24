@@ -2,6 +2,7 @@ import { SKILLS, TEXT } from "../data/siteText.ts";
 import { getVocabulary } from "../data/vocabulary.ts";
 import VocabularyTable from "./VocabularyTable.tsx";
 import ExercisesCard from "./ExercisesCard.tsx";
+import GrammarCheck from "./GrammarCheck.tsx";
 
 interface Props {
   unit: number;
@@ -44,6 +45,8 @@ export default function UnitPage({ unit, skill }: Props) {
           <p>{TEXT.noContent}</p>
         )}
       </section>
+
+      {skill === "writing" && <GrammarCheck />}
 
       <ExercisesCard unit={unit} skill={skill} />
     </main>

@@ -82,5 +82,15 @@ export const TEXT = {
   speakLabel: "Listen to",
   grammarRoundInstruction: "Choose the correct word for each sentence.",
   grammarAnswered: "Answered",
-  newRoundButton: "New round"
+  newRoundButton: "New round",
+  grammarHeading: "Grammar check",
+  grammarHint: "Write your paragraph, then check it. Groq is the default; use Gemini if Groq is out of requests.",
+  grammarLabel: "Your paragraph",
+  grammarGroqButton: "Check with Groq",
+  grammarGeminiButton: "Check with Gemini",
+  grammarChecking: "Checking...",
+  grammarNoIssues: "No grammar errors found.",
+  grammarIssuesTitle: "Issues found",
+  grammarCheckedBy: "Checked by",
+  grammarEmptyText: "Write something first."
 } as const;

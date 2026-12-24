@@ -23,3 +23,8 @@ Rules for every AI that writes or reviews code in `server/`. Output only code un
 - Smallest change that fully works. No abstraction, option or config nobody asked for.
 - Comment only the why, in one line. No leftover code, no unused usings.
 - Do not add extra features, retries or caching that were not requested.
+
+## AI providers (writing grammar check)
+- The server may call Groq and Gemini at run time. Keys and model names come only from environment variables: `GROQ_API_KEY`, `GROQ_MODEL`, `GEMINI_API_KEY`, `GEMINI_MODEL` (loaded from `.env`). Never write them in code, never log them, never return them or upstream error bodies to the browser.
+- Use a static `HttpClient` with a 30 second timeout. No extra package.
+- Never log the text the user sent.

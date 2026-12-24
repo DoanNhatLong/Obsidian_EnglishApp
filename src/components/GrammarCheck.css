@@ -1,0 +1,146 @@
+.grammar-check {
+  background: var(--practice-surface);
+  color: var(--practice-text);
+  padding: 1rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--border);
+}
+
+/* hint paragraph */
+.grammar-hint {
+  margin-bottom: 0.5rem;
+  color: var(--muted);
+}
+
+/* textarea */
+.grammar-textarea {
+  width: 100%;
+  min-height: 10rem;
+  resize: vertical;
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--surface);
+  color: var(--text);
+  box-sizing: border-box;
+}
+
+/* focus-visible for textarea */
+.grammar-textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* actions container */
+.grammar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* base button */
+.grammar-button {
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  font: inherit;
+}
+
+/* primary (accent) button */
+.grammar-button--primary {
+  background: var(--practice-accent);
+  color: #0b1020;
+}
+
+/* disabled state */
+.grammar-button:disabled,
+.grammar-button[disabled] {
+  background: var(--surface);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+/* focus-visible for buttons */
+.grammar-button:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* error message */
+.grammar-error {
+  color: #f87171;
+  margin-top: 0.5rem;
+}
+
+/* result container */
+.grammar-result {
+  margin-top: 1rem;
+}
+
+/* list of issues */
+.grammar-issues {
+  list-style: none;
+  padding: 0;
+  margin: 0.5rem 0;
+}
+
+/* deleted (wrong) text */
+.grammar-issues del,
+del {
+  color: #f87171;
+  text-decoration: line-through;
+}
+
+/* inserted (fix) text */
+.grammar-issues ins,
+ins {
+  color: #4ade80;
+  text-decoration: none;
+}
+
+/* reason text */
+.grammar-reason {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+/* marked (checked) text */
+.grammar-checked-text {
+  margin-top: 0.75rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* highlight for detected errors */
+mark {
+  background: var(--practice-accent);
+  color: #0b1020;
+}
+
+/* prevent horizontal scroll on very small screens */
+@media (max-width: 360px) {
+  .grammar-check,
+  .grammar-result,
+  .grammar-checked-text {
+    overflow-x: hidden;
+    word-break: break-word;
+  }
+}
+
+/* reduced‑motion transitions */
+@media (prefers-reduced-motion: no-preference) {
+  .grammar-textarea,
+  .grammar-button,
+  .grammar-button--primary {
+    transition: background 0.15s ease,
+                border-color 0.15s ease,
+                color 0.15s ease,
+                outline 0.15s ease;
+  }
+}

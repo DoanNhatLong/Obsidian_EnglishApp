@@ -384,3 +384,14 @@ Hai việc: nút 🔊 đọc từ trong bảng (Web Speech) và Writing (bảng 
 | OpenRouter | Script Writing (thay Groq), mất 6,5 phút | Sai tên hàm import (không chạy được), chỉ xuất 8/20 từ, Unit không có file Writing thì báo lỗi, biến `catch` thừa | 5.0/10 |
 | Claude | Giao việc, sửa 4 lỗi, kiểm tra | Không | 8.0/10 |
 | Cả tác vụ | | | 7.0/10 |
+
+## 2026-12-24 - Soát ngữ pháp Writing (nút Groq và nút Gemini)
+
+BE `POST /api/writing/grammar-check` gọi Groq hoặc Gemini theo nút bấm, FE có ô nhập và hai nút. Không viết test. Kiểm tra: build BE/FE, lint, `check-route`, gọi API với cả hai AI (3 lỗi cài sẵn, câu đúng, 7 đầu vào sai), log không lộ khóa, Chrome thật 360px và 1280px (nút mặc định, bấm cả hai nút, tô lỗi, báo khi ô trống, không lỗi console).
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| Gemini | Endpoint BE, `GrammarCheck.tsx` | Endpoint đặt tên `HttpMethod` trùng thuộc tính FastEndpoints (không build được); component dùng `JSX` toàn cục (lỗi kiểu ở React 19). Còn lại đúng, có lọc lỗi bịa | 7.5/10 |
+| Groq | `grammarCheck.ts`, `siteText.ts`, CSS, `UnitPage.tsx` (một lần 429, tự thử lại) | Không có lỗi | 9.5/10 |
+| Claude | Giao việc, so sánh hai AI trước khi chọn, sửa 2 lỗi, kiểm tra | Không | 9.0/10 |
+| Cả tác vụ | | | 8.6/10 |
