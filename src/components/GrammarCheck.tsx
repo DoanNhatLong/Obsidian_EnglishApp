@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from "react";
+import type { ReactNode } from "react";
 import { TEXT } from "../data/siteText.ts";
 import { checkGrammar, type Provider, type GrammarIssue } from "../data/grammarCheck.ts";
 import "./GrammarCheck.css";
@@ -9,8 +10,13 @@ interface ResultData {
   issues: GrammarIssue[];
 }
 
-export default function GrammarCheck() {
-  const [text, setText] = useState("");
+interface GrammarCheckProps {
+  text: string;
+  onTextChange: (text: string) => void;
+  children?: ReactNode;
+}
+
+export default function GrammarCheck(props: GrammarCheckProps) {
   const [checkingProvider, setCheckingProvider] = useState<Provider | null>(null);
   const [emptyError, setEmptyError] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -27,7 +33,7 @@ export default function GrammarCheck() {
   }, []);
 
   const handleCheck = async (provider: Provider) => {
-    if (!text.trim()) {
+    if (!props.text.trim()) {
       setEmptyError(true);
       return;
     }
@@ -43,7 +49,7 @@ export default function GrammarCheck() {
     const controller = new AbortController();
     abortControllerRef.current = controller;
 
-    const sentText = text;
+    const sentText = props.text;
 
     try {
       const issues = await checkGrammar(sentText, provider, controller.signal);
@@ -125,9 +131,9 @@ export default function GrammarCheck() {
         className="grammar-textarea"
         rows={8}
         maxLength={3000}
-        value={text}
+        value={props.text}
         onChange={(e) => {
-          setText(e.target.value);
+          props.onTextChange(e.target.value);
           if (emptyError && e.target.value.trim()) {
             setEmptyError(false);
           }
@@ -153,6 +159,7 @@ export default function GrammarCheck() {
         >
           {checkingProvider === "gemini" ? TEXT.grammarChecking : TEXT.grammarGeminiButton}
         </button>
+        {props.children}
       </div>
 
       {emptyError && <p role="alert">{TEXT.grammarEmptyText}</p>}

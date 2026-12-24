@@ -98,5 +98,9 @@ export const TEXT = {
   topicLabel: "Choose a topic",
   topicRandom: "Random topic",
   topicYours: "Your topic",
-  topicsEmpty: "No topics are available for this unit yet."
+  topicsEmpty: "No topics are available for this unit yet.",
+  saveProgressButton: "Save progress",
+  progressSavedAt: "Saved at",
+  progressRestored: "Your saved draft was restored.",
+  progressSaveFailed: "Could not save. The browser blocked storage."
 } as const;

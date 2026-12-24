@@ -406,3 +406,14 @@ Trang riêng `#/unit-N/writing/live`: chọn chủ đề (danh sách hoặc ng�
 | Gemini | `WritingLivePage.tsx` | Không có lỗi | 9.5/10 |
 | Claude | Giao việc, nối script, kiểm tra | Không | 9.0/10 |
 | Cả tác vụ | | | 9.3/10 |
+
+## 2026-12-24 - Nút Save progress ở Writing live
+
+Lưu chủ đề và bài đang viết vào `localStorage` (không dùng DB), vào lại trang thì hiện lại. Không viết test mới. Kiểm tra: build, lint, `check-route`, Chrome thật 360px và 1280px (lưu, tải lại giữ đúng chủ đề và văn bản, phần sửa chưa lưu không bị lưu, dữ liệu lưu hỏng thì trang vẫn chạy, trình duyệt chặn lưu thì báo lỗi, nút Check vẫn chạy, không lỗi console).
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| Groq | `writingDraft.ts`, `siteText.ts` | `writingDraft.ts` tự nhập kiểu của chính nó ở dòng đầu (không build được) | 7.5/10 |
+| Gemini | `GrammarCheck.tsx`, `WritingLivePage.tsx` | Không có lỗi | 9.5/10 |
+| Claude | Giao việc, xóa dòng thừa, kiểm tra | Không | 9.0/10 |
+| Cả tác vụ | | | 8.7/10 |

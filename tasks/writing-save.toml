@@ -1,0 +1,56 @@
+title = "English app: Save progress for Writing live"
+request = "A Save progress button on the Writing live page keeps the topic and the text in localStorage; entering the page again shows them."
+output = "`src/lib/writingDraft.ts`, `siteText.ts`, `GrammarCheck.tsx`, `WritingLivePage.tsx`"
+
+[[steps]]
+ai = "groq"
+task = "writingDraft.ts"
+save = "D:/0 CS/english-app/src/lib/writingDraft.ts"
+inputs = ["D:/0 CS/english-app/src/lib/fillBlank.ts"]
+prompt = '''
+Write src/lib/writingDraft.ts (TypeScript, same style as fillBlank.ts):
+export interface WritingDraft { topic: number; text: string; savedAt: number }
+export function loadDraft(unit: number): WritingDraft | null
+export function saveDraft(unit: number, draft: WritingDraft): boolean
+localStorage key `english-app:writing-live:${unit}`, value JSON. loadDraft returns null when nothing is stored, when the JSON is invalid, when the shape is wrong (topic and savedAt numbers, text a string) or when localStorage is not available; it never throws. saveDraft returns false instead of throwing (storage full or blocked), true on success.
+Output only the code, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "siteText"
+save = "D:/0 CS/english-app/src/data/siteText.ts"
+inputs = ["D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Add to TEXT only, change nothing else:
+saveProgressButton: "Save progress"
+progressSavedAt: "Saved at"
+progressRestored: "Your saved draft was restored."
+progressSaveFailed: "Could not save. The browser blocked storage."
+Output only the whole TypeScript file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "GrammarCheck.tsx"
+save = "D:/0 CS/english-app/src/components/GrammarCheck.tsx"
+inputs = ["D:/0 CS/english-app/src/components/GrammarCheck.tsx"]
+prompt = '''
+Change only this: the text is no longer internal state. GrammarCheck takes props { text: string; onTextChange: (text: string) => void; children?: React.ReactNode } (import type ReactNode from "react" if needed; React.JSX is the available namespace). Remove the useState for text, use props.text and call props.onTextChange where setText was called. Render {children} as the last item inside <div className="grammar-actions"> (after the two check buttons). Everything else stays the same.
+Output only the whole TSX file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "WritingLivePage.tsx"
+save = "D:/0 CS/english-app/src/components/WritingLivePage.tsx"
+inputs = ["D:/0 CS/english-app/src/components/WritingLivePage.tsx", "D:/0 CS/english-app/src/lib/writingDraft.ts", "D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Change WritingLivePage.tsx:
+- It now owns the text: const [text, setText] = useState(...) and renders <GrammarCheck text={text} onTextChange={setText}> with, as its child, <button type="button" className="grammar-button" onClick={handleSave}>{TEXT.saveProgressButton}</button>.
+- On the first render read the draft once with loadDraft(unit) (use lazy useState initialisers; one loadDraft call shared). If it exists: the initial text is draft.text and the initial topic is draft.topic when a topic with that number exists (otherwise the first topic); remember draft.savedAt as the initial savedAt and show <p className="live-hint" role="status">{TEXT.progressRestored}</p>.
+- handleSave: call saveDraft(unit, { topic: selectedTopicNumber, text, savedAt: Date.now() }). On true set savedAt to that time and clear any save error; on false set a save error flag.
+- Under the topic card (above GrammarCheck) show, when savedAt is set, <p className="live-hint" role="status">{TEXT.progressSavedAt} {new Date(savedAt).toLocaleString()}</p>, and when the save error flag is set <p role="alert" className="grammar-error">{TEXT.progressSaveFailed}</p>. Show the restored message only until the first successful save.
+Keep everything else as it is, keep .ts/.tsx extensions in imports.
+Output only the whole TSX file, no markdown fences, no marker lines.
+'''

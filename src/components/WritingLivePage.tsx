@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { TEXT } from "../data/siteText.ts";
 import { getWritingTopics } from "../data/writingTopics.ts";
+import { loadDraft, saveDraft } from "../lib/writingDraft.ts";
 import GrammarCheck from "./GrammarCheck.tsx";
 import "./WritingLivePage.css";
 
@@ -12,9 +13,19 @@ export default function WritingLivePage({ unit }: Props) {
   const data = getWritingTopics(unit);
   const topics = data?.topics ?? [];
 
-  const [selectedTopicNumber, setSelectedTopicNumber] = useState<number>(
-    topics.length > 0 ? topics[0].number : 0
-  );
+  const [draft] = useState(() => loadDraft(unit));
+  const [hasRestored, setHasRestored] = useState<boolean>(() => draft !== null);
+
+  const [selectedTopicNumber, setSelectedTopicNumber] = useState<number>(() => {
+    if (draft !== null && topics.some((t) => t.number === draft.topic)) {
+      return draft.topic;
+    }
+    return topics.length > 0 ? topics[0].number : 0;
+  });
+
+  const [text, setText] = useState<string>(() => draft?.text ?? "");
+  const [savedAt, setSavedAt] = useState<number | null>(() => draft?.savedAt ?? null);
+  const [saveError, setSaveError] = useState<boolean>(false);
 
   const selectedTopic = topics.find((t) => t.number === selectedTopicNumber) ?? topics[0];
 
@@ -23,6 +34,23 @@ export default function WritingLivePage({ unit }: Props) {
     const available = topics.filter((t) => t.number !== selectedTopicNumber);
     const randomIndex = Math.floor(Math.random() * available.length);
     setSelectedTopicNumber(available[randomIndex].number);
+  };
+
+  const handleSave = () => {
+    const now = Date.now();
+    const success = saveDraft(unit, {
+      topic: selectedTopicNumber,
+      text,
+      savedAt: now,
+    });
+
+    if (success) {
+      setSavedAt(now);
+      setSaveError(false);
+      setHasRestored(false);
+    } else {
+      setSaveError(true);
+    }
   };
 
   return (
@@ -77,7 +105,26 @@ export default function WritingLivePage({ unit }: Props) {
               <p>{selectedTopic.text}</p>
             </section>
           )}
-          <GrammarCheck />
+          {hasRestored && (
+            <p className="live-hint" role="status">
+              {TEXT.progressRestored}
+            </p>
+          )}
+          {savedAt !== null && (
+            <p className="live-hint" role="status">
+              {TEXT.progressSavedAt} {new Date(savedAt).toLocaleString()}
+            </p>
+          )}
+          {saveError && (
+            <p role="alert" className="grammar-error">
+              {TEXT.progressSaveFailed}
+            </p>
+          )}
+          <GrammarCheck text={text} onTextChange={setText}>
+            <button type="button" className="grammar-button" onClick={handleSave}>
+              {TEXT.saveProgressButton}
+            </button>
+          </GrammarCheck>
         </>
       )}
     </main>
