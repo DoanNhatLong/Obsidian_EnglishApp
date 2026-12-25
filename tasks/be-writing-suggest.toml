@@ -1,0 +1,48 @@
+title = "English app BE: suggest the next sentence of an agree/disagree essay"
+request = "POST /api/writing/suggest returns 3 options for the next sentence (step 1 to 8) using Groq or Gemini. No tests."
+output = "`server/Features/Writing/AiJson.cs`, `server/Features/Writing/SuggestSentenceEndpoint.cs`"
+
+[[steps]]
+ai = "groq"
+task = "AiJson.cs"
+save = "D:/0 CS/english-app/server/Features/Writing/AiJson.cs"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules - BE.md",
+  "D:/0 CS/english-app/server/Features/Writing/CheckGrammarEndpoint.cs",
+]
+prompt = '''
+Write server/Features/Writing/AiJson.cs, namespace Server.Features.Writing. Copy the way CheckGrammarEndpoint.cs calls Groq and Gemini (same URLs, headers, JSON mode, same env variables, a static HttpClient with 30 second timeout) into one reusable internal static class AiJson:
+- public static bool IsConfigured(string provider): true when the API key and model environment variables for "groq" or "gemini" are both non-empty.
+- public static async Task<string> CompleteAsync(string provider, string prompt, CancellationToken ct): sends the prompt in JSON mode and returns the text content of the answer. Throws HttpRequestException when the HTTP status is not a success. Never log or return keys or upstream bodies.
+Do not change CheckGrammarEndpoint.cs. Use System.Net.Http.HttpMethod.Post if HttpMethod is ambiguous (it is not ambiguous in a static class). No unused usings.
+Output only the code, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "SuggestSentenceEndpoint.cs"
+save = "D:/0 CS/english-app/server/Features/Writing/SuggestSentenceEndpoint.cs"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules - BE.md",
+  "D:/0 CS/english-app/server/Features/Writing/CheckGrammarEndpoint.cs",
+  "D:/0 CS/english-app/server/Features/Writing/AiJson.cs",
+]
+prompt = '''
+Write server/Features/Writing/SuggestSentenceEndpoint.cs (namespace Server.Features.Writing, class SuggestSentenceEndpoint) in the style of CheckGrammarEndpoint.cs, using the AiJson helper for the AI call.
+
+POST /api/writing/suggest, AllowAnonymous. Body record Request { string Topic; string Text; string Provider; int Step }.
+Validation (400 with the same ErrorResponse record style, a short message): Topic not blank and at most 500 chars; Text at most 3000 chars (it may be empty); Provider exactly "groq" or "gemini"; Step from 1 to 8. If !AiJson.IsConfigured(provider) return 503 "This AI is not configured.". If AiJson.CompleteAsync throws, return 502 "The AI service is not available. Try again or use the other one.". If the answer is not valid JSON of the shape {"options": ["...", ...]}, or has no non-blank option, return 502 "The AI returned an invalid answer.". Otherwise return 200 { options: [...] } with at most 3 trimmed non-blank options of at most 300 chars each. Do not log the topic or text. Do not define a second ErrorResponse type if it clashes: nest the records inside the endpoint class like CheckGrammarEndpoint does.
+
+Prompt sent to the AI (build it in code, step roles in a fixed array of 8 strings, index = Step - 1):
+You help a learner at IELTS band 5.0 to 6.0 write an agree or disagree essay with this structure: Introduction 2 sentences, Body 5 sentences, Conclusion 1 sentence. Essay topic: {Topic}. What the learner has written so far (may be empty): {Text}. Write options for sentence number {Step} of 8. Its job: {role}. Rules: give exactly 3 different options, each ONE sentence; use simple, common words and short sentences that a band 5 to 6 learner already knows; keep the same opinion and side as the learner's text; do not repeat words and phrases already used in the learner's text, use simple different wording; do not copy the learner's sentences. Reply with ONLY a JSON object {"options": ["...", "...", "..."]}.
+Roles (index 0 to 7):
+1 Introduction sentence 1: a general neutral sentence that restates the topic in other words, with no personal opinion, may start with "Nowadays,".
+2 Introduction sentence 2: the learner's own opinion with one reason, for example "In my opinion, ... because ...".
+3 Body sentence 1, the topic sentence: the main idea of the body in one sentence.
+4 Body sentence 2, the explanation: explain the main idea.
+5 Body sentence 3, an example: a simple real-life example.
+6 Body sentence 4, the effect: the result of the example.
+7 Body sentence 5, the link: link the body back to the topic and the opinion.
+8 Conclusion sentence: it starts with "In conclusion," and repeats the opinion in other words.
+(Write the role texts without the leading numbers.) No unused usings. Output only the code, no markdown fences, no marker lines.
+'''

@@ -417,3 +417,14 @@ Lưu chủ đề và bài đang viết vào `localStorage` (không dùng DB), v�
 | Gemini | `GrammarCheck.tsx`, `WritingLivePage.tsx` | Không có lỗi | 9.5/10 |
 | Claude | Giao việc, xóa dòng thừa, kiểm tra | Không | 9.0/10 |
 | Cả tác vụ | | | 8.7/10 |
+
+## 2026-12-24 - Gợi ý câu tiếp theo ở Writing live
+
+App đếm số câu đã viết, gợi ý 3 câu cho câu kế tiếp (Groq mặc định, nút Gemini), bấm một câu thì nối vào cuối bài; bấm gợi ý thì tự lưu trước. Không viết test mới. Kiểm tra: build, lint, `check-route`, đếm câu bằng assert, Chrome thật 360px và 1280px (gợi ý, nối câu, đổi sang bước sau, đủ 8 câu, không tràn ngang, không lỗi console).
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| Groq | `sentences.ts`, `suggest.ts`, `siteText.ts` (một lần 429 không có) | Không có lỗi | 9.5/10 |
+| Gemini | `SentenceSuggest.tsx` + CSS, `WritingLivePage.tsx` (một lần 503, tự thử lại) | Gộp CSS vào cuối file TSX sau dòng đánh dấu (công cụ chỉ lưu một file mỗi bước) | 8.5/10 |
+| Claude | Giao việc, tách CSS, kiểm tra | Không | 9.0/10 |
+| Cả tác vụ | | | 9.0/10 |

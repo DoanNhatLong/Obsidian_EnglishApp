@@ -1,0 +1,82 @@
+title = "English app: suggest the next sentence on Writing live"
+request = "On Writing live, a section counts the sentences already written and offers 3 options for the next one (Groq default, Gemini button). Clicking an option appends it to the text. Clicking a suggest button first saves the draft."
+output = "`src/lib/sentences.ts`, `src/data/suggest.ts`, `siteText.ts`, `SentenceSuggest.tsx/.css`, `WritingLivePage.tsx`"
+
+[[steps]]
+ai = "groq"
+task = "sentences.ts"
+save = "D:/0 CS/english-app/src/lib/sentences.ts"
+inputs = ["D:/0 CS/english-app/src/lib/writingDraft.ts"]
+prompt = '''
+Write src/lib/sentences.ts (TypeScript, same style as writingDraft.ts):
+export function countSentences(text: string): number
+Split the trimmed text where a . ! or ? is followed by whitespace (split on /(?<=[.!?])\s+/), and count the pieces that end with . ! or ? A last piece without an end mark is not counted (the sentence is not finished). Empty or blank text returns 0. "Hi. There! Ok" returns 2, "Nowadays, it is 3.5 times more." returns 1.
+export function appendSentence(text: string, sentence: string): string
+Returns the text with the sentence added at the end, separated by one space; when the text is blank (after trimEnd) return just the sentence.
+Output only the code, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "suggest.ts"
+save = "D:/0 CS/english-app/src/data/suggest.ts"
+inputs = ["D:/0 CS/english-app/src/data/grammarCheck.ts"]
+prompt = '''
+Write src/data/suggest.ts in the same style as grammarCheck.ts (import type { Provider } from "./grammarCheck.ts"):
+export async function fetchSuggestions(topic: string, text: string, provider: Provider, step: number, signal?: AbortSignal): Promise<string[]>
+POST /api/writing/suggest with JSON body { topic, text, provider, step }. On a non-ok response throw Error with the `error` string from the JSON body, falling back to `Request failed with status N`. Return data.options (empty array when missing).
+Output only the code, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "siteText"
+save = "D:/0 CS/english-app/src/data/siteText.ts"
+inputs = ["D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Add to TEXT only, change nothing else (plain text, no Markdown marks):
+suggestHeading: "Next sentence"
+suggestHint: "Get 3 ideas for the next sentence of your essay. Click an idea to add it to your text."
+suggestNext: "Next"
+suggestGroqButton: "Suggest with Groq"
+suggestGeminiButton: "Suggest with Gemini"
+suggestLoading: "Thinking..."
+suggestOptionsLabel: "Ideas for your next sentence"
+suggestDone: "You have written all 8 sentences."
+suggestRoles: an array of exactly 8 strings, in this order: "Introduction 1: general sentence", "Introduction 2: your opinion and one reason", "Body 1: topic sentence", "Body 2: explanation", "Body 3: example", "Body 4: effect", "Body 5: link", "Conclusion"
+Output only the whole TypeScript file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "SentenceSuggest.tsx and css"
+save = "D:/0 CS/english-app/src/components/SentenceSuggest.tsx"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/src/components/GrammarCheck.tsx",
+  "D:/0 CS/english-app/src/components/GrammarCheck.css",
+  "D:/0 CS/english-app/src/data/suggest.ts",
+  "D:/0 CS/english-app/src/lib/sentences.ts",
+  "D:/0 CS/english-app/src/data/siteText.ts",
+]
+prompt = '''
+Write src/components/SentenceSuggest.tsx (function component, default export, same style as GrammarCheck.tsx, import "./SentenceSuggest.css").
+Props: { topic: string; text: string; onBeforeSuggest: () => void; onPick: (sentence: string) => void }.
+- const written = countSentences(props.text); const step = written + 1.
+- If written >= 8: render the section with the heading and only <p>{TEXT.suggestDone}</p>.
+- Otherwise render <section className="suggest" aria-labelledby="suggest-title"> with <h2 id="suggest-title">{TEXT.suggestHeading}</h2>, <p className="grammar-hint">{TEXT.suggestHint}</p>, <p className="suggest-step">{TEXT.suggestNext}: {step} / 8 - {TEXT.suggestRoles[step - 1]}</p>, and two buttons with className "grammar-button grammar-button--primary" (Groq, data-provider="groq", TEXT.suggestGroqButton) and "grammar-button" (Gemini): both disabled while loading and show TEXT.suggestLoading on the clicked one while loading.
+- Clicking a button: call props.onBeforeSuggest() (it saves the draft), then fetchSuggestions(props.topic, props.text, provider, step, signal) and store the options together with the step they were made for. Abort the previous request on a new click and on unmount (same AbortController pattern as GrammarCheck). On error show <p role="alert" className="grammar-error">{message}</p>; clear the error and options when a new request starts.
+- Show the options only while their stored step still equals the current step (after the text changes so that the count changes, the old options disappear). Render them as <ul className="suggest-options" aria-label={TEXT.suggestOptionsLabel}> with one <li> per option containing a <button type="button" className="suggest-option"> with the sentence; clicking calls props.onPick(sentence).
+Also write src/components/SentenceSuggest.css: .suggest looks like .grammar-check (same background, padding, border, radius, margin-top 1rem); .suggest-step bold with margin; .suggest-options a list without bullets, full-width buttons stacked with gap 0.5rem, text left-aligned, min-height 44px, border 1px solid var(--border), radius 0.375rem, background var(--surface), color var(--text), font inherit, cursor pointer, visible focus-visible outline 3px solid var(--focus), hover border colour var(--practice-accent). The buttons wrap long text (no horizontal scrolling at 360px).
+Output the TSX file first, then a line containing exactly ===CSS=== and then the CSS file. No markdown fences, no other marker lines.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "WritingLivePage.tsx"
+save = "D:/0 CS/english-app/src/components/WritingLivePage.tsx"
+inputs = ["D:/0 CS/english-app/src/components/WritingLivePage.tsx", "D:/0 CS/english-app/src/lib/sentences.ts"]
+prompt = '''
+Change WritingLivePage.tsx only like this: import SentenceSuggest from "./SentenceSuggest.tsx" and appendSentence from "../lib/sentences.ts". Right after the <GrammarCheck ...> element (still inside the fragment) render <SentenceSuggest topic={selectedTopic?.text ?? ""} text={text} onBeforeSuggest={handleSave} onPick={(sentence) => setText((prev) => appendSentence(prev, sentence).slice(0, 3000))} />. Everything else stays exactly the same.
+Output only the whole TSX file, no markdown fences, no marker lines.
+'''

@@ -102,5 +102,23 @@ export const TEXT = {
   saveProgressButton: "Save progress",
   progressSavedAt: "Saved at",
   progressRestored: "Your saved draft was restored.",
-  progressSaveFailed: "Could not save. The browser blocked storage."
+  progressSaveFailed: "Could not save. The browser blocked storage.",
+  suggestHeading: "Next sentence",
+  suggestHint: "Get 3 ideas for the next sentence of your essay. Click an idea to add it to your text.",
+  suggestNext: "Next",
+  suggestGroqButton: "Suggest with Groq",
+  suggestGeminiButton: "Suggest with Gemini",
+  suggestLoading: "Thinking...",
+  suggestOptionsLabel: "Ideas for your next sentence",
+  suggestDone: "You have written all 8 sentences.",
+  suggestRoles: [
+    "Introduction 1: general sentence",
+    "Introduction 2: your opinion and one reason",
+    "Body 1: topic sentence",
+    "Body 2: explanation",
+    "Body 3: example",
+    "Body 4: effect",
+    "Body 5: link",
+    "Conclusion"
+  ]
 } as const;

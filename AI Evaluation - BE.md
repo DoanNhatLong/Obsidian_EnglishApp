@@ -47,3 +47,14 @@ Không viết test mới. Kiểm tra: build BE và FE, 7 test cũ qua, gọi th�
 | Groq | Rà soát | Một ý (400 thay cho 404 khi sai `skill`), không áp dụng vì đề bài yêu cầu 404 | 6.0/10 |
 | Claude | Giao việc, dọn code, sửa địa chỉ, kiểm tra | Script kiểm tra viết sai một lần, sửa rồi chạy lại | 8.5/10 |
 | Cả tác vụ | | | 8.0/10 |
+
+## 2026-12-24 - API gợi ý câu tiếp theo (Writing live)
+
+`POST /api/writing/suggest` cho Groq hoặc Gemini gợi ý 3 câu cho bước 1 đến 8 của bài agree/disagree. Không viết test mới. Kiểm tra: build, gọi thật cả hai AI (bước 1 rỗng, bước 3, bước 8), 4 đầu vào sai trả 400, log server không có khóa.
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| Groq | `AiJson.cs` (hàm gọi AI dùng chung) | 4 `using` thừa | 8.5/10 |
+| Gemini | `SuggestSentenceEndpoint.cs` | Tên `Roles` che thành viên của lớp cha (cảnh báo build) | 8.5/10 |
+| Claude | Giao việc, sửa 2 chỗ nhỏ, kiểm tra | Không | 9.0/10 |
+| Cả tác vụ | | | 8.6/10 |
