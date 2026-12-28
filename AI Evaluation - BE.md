@@ -58,3 +58,13 @@ Không viết test mới. Kiểm tra: build BE và FE, 7 test cũ qua, gọi th�
 | Gemini | `SuggestSentenceEndpoint.cs` | Tên `Roles` che thành viên của lớp cha (cảnh báo build) | 8.5/10 |
 | Claude | Giao việc, sửa 2 chỗ nhỏ, kiểm tra | Không | 9.0/10 |
 | Cả tác vụ | | | 8.6/10 |
+
+## 2026-12-25 - API chấm vai trò từng câu (Structure check, phần B)
+
+`POST /api/writing/structure-check`: FE gửi chủ đề và danh sách câu, Groq hoặc Gemini chấm câu i có đúng vai trò câu i của mẫu 2-5-1 không. Không viết test mới. Kiểm tra: build, bài đúng (cả hai AI đều cho 8/8 đúng), bài sai (Groq bắt đúng câu 1, 5, 6), bài 3 câu và 11 câu, 6 đầu vào sai trả 400.
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| Gemini | `StructureCheckEndpoint.cs` | Không có lỗi (không bỏ qua phần tử `null` trong kết quả AI, rơi vào 502 chung) | 9.0/10 |
+| Claude | Giao việc, kiểm tra | Không | 9.0/10 |
+| Cả tác vụ | | | 9.0/10 |

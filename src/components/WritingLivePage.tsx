@@ -5,6 +5,7 @@ import { loadDraft, saveDraft } from "../lib/writingDraft.ts";
 import { appendSentence } from "../lib/sentences.ts";
 import GrammarCheck from "./GrammarCheck.tsx";
 import SentenceSuggest from "./SentenceSuggest.tsx";
+import StructureCheck from "./StructureCheck.tsx";
 import "./WritingLivePage.css";
 
 type Props = {
@@ -128,6 +129,7 @@ export default function WritingLivePage({ unit }: Props) {
             </button>
           </GrammarCheck>
           <SentenceSuggest topic={selectedTopic?.text ?? ""} text={text} onBeforeSuggest={handleSave} onPick={(sentence) => setText((prev) => appendSentence(prev, sentence).slice(0, 3000))} />
+          <StructureCheck topic={selectedTopic?.text ?? ""} text={text} />
         </>
       )}
     </main>

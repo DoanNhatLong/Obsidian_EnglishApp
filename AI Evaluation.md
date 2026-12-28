@@ -428,3 +428,14 @@ App đếm số câu đã viết, gợi ý 3 câu cho câu kế tiếp (Groq m�
 | Gemini | `SentenceSuggest.tsx` + CSS, `WritingLivePage.tsx` (một lần 503, tự thử lại) | Gộp CSS vào cuối file TSX sau dòng đánh dấu (công cụ chỉ lưu một file mỗi bước) | 8.5/10 |
 | Claude | Giao việc, tách CSS, kiểm tra | Không | 9.0/10 |
 | Cả tác vụ | | | 9.0/10 |
+
+## 2026-12-25 - Structure check ở Writing live (phần A bằng code, phần B bằng AI)
+
+Nút Check structure kiểm bằng code: đủ 8 câu, câu 1 khách quan, câu 2 có ý kiến và lý do, câu 5 có ví dụ, câu 8 mở bằng In conclusion. Hai nút Check meaning (Groq, Gemini) thêm cột chấm vai trò từng câu. Bài chưa đủ 8 câu chỉ kiểm các câu đã viết. Không viết test mới (có script `check-structure.mjs` kèm theo, chạy qua). Kiểm tra: build, lint, `check-structure`, Chrome thật 360px và 1280px (bài đúng 8/8, bài sai 4 dòng Problem, bài 11 câu báo thừa, cột AI hiện sau khi bấm, kết quả AI mất khi bấm kiểm lại bằng code, không tràn ngang, không lỗi console).
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| Groq | `sentences.ts`, `structure.ts`, `check-structure.mjs`, `structureCheck.ts`, `siteText.ts` (một lần 429, tự thử lại) | Không có lỗi | 9.5/10 |
+| Gemini | `StructureCheck.tsx` + CSS, `WritingLivePage.tsx` | In cả mảng nhãn vai trò vào ô tiêu đề cột; CSS gộp sau dòng đánh dấu | 8.0/10 |
+| Claude | Giao việc, tách CSS, sửa tiêu đề cột, kiểm tra | Không | 9.0/10 |
+| Cả tác vụ | | | 8.8/10 |

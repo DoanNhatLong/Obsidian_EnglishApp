@@ -1,0 +1,35 @@
+.structure-check {
+  background: var(--practice-surface);
+  color: var(--practice-text);
+  padding: 1rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--border);
+  margin-top: 1rem;
+}
+
+.structure-scroll {
+  display: block;
+  overflow-x: auto;
+  max-width: 600px;
+  width: 100%;
+}
+
+.structure-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.structure-table th,
+.structure-table td {
+  border: 1px solid var(--border);
+  padding: 0.5rem;
+  vertical-align: top;
+  text-align: left;
+}
+
+.structure-sentence {
+  display: block;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+  margin-top: 0.25rem;
+}

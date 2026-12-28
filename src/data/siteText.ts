@@ -120,5 +120,30 @@ export const TEXT = {
     "Body 4: effect",
     "Body 5: link",
     "Conclusion"
-  ]
+  ],
+  // New structure‑related texts
+  structureHeading: "Structure check",
+  structureHint: "Check that your essay follows the plan: 2 introduction sentences, 5 body sentences and 1 conclusion sentence.",
+  structureCodeButton: "Check structure",
+  structureGroqButton: "Check meaning with Groq",
+  structureGeminiButton: "Check meaning with Gemini",
+  structureChecking: "Checking...",
+  structureEmpty: "Write something first.",
+  structureWritten: "Sentences written",
+  structureTooMany: "The plan has exactly 8 sentences. Remove the extra ones:",
+  structureOk: "OK",
+  structureProblem: "Problem",
+  structureNotWritten: "Not written yet",
+  structureColRole: "Sentence job",
+  structureColRules: "Rules",
+  structureColMeaning: "Meaning (AI)",
+  structureCheckedBy: "Meaning checked by",
+  structureIssues: {
+    noEnd: "End the sentence with . ! or ?",
+    personal: "Keep sentence 1 general: do not use I, my or me.",
+    noOpinion: "Say your opinion, for example: In my opinion, ...",
+    noReason: "Give one reason with because.",
+    noExample: "Start the example with For example, ...",
+    noConclusion: "Start the conclusion with In conclusion, ..."
+  }
 } as const;

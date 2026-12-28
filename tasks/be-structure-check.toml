@@ -1,0 +1,27 @@
+title = "English app BE: AI check that each sentence matches its role in the 2-5-1 essay plan"
+request = "POST /api/writing/structure-check: the browser sends the topic and the essay sentences, Groq or Gemini judges sentence i against role i. No tests."
+output = "`server/Features/Writing/StructureCheckEndpoint.cs`"
+
+[[steps]]
+ai = "gemini"
+task = "StructureCheckEndpoint.cs"
+save = "D:/0 CS/english-app/server/Features/Writing/StructureCheckEndpoint.cs"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules - BE.md",
+  "D:/0 CS/english-app/server/Features/Writing/SuggestSentenceEndpoint.cs",
+  "D:/0 CS/english-app/server/Features/Writing/AiJson.cs",
+]
+prompt = '''
+Write server/Features/Writing/StructureCheckEndpoint.cs (namespace Server.Features.Writing, class StructureCheckEndpoint) in exactly the style of SuggestSentenceEndpoint.cs (same validation style, nested records, same error messages for 502 and 503, AiJson for the AI call, do not name a field Roles).
+
+POST /api/writing/structure-check, AllowAnonymous. Body record Request { string Topic; List<string> Sentences; string Provider }.
+Validation (400, short message): Topic not blank and at most 500 chars; Sentences not null, 1 to 12 items, every item not blank and at most 500 chars; Provider exactly "groq" or "gemini". If !AiJson.IsConfigured(provider) return 503 "This AI is not configured.". AiJson.CompleteAsync throws -> 502 "The AI service is not available. Try again or use the other one.". Invalid JSON or wrong shape or no usable result -> 502 "The AI returned an invalid answer.".
+Response 200: { results: [ { step: int, ok: bool, reason: string } ] } with one result per sentence for step 1 to min(count, 8) only, in order of step, taken from the AI answer; ignore AI items whose step is outside that range or duplicated; reason trimmed and cut to 120 chars. Do not log the topic or sentences.
+
+Prompt sent to the AI (build in code, role texts in a fixed array of 8 strings called StepRoles):
+You check an agree or disagree essay written by a learner at IELTS band 5.0 to 6.0. The plan has 8 sentences: Introduction 2 sentences, Body 5 sentences, Conclusion 1 sentence. Essay topic: {Topic}. The learner's sentences, numbered:
+1. ...
+2. ...
+(one line per sentence). For each numbered sentence, say whether it does the job of the same number in the plan. Jobs: 1 a general neutral sentence that restates the topic in other words, no personal opinion; 2 the learner's own opinion with one reason; 3 body topic sentence: the main idea; 4 body explanation: explains the main idea; 5 body example: a real-life example; 6 body effect: the result of the example; 7 body link: links the body back to the topic and the opinion; 8 conclusion: starts with "In conclusion," and repeats the opinion in other words. Judge only the job, not grammar. Reason: at most 12 words, simple English; when ok is false say what is missing. Reply with ONLY a JSON object {"results": [{"step": 1, "ok": true, "reason": "..."}, ...]} with one item per numbered sentence (only the first 8 if there are more).
+No unused usings. Output only the code, no markdown fences, no marker lines.
+'''

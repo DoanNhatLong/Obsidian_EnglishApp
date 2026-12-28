@@ -1,0 +1,134 @@
+title = "English app: structure check (2-5-1) on Writing live"
+request = "A Structure check section: rules checked by code (A) plus meaning checked by Groq or Gemini (B), per sentence of the 8-sentence essay plan."
+output = "`src/lib/sentences.ts`, `src/lib/structure.ts`, `scripts/check-structure.mjs`, `src/data/structureCheck.ts`, `siteText.ts`, `StructureCheck.tsx/.css`, `WritingLivePage.tsx`"
+
+[[steps]]
+ai = "groq"
+task = "sentences.ts"
+save = "D:/0 CS/english-app/src/lib/sentences.ts"
+inputs = ["D:/0 CS/english-app/src/lib/sentences.ts"]
+prompt = '''
+Add one export to src/lib/sentences.ts and keep everything else unchanged (keep the existing style):
+export function splitSentences(text: string): string[]
+Trim the text, return [] when blank, otherwise split it with the same regex as countSentences (/(?<=[.!?])\s+/) and return the trimmed pieces that are not empty. A last piece without an end mark IS included here.
+Output only the whole file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "structure.ts"
+save = "D:/0 CS/english-app/src/lib/structure.ts"
+inputs = ["D:/0 CS/english-app/src/lib/sentences.ts"]
+prompt = '''
+Write src/lib/structure.ts (TypeScript, same style as sentences.ts, import { splitSentences } from "./sentences.ts"):
+export type StructureIssue = "noEnd" | "personal" | "noOpinion" | "noReason" | "noExample" | "noConclusion"
+export interface StructureRow { step: number; sentence: string | null; issues: StructureIssue[] }
+export interface StructureResult { rows: StructureRow[]; written: number; extra: number }
+export function checkStructure(text: string): StructureResult
+pieces = splitSentences(text). rows always has 8 rows, step 1 to 8; row i has sentence = pieces[i-1] or null when not written (then issues is []). written = pieces.length, extra = max(0, pieces.length - 8).
+Rules per written sentence (all regexes case-insensitive, whole words):
+- every step: if the sentence does not end with . ! or ? add "noEnd".
+- step 1 (general and neutral): if it contains the word i, my or me add "personal".
+- step 2 (opinion and one reason): if it does not contain agree, disagree, "in my opinion", "in my view", "i believe", "i think" or "i feel" add "noOpinion"; if it does not contain because, since, "due to" or "so that" add "noReason".
+- step 5 (example): if it does not contain "for example", "for instance" or "such as" add "noExample".
+- step 8 (conclusion): if it does not start with "in conclusion" (after trimming) add "noConclusion".
+- steps 3, 4, 6, 7: only the "noEnd" rule.
+Output only the code, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "check-structure.mjs"
+save = "D:/0 CS/english-app/scripts/check-structure.mjs"
+inputs = ["D:/0 CS/english-app/scripts/check-fillblank.mjs", "D:/0 CS/english-app/src/lib/structure.ts"]
+prompt = '''
+Write scripts/check-structure.mjs in the style of check-fillblank.mjs: import assert from 'node:assert/strict' and { checkStructure } from '../src/lib/structure.ts'. Assert-based checks, print "structure check passed" at the end:
+- empty text: written 0, extra 0, 8 rows, every row sentence null and issues [].
+- a good 8-sentence essay (sentence 1 "Nowadays, many people discuss school and home learning.", sentence 2 "In my opinion, parents teach more because they spend more time with children.", sentences 3, 4, 6, 7 any simple sentences ending with a full stop, sentence 5 containing "For example,", sentence 8 starting "In conclusion,"): written 8, extra 0, no issues in any row.
+- sentence 1 "I think school is good." gives "personal" on row 1.
+- sentence 2 without an opinion word and without because gives both "noOpinion" and "noReason".
+- an 8-sentence essay without "for example" gives "noExample" on row 5; a last sentence "Thus it is clear." gives "noConclusion" on row 8.
+- an unfinished last piece (no end mark) in a 3-sentence text gives "noEnd" on row 3 and null sentences on rows 4 to 8.
+- 10 sentences: written 10, extra 2, rows still 8.
+Output only the code, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "structureCheck.ts"
+save = "D:/0 CS/english-app/src/data/structureCheck.ts"
+inputs = ["D:/0 CS/english-app/src/data/suggest.ts"]
+prompt = '''
+Write src/data/structureCheck.ts in the same style as suggest.ts (import type { Provider } from "./grammarCheck.ts"):
+export interface MeaningResult { step: number; ok: boolean; reason: string }
+export async function fetchMeaningCheck(topic: string, sentences: string[], provider: Provider, signal?: AbortSignal): Promise<MeaningResult[]>
+POST /api/writing/structure-check with JSON body { topic, sentences, provider }. On a non-ok response throw Error with the `error` string from the JSON body, falling back to `Request failed with status N`. Return data.results (empty array when missing).
+Output only the code, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "siteText"
+save = "D:/0 CS/english-app/src/data/siteText.ts"
+inputs = ["D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Add to TEXT only, change nothing else (plain text, no Markdown marks):
+structureHeading: "Structure check"
+structureHint: "Check that your essay follows the plan: 2 introduction sentences, 5 body sentences and 1 conclusion sentence."
+structureCodeButton: "Check structure"
+structureGroqButton: "Check meaning with Groq"
+structureGeminiButton: "Check meaning with Gemini"
+structureChecking: "Checking..."
+structureEmpty: "Write something first."
+structureWritten: "Sentences written"
+structureTooMany: "The plan has exactly 8 sentences. Remove the extra ones:"
+structureOk: "OK"
+structureProblem: "Problem"
+structureNotWritten: "Not written yet"
+structureColRules: "Rules"
+structureColMeaning: "Meaning (AI)"
+structureCheckedBy: "Meaning checked by"
+structureIssues: an object with these string values:
+  noEnd: "End the sentence with . ! or ?"
+  personal: "Keep sentence 1 general: do not use I, my or me."
+  noOpinion: "Say your opinion, for example: In my opinion, ..."
+  noReason: "Give one reason with because."
+  noExample: "Start the example with For example, ..."
+  noConclusion: "Start the conclusion with In conclusion, ..."
+Output only the whole TypeScript file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "StructureCheck.tsx and css"
+save = "D:/0 CS/english-app/src/components/StructureCheck.tsx"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/src/components/SentenceSuggest.tsx",
+  "D:/0 CS/english-app/src/components/SentenceSuggest.css",
+  "D:/0 CS/english-app/src/lib/structure.ts",
+  "D:/0 CS/english-app/src/lib/sentences.ts",
+  "D:/0 CS/english-app/src/data/structureCheck.ts",
+  "D:/0 CS/english-app/src/data/siteText.ts",
+]
+prompt = '''
+Write src/components/StructureCheck.tsx (function component, default export, same style as SentenceSuggest.tsx, import "./StructureCheck.css"). Props: { topic: string; text: string }.
+State: snapshot (string | null, the text that was checked), meaning (MeaningResult[] | null), meaningProvider (Provider | null), loadingProvider (Provider | null), emptyError (boolean), error (string | null). Same AbortController pattern as SentenceSuggest (abort on new request and on unmount).
+Three buttons in <div className="grammar-actions">: "Check structure" (TEXT.structureCodeButton, class "grammar-button grammar-button--primary"), then TEXT.structureGroqButton (data-provider="groq") and TEXT.structureGeminiButton (data-provider="gemini"), both class "grammar-button"; the AI buttons are disabled while loading and show TEXT.structureChecking when clicked.
+- Check structure: if props.text is blank set emptyError (show <p role="alert">{TEXT.structureEmpty}</p>) and return; otherwise set snapshot = props.text, clear meaning, error and emptyError.
+- AI buttons: same blank check; set snapshot = props.text, clear meaning and error, then fetchMeaningCheck(props.topic, splitSentences(props.text), provider, signal) and store the results and the provider. On error show <p role="alert" className="grammar-error">{message}</p> (ignore AbortError) but keep the rules result visible.
+Result (only when snapshot !== null): const result = checkStructure(snapshot). Show <p>{TEXT.structureWritten}: {result.written} / 8</p>; when result.extra > 0 show <p role="alert" className="grammar-error">{TEXT.structureTooMany}</p> followed by <ul> listing the extra sentences (splitSentences(snapshot).slice(8)). Then <table className="structure-table"> with caption-less header cells: "#", the role label TEXT.suggestRoles, TEXT.structureColRules, and TEXT.structureColMeaning only when meaning !== null. One row per result.rows item: the number, the role TEXT.suggestRoles[step-1], the sentence text in a second line (<span className="structure-sentence">) when written. Rules cell: not written -> TEXT.structureNotWritten; no issues -> <strong>{TEXT.structureOk}</strong>; else <strong>{TEXT.structureProblem}</strong> and a <ul> with TEXT.structureIssues[issue] for each issue. Meaning cell (only when meaning !== null): find the item with the same step; none -> "-" ; ok -> TEXT.structureOk + the reason; not ok -> TEXT.structureProblem + the reason. Under the table, when meaning !== null show <p>{TEXT.structureCheckedBy} {Groq or Gemini}</p>.
+Wrap the whole thing in <section className="structure-check" aria-labelledby="structure-title"> with <h2 id="structure-title">{TEXT.structureHeading}</h2> and <p className="grammar-hint">{TEXT.structureHint}</p>. Do not use colour alone to show OK or Problem (the words are there).
+Also write src/components/StructureCheck.css: .structure-check looks like .suggest (same background, padding, border, radius, margin-top 1rem); .structure-table width 100%, border-collapse, cells with 1px solid var(--border) borders and padding 0.5rem, vertical-align top, text-align left; .structure-sentence display block, muted colour var(--muted), overflow-wrap anywhere; the table sits in a wrapper or uses display:block with overflow-x:auto at max-width 600px so the page never scrolls sideways at 360px (use <div className="structure-scroll"> around the table with overflow-x: auto; the page itself must not scroll).
+Output the TSX file first, then a line containing exactly ===CSS=== and then the CSS file. No markdown fences, no other marker lines.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "WritingLivePage.tsx"
+save = "D:/0 CS/english-app/src/components/WritingLivePage.tsx"
+inputs = ["D:/0 CS/english-app/src/components/WritingLivePage.tsx"]
+prompt = '''
+Change WritingLivePage.tsx only like this: import StructureCheck from "./StructureCheck.tsx" and, right after the <SentenceSuggest .../> element (still inside the fragment), render <StructureCheck topic={selectedTopic?.text ?? ""} text={text} />. Everything else stays exactly the same.
+Output only the whole TSX file, no markdown fences, no marker lines.
+'''
