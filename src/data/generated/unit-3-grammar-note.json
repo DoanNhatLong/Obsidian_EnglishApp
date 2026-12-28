@@ -1,0 +1,121 @@
+{
+  "unit": 3,
+  "topic": "6 structures for telling a story about an activity (Describe your activity)",
+  "structures": [
+    {
+      "number": 1,
+      "structure": "I first got into ... when ...",
+      "form": "I first got into + activity + when + clause (past simple)",
+      "meaning": "Lần đầu tôi bắt đầu thích hoạt động này khi ...",
+      "example": "I first got into badminton when I was ten."
+    },
+    {
+      "number": 2,
+      "structure": "used to",
+      "form": "used to + V (bare verb)",
+      "meaning": "Đã từng làm thường xuyên trong quá khứ (nay không còn)",
+      "example": "I used to play badminton every weekend."
+    },
+    {
+      "number": 3,
+      "structure": "I've been ... for / since ...",
+      "form": "have / has been + V-ing + for (khoảng thời gian) or since (mốc thời gian)",
+      "meaning": "Đã làm việc gì và vẫn còn làm đến bây giờ",
+      "example": "I've been playing badminton for five years."
+    },
+    {
+      "number": 4,
+      "structure": "What I enjoy most is ...",
+      "form": "What I enjoy most is + noun / V-ing / that + clause",
+      "meaning": "Điều tôi thích nhất là ...",
+      "example": "What I enjoy most is the feeling after a hard game."
+    },
+    {
+      "number": 5,
+      "structure": "It took me ... to ...",
+      "form": "It took me + khoảng thời gian + to + V",
+      "meaning": "Tôi mất bao lâu để làm gì",
+      "example": "It took me two months to learn the basic shots."
+    },
+    {
+      "number": 6,
+      "structure": "I find it ...",
+      "form": "I find it + adjective (+ to + V / + that + clause)",
+      "meaning": "Tôi thấy việc này ...",
+      "example": "I find it very relaxing."
+    }
+  ],
+  "usage": [
+    {
+      "number": 1,
+      "title": "I first got into ... when ...",
+      "lines": [
+        "Dùng để: nói hoạt động bắt đầu từ lúc nào hoặc trong hoàn cảnh nào. got into nghĩa là bắt đầu thích.",
+        "Sau got into: danh từ hoặc V-ing (got into cooking, got into running).",
+        "Sau when: một mệnh đề ở thì quá khứ đơn (when I was twelve, when my friend asked me).",
+        "Ví dụ: I first got into cooking when I was twelve. / I first got into running when my friend asked me to join a club.",
+        "Lỗi hay gặp: when I am ten (sai thì, phải là was); got into to play (sau into không dùng to + V)."
+      ]
+    },
+    {
+      "number": 2,
+      "title": "used to",
+      "lines": [
+        "Dùng để: nói về thói quen hoặc tình trạng trong quá khứ mà bây giờ không còn nữa. Thường đi cùng một câu nói về hiện tại để so sánh.",
+        "Dạng: used to + V (động từ nguyên mẫu). Phủ định: didn't use to + V. Câu hỏi: Did you use to ...? (không có d sau did).",
+        "Ví dụ: I used to play football every Sunday, but now I prefer swimming.",
+        "Lỗi hay gặp: used to playing (sai, phải là used to play). I am used to playing là cấu trúc khác, nghĩa là đã quen với việc gì đó."
+      ]
+    },
+    {
+      "number": 3,
+      "title": "I've been ... for / since ...",
+      "lines": [
+        "Dùng để: nói đã làm việc gì từ trước đến giờ và vẫn còn làm.",
+        "Dạng: have / has been + V-ing. I, you, we, they dùng have; he, she, it dùng has.",
+        "for + khoảng thời gian: for five years, for three months.",
+        "since + mốc thời gian: since 2020, since I was ten, since last summer.",
+        "Ví dụ: I've been playing badminton for five years. / I've been playing badminton since I was ten.",
+        "Lỗi hay gặp: I play badminton for five years (phải dùng have been playing); since five years (sau since phải là mốc thời gian, không phải khoảng thời gian)."
+      ]
+    },
+    {
+      "number": 4,
+      "title": "What I enjoy most is ...",
+      "lines": [
+        "Dùng để: nhấn mạnh điều bạn thích nhất ở hoạt động đó.",
+        "Sau is: danh từ, V-ing, hoặc that + mệnh đề.",
+        "Ví dụ: What I enjoy most is playing with my friends. / What I enjoy most is the feeling after a hard game. / What I enjoy most is that I can relax.",
+        "Có thể đổi enjoy thành like hoặc love.",
+        "Lỗi hay gặp: What I enjoy most it is ... (thừa it); is to playing (sau is dùng V-ing hoặc danh từ, không trộn to với -ing)."
+      ]
+    },
+    {
+      "number": 5,
+      "title": "It took me ... to ...",
+      "lines": [
+        "Dùng để: nói đã mất bao lâu để làm được hoặc hoàn thành việc gì (thường kể chuyện quá khứ).",
+        "Dạng: It took me + khoảng thời gian + to + V.",
+        "Ví dụ: It took me two months to learn the basic shots.",
+        "Hiện tại là It takes me ... to ...: It takes me twenty minutes to get to the court.",
+        "Lỗi hay gặp: It took me learn (thiếu to); It took me for two months (không dùng for sau took me)."
+      ]
+    },
+    {
+      "number": 6,
+      "title": "I find it ...",
+      "lines": [
+        "Dùng để: nói cảm nhận của bạn về hoạt động, sau khi đã thử hoặc trải nghiệm.",
+        "Dạng: I find it + tính từ. Có thể thêm to + V hoặc that + mệnh đề ở sau.",
+        "Tính từ hay dùng: relaxing, useful, interesting, exciting, hard, difficult, easy.",
+        "Ví dụ: I find it very relaxing. / I find it hard to wake up early on Sunday.",
+        "Lỗi hay gặp: I find relaxing (thiếu it); I find it relax (phải là tính từ relaxing); relaxing nói về hoạt động, relaxed nói về cảm giác của người."
+      ]
+    }
+  ],
+  "notes": [
+    "Cấu trúc 1 và 5 kể chuyện quá khứ: dùng thì quá khứ đơn sau when và sau took me.",
+    "Cấu trúc 3: for + khoảng thời gian (for five years), since + mốc thời gian (since 2020). Việc vẫn còn tiếp diễn.",
+    "Cấu trúc 2: used to chỉ thói quen cũ đã dừng. Không dùng cho việc đang làm hiện nay."
+  ]
+}

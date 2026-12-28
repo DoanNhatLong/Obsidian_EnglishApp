@@ -449,3 +449,14 @@ Script `build-grammar.mjs` chỉ đọc mục `## Words`, nên file Unit 3 mới
 | Groq | Sửa `build-grammar.mjs` | Không có lỗi | 9.5/10 |
 | Claude | Ghi vault, giao việc, kiểm tra | Ghi vault làm hỏng script cũ trước khi sửa script (đã sửa ngay) | 8.5/10 |
 | Cả tác vụ | | | 9.0/10 |
+
+## 2026-12-28 - Bảng cấu trúc và phần giải thích trên trang Grammar (Unit 3)
+
+Script `build-grammar-note.mjs` đọc `## Structures`, `## Usage`, `## Notes` của ghi chú Grammar thành `unit-N-grammar-note.json` (dữ liệu sai thì lỗi và không ghi file nào); trang Grammar của unit hiện bảng 6 cấu trúc, 6 phần cách dùng và ghi chú. Không viết test mới. Kiểm tra: dữ liệu sai (số thứ tự lệch, thiếu một hàng) bị từ chối, build, lint, `check-route`, Chrome thật 360px và 1280px (6 hàng, 6 phần, 30 dòng, 3 ghi chú, bảng cuộn ngang trong khung, trang không tràn ngang, Unit 2 Grammar và Vocabulary không đổi, không lỗi console).
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| Groq | `build-grammar-note.mjs`, `grammarNote.ts`, `siteText.ts` (một lần 429, tự thử lại) | Không có lỗi | 9.5/10 |
+| Gemini | `GrammarNote.tsx` + CSS, `UnitPage.tsx` | Ô tiêu đề đầu tiên ghi sai chữ (biểu thức `replace` thừa); CSS gộp sau dòng đánh dấu | 8.0/10 |
+| Claude | Giao việc, nối script vào `predev`/`prebuild`, tách CSS, sửa tiêu đề, kiểm tra | Không | 9.0/10 |
+| Cả tác vụ | | | 8.8/10 |

@@ -145,5 +145,12 @@ export const TEXT = {
     noReason: "Give one reason with because.",
     noExample: "Start the example with For example, ...",
     noConclusion: "Start the conclusion with In conclusion, ..."
-  }
+  },
+  grammarStructuresTitle: "Structures",
+  grammarUsageTitle: "How to use them",
+  grammarNotesTitle: "Notes",
+  grammarColStructure: "Structure",
+  grammarColForm: "Form",
+  grammarColMeaning: "Meaning",
+  grammarColExample: "Example"
 } as const;

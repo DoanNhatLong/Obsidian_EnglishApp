@@ -1,0 +1,80 @@
+title = "English app: show the Unit 3 grammar structures and usage on the Grammar page"
+request = "Build a JSON from the Structures table, the Usage section and the Notes of a Grammar note, and show them on the unit Grammar page."
+output = "`scripts/build-grammar-note.mjs`, `src/data/grammarNote.ts`, `siteText.ts`, `GrammarNote.tsx/.css`, `UnitPage.tsx`"
+
+[[steps]]
+ai = "groq"
+task = "build-grammar-note.mjs"
+save = "D:/0 CS/english-app/scripts/build-grammar-note.mjs"
+inputs = ["D:/0 CS/english-app/scripts/build-grammar.mjs", "D:/0 CS/English/Unit 3/Unit 3 - Grammar.md"]
+prompt = '''
+Write scripts/build-grammar-note.mjs in the style of build-grammar.mjs (same vault default "D:/0 CS/English" or argv[2], same outDir src/data/generated, same fail() helper that prints `Error: ...` and exits 1, node built-ins only). The second input file is a sample of the note it reads.
+For every folder "Unit N" in the vault whose file "Unit N - Grammar.md" exists AND contains a line "## Structures" (other units are skipped silently), build:
+{ unit, topic, structures: [{number, structure, form, meaning, example}], usage: [{number, title, lines: [string]}], notes: [string] }
+- topic: the text after "Topic: " on the line that starts with "Topic:" (fail if missing).
+- structures: the table under "## Structures" (header + separator + rows; 5 cells per row: #, Structure, Form, Meaning, Example). Fail when a row has not 5 cells, an empty cell, or the # numbers are not 1, 2, 3, ... in order.
+- usage: under "## Usage" every heading "### N. Title" (N a number; the title is the text after "N. "). Its lines are the following lines that start with "- " (without the "- "). Fail when the numbers are not 1, 2, 3, ... in order, when a heading has no lines, or when the number of usage headings differs from the number of structures.
+- notes: the lines starting with "- " under "## Notes" (without "- "); fail when there are none.
+- In every string remove the markdown marks ** and ` (backtick) and trim. Keep everything else.
+Write src/data/generated/unit-N-grammar-note.json (JSON.stringify with 2 spaces) only when ALL units validated; print one line per file written. Do not fail when no unit has a Structures section (print nothing and exit 0).
+Output only the code, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "grammarNote.ts"
+save = "D:/0 CS/english-app/src/data/grammarNote.ts"
+inputs = ["D:/0 CS/english-app/src/data/writingTopics.ts"]
+prompt = '''
+Write src/data/grammarNote.ts in the same style as writingTopics.ts. Export interfaces GrammarStructure { number: number; structure: string; form: string; meaning: string; example: string }, GrammarUsage { number: number; title: string; lines: string[] }, GrammarNote { unit: number; topic: string; structures: GrammarStructure[]; usage: GrammarUsage[]; notes: string[] } and function getGrammarNote(unit: number): GrammarNote | undefined that reads the eager glob "./generated/unit-*-grammar-note.json" (file suffix `/unit-${unit}-grammar-note.json`).
+Output only the code, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "siteText"
+save = "D:/0 CS/english-app/src/data/siteText.ts"
+inputs = ["D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Add to TEXT only, change nothing else (plain text, no Markdown marks):
+grammarStructuresTitle: "Structures"
+grammarUsageTitle: "How to use them"
+grammarNotesTitle: "Notes"
+grammarColStructure: "Structure"
+grammarColForm: "Form"
+grammarColMeaning: "Meaning"
+grammarColExample: "Example"
+Output only the whole TypeScript file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "GrammarNote.tsx and css"
+save = "D:/0 CS/english-app/src/components/GrammarNote.tsx"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/src/components/VocabularyTable.tsx",
+  "D:/0 CS/english-app/src/components/VocabularyTable.css",
+  "D:/0 CS/english-app/src/components/StructureCheck.css",
+  "D:/0 CS/english-app/src/data/grammarNote.ts",
+  "D:/0 CS/english-app/src/data/siteText.ts",
+]
+prompt = '''
+Write src/components/GrammarNote.tsx (function component, default export, props { note: GrammarNote }, import type { GrammarNote } from "../data/grammarNote.ts", import "./GrammarNote.css"), same style as VocabularyTable.tsx.
+Render, in this order:
+1. <section className="grammar-note-block"><h2>{TEXT.grammarStructuresTitle}</h2><div className="grammar-note-scroll"><table className="grammar-note-table"> with a header row (#, TEXT.grammarColStructure, TEXT.grammarColForm, TEXT.grammarColMeaning, TEXT.grammarColExample) and one row per structure (number, structure in <strong>, form, meaning, example)</table></div></section>.
+2. <section className="grammar-note-block"><h2>{TEXT.grammarUsageTitle}</h2> and for every usage item an <article className="grammar-usage"><h3>{number}. {title}</h3><ul> with one <li> per line </ul></article>.
+3. <section className="grammar-note-block"><h2>{TEXT.grammarNotesTitle}</h2><ul> one <li> per note </ul></section>.
+Use th scope="col" for headers. Also write src/components/GrammarNote.css in the same dark look as .vocab-block / .structure-check (background var(--practice-surface) or the surface used by VocabularyTable.css, border 1px solid var(--border), radius 0.375rem, padding 1rem, margin-bottom 1rem); the table has borders on cells, padding 0.5rem, text-align left, vertical-align top, min-width 36rem inside .grammar-note-scroll which has overflow-x: auto so the page itself never scrolls sideways at 360px; .grammar-usage li has line-height 1.5 and overflow-wrap anywhere; h3 normal size with margin 0.75rem 0 0.25rem. Visible focus is not needed (no controls).
+Output the TSX file first, then a line containing exactly ===CSS=== and then the CSS file. No markdown fences, no other marker lines.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "UnitPage.tsx"
+save = "D:/0 CS/english-app/src/components/UnitPage.tsx"
+inputs = ["D:/0 CS/english-app/src/components/UnitPage.tsx", "D:/0 CS/english-app/src/data/grammarNote.ts"]
+prompt = '''
+Change UnitPage.tsx only like this: import { getGrammarNote } from "../data/grammarNote.ts" and GrammarNote from "./GrammarNote.tsx". Compute const grammarNote = skill === "grammar" ? getGrammarNote(unit) : undefined. In the <section className="skill-content"> render, in this order of preference: vocabData -> <VocabularyTable .../> (as today); else grammarNote -> <GrammarNote note={grammarNote} />; else the existing <p>{TEXT.noContent}</p>. Everything else stays exactly the same.
+Output only the whole TSX file, no markdown fences, no marker lines.
+'''

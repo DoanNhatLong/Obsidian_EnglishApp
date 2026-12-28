@@ -1,6 +1,8 @@
 import { SKILLS, TEXT } from "../data/siteText.ts";
 import { getVocabulary } from "../data/vocabulary.ts";
+import { getGrammarNote } from "../data/grammarNote.ts";
 import VocabularyTable from "./VocabularyTable.tsx";
+import GrammarNote from "./GrammarNote.tsx";
 import ExercisesCard from "./ExercisesCard.tsx";
 
 interface Props {
@@ -10,6 +12,7 @@ interface Props {
 
 export default function UnitPage({ unit, skill }: Props) {
   const vocabData = getVocabulary(unit, skill);
+  const grammarNote = skill === "grammar" ? getGrammarNote(unit) : undefined;
 
   return (
     <main className="page page--unit" data-skill={skill}>
@@ -40,6 +43,8 @@ export default function UnitPage({ unit, skill }: Props) {
       <section className="skill-content">
         {vocabData ? (
           <VocabularyTable words={vocabData.words} />
+        ) : grammarNote ? (
+          <GrammarNote note={grammarNote} />
         ) : (
           <p>{TEXT.noContent}</p>
         )}

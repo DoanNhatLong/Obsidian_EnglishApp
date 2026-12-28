@@ -1,0 +1,40 @@
+.grammar-note-block {
+  background: var(--practice-surface);
+  color: var(--practice-text);
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.grammar-note-scroll {
+  display: block;
+  overflow-x: auto;
+  width: 100%;
+}
+
+.grammar-note-table {
+  min-width: 36rem;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.grammar-note-table th,
+.grammar-note-table td {
+  border: 1px solid var(--border);
+  padding: 0.5rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.grammar-usage h3 {
+  font-size: 1rem;
+  margin: 0.75rem 0 0.25rem;
+  font-weight: 600;
+}
+
+.grammar-usage li,
+.grammar-note-block li {
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
