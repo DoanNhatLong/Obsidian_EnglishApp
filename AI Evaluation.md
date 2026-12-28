@@ -439,3 +439,13 @@ Nút Check structure kiểm bằng code: đủ 8 câu, câu 1 khách quan, câu 
 | Gemini | `StructureCheck.tsx` + CSS, `WritingLivePage.tsx` | In cả mảng nhãn vai trò vào ô tiêu đề cột; CSS gộp sau dòng đánh dấu | 8.0/10 |
 | Claude | Giao việc, tách CSS, sửa tiêu đề cột, kiểm tra | Không | 9.0/10 |
 | Cả tác vụ | | | 8.8/10 |
+
+## 2026-12-28 - Script build chấp nhận ghi chú Grammar của Unit 3 (mục Structures)
+
+Script `build-grammar.mjs` chỉ đọc mục `## Words`, nên file Unit 3 mới làm hỏng `npm run dev`. Sửa để đọc `## Words` hoặc `## Structures` và bỏ kiểm tra "đáp án nằm trong bảng" cho Structures (đáp án là cụm từ). Không viết test mới. Kiểm tra: Unit 2 vẫn ra 6 câu như cũ, Unit 3 ra 6 câu, build qua, Chrome thật 360px (6 thẻ cụm, 6 ô, điền đúng cả 6 câu hiện Correct, không tràn ngang).
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| Groq | Sửa `build-grammar.mjs` | Không có lỗi | 9.5/10 |
+| Claude | Ghi vault, giao việc, kiểm tra | Ghi vault làm hỏng script cũ trước khi sửa script (đã sửa ngay) | 8.5/10 |
+| Cả tác vụ | | | 9.0/10 |

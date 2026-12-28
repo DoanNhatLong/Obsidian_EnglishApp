@@ -1,0 +1,41 @@
+{
+  "unit": 3,
+  "levels": [
+    {
+      "level": 1,
+      "instruction": "Fill in each blank with one of the 6 phrases. Each phrase is used once.",
+      "items": [
+        {
+          "number": 1,
+          "sentence": "___ badminton when I was ten.",
+          "answer": "I first got into"
+        },
+        {
+          "number": 2,
+          "sentence": "I ___ play with my father every Sunday morning, but now he is too busy.",
+          "answer": "used to"
+        },
+        {
+          "number": 3,
+          "sentence": "I ___ playing in a school club since last year.",
+          "answer": "have been"
+        },
+        {
+          "number": 4,
+          "sentence": "___ is meeting new friends at the club.",
+          "answer": "What I enjoy most"
+        },
+        {
+          "number": 5,
+          "sentence": "___ two months to learn the basic shots.",
+          "answer": "It took me"
+        },
+        {
+          "number": 6,
+          "sentence": "___ very relaxing after a busy day.",
+          "answer": "I find it"
+        }
+      ]
+    }
+  ]
+}

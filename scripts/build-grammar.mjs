@@ -35,15 +35,36 @@ function section(text, heading) {
 // ── Words table ─────────────────────────────────────────────────────────────
 function wordsFrom(notePath) {
   const txt = readFileSync(notePath, "utf8");
-  const tbl = section(txt, "Words")
+
+  // Determine which section to use: Words (preferred) or Structures
+  let sec;
+  let isStructures = false;
+  if (txt.match(/^## Words$/m)) {
+    sec = section(txt, "Words");
+    isStructures = false;
+  } else if (txt.match(/^## Structures$/m)) {
+    sec = section(txt, "Structures");
+    isStructures = true;
+  } else {
+    fail(`missing "## Words" or "## Structures"`);
+  }
+
+  const tbl = sec
     .split(/\r?\n/)
     .filter((l) => l.startsWith("|"))
     .slice(2)
-    .map((l) => l.trim().slice(1, -1).split("|").map((c) => c.trim()));
-  const words = tbl.map((r) => r[1]); // column “Word”
+    .map((l) =>
+      l
+        .trim()
+        .slice(1, -1)
+        .split("|")
+        .map((c) => c.trim())
+    );
+
+  const words = tbl.map((r) => r[1]); // column “Word” (or structure name)
   if (new Set(words).size !== words.length)
     fail(`${notePath}: duplicate words`);
-  return words;
+  return { words, isStructures };
 }
 
 // ── Level 1 section ────────────────────────────────────────────────────────
@@ -87,7 +108,7 @@ for (const folder of readdirSync(vault)) {
   if (!existsSync(ex)) continue;
   if (!existsSync(note)) fail(`Unit ${unit}: missing Grammar note`);
 
-  const words = wordsFrom(note);
+  const { words, isStructures } = wordsFrom(note);
   const { instruction, rows } = level1From(ex);
 
   if (rows.length !== words.length)
@@ -104,8 +125,11 @@ for (const folder of readdirSync(vault)) {
     const blanks = (sentence.match(/___/g) || []).length;
     if (blanks !== 1)
       fail(`Unit ${unit}, row ${num}: sentence must contain exactly one ___`);
-    if (!words.includes(ans))
+
+    // For structure exercises we don't enforce answer being in the word list
+    if (!isStructures && !words.includes(ans))
       fail(`Unit ${unit}, row ${num}: answer "${ans}" not in word list`);
+
     if (seenAns.has(ans))
       fail(`Unit ${unit}, row ${num}: answer "${ans}" used multiple times`);
     seenAns.add(ans);

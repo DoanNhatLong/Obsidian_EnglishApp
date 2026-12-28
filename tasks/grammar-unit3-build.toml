@@ -1,0 +1,15 @@
+title = "English app: build script accepts the Unit 3 grammar note (Structures table)"
+request = "scripts/build-grammar.mjs must also work for a Grammar note whose table is under ## Structures (6 structures), with Level 1 answers that are phrases, not entries of the table."
+output = "`scripts/build-grammar.mjs`"
+
+[[steps]]
+ai = "groq"
+task = "build-grammar.mjs"
+save = "D:/0 CS/english-app/scripts/build-grammar.mjs"
+inputs = ["D:/0 CS/english-app/scripts/build-grammar.mjs"]
+prompt = '''
+Change scripts/build-grammar.mjs only like this, keep everything else exactly as it is:
+1. wordsFrom(notePath): the table is under "## Words" (Unit 2) OR under "## Structures" (Unit 3). Use "Words" when that section exists, otherwise "Structures"; if neither exists call fail with `missing "## Words" or "## Structures"`. Return { words, isStructures } where for "Words" words = column 1 (the "Word" column) as today, and for "Structures" words = column 1 too (the structure names), isStructures = true. The duplicate check stays.
+2. In the main loop use the new return value. The check "rows.length !== words.length" stays for both. The check `!words.includes(ans)` ("answer not in word list") runs only when isStructures is false (Structures answers are phrases such as "I first got into", not table entries). The check that an answer is not used twice stays for both.
+Output only the whole file, no markdown fences, no marker lines.
+'''
