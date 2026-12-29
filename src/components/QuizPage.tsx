@@ -124,19 +124,40 @@ export default function QuizPage({ unit }: QuizPageProps) {
                       <legend className="quiz-legend">
                         <strong>{q.prompt}</strong>
                       </legend>
-                      {q.options.map((opt) => (
-                        <label key={opt} className="quiz-option-label">
-                          <input
-                            type="radio"
-                            name={q.id}
-                            value={opt}
-                            checked={answers[q.id] === opt}
-                            disabled={checked}
-                            onChange={(e) => handleAnswerChange(q.id, e.target.value)}
-                          />
-                          <span>{opt}</span>
-                        </label>
-                      ))}
+                      {q.options.map((opt) => {
+                        const isChosen = checked && answers[q.id] === opt;
+                        const isRight = checked && opt === q.answer;
+
+                        let labelClass = "quiz-option-label";
+                        if (checked) {
+                          if (isRight) {
+                            labelClass += " quiz-option--right";
+                          }
+                          if (isChosen) {
+                            labelClass += " quiz-option--chosen";
+                          }
+                        }
+
+                        return (
+                          <label key={opt} className={labelClass}>
+                            <input
+                              type="radio"
+                              name={q.id}
+                              value={opt}
+                              checked={answers[q.id] === opt}
+                              disabled={checked}
+                              onChange={(e) => handleAnswerChange(q.id, e.target.value)}
+                            />
+                            <span>{opt}</span>
+                            {checked && isChosen && (
+                              <span className="quiz-option-tag">{TEXT.quizYourAnswer}</span>
+                            )}
+                            {checked && isRight && !isChosen && (
+                              <span className="quiz-option-tag">{TEXT.quizCorrectAnswer}</span>
+                            )}
+                          </label>
+                        );
+                      })}
                     </fieldset>
                     {checked && (
                       <div className="quiz-feedback">
@@ -235,19 +256,40 @@ export default function QuizPage({ unit }: QuizPageProps) {
                   <li key={q.id} className={liClass}>
                     <fieldset className="quiz-fieldset">
                       <legend className="quiz-legend">{q.prompt}</legend>
-                      {q.options.map((opt) => (
-                        <label key={opt} className="quiz-option-label">
-                          <input
-                            type="radio"
-                            name={q.id}
-                            value={opt}
-                            checked={answers[q.id] === opt}
-                            disabled={checked}
-                            onChange={(e) => handleAnswerChange(q.id, e.target.value)}
-                          />
-                          <span>{opt}</span>
-                        </label>
-                      ))}
+                      {q.options.map((opt) => {
+                        const isChosen = checked && answers[q.id] === opt;
+                        const isRight = checked && opt === q.answer;
+
+                        let labelClass = "quiz-option-label";
+                        if (checked) {
+                          if (isRight) {
+                            labelClass += " quiz-option--right";
+                          }
+                          if (isChosen) {
+                            labelClass += " quiz-option--chosen";
+                          }
+                        }
+
+                        return (
+                          <label key={opt} className={labelClass}>
+                            <input
+                              type="radio"
+                              name={q.id}
+                              value={opt}
+                              checked={answers[q.id] === opt}
+                              disabled={checked}
+                              onChange={(e) => handleAnswerChange(q.id, e.target.value)}
+                            />
+                            <span>{opt}</span>
+                            {checked && isChosen && (
+                              <span className="quiz-option-tag">{TEXT.quizYourAnswer}</span>
+                            )}
+                            {checked && isRight && !isChosen && (
+                              <span className="quiz-option-tag">{TEXT.quizCorrectAnswer}</span>
+                            )}
+                          </label>
+                        );
+                      })}
                     </fieldset>
                     {checked && (
                       <div className="quiz-feedback">

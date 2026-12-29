@@ -2,7 +2,7 @@
 USE english_app;
 
 START TRANSACTION;
-INSERT IGNORE INTO Words (Unit, Word) VALUES (2, 'take up'), (2, 'give up'), (2, 'take part in'), (2, 'attend'), (2, 'regularly'), (2, 'improve'), (2, 'afford'), (2, 'encourage'), (2, 'leisure'), (2, 'compulsory'), (2, 'optional'), (2, 'equipment'), (2, 'fee'), (2, 'membership'), (2, 'participant'), (2, 'survey'), (2, 'evidence'), (2, 'precious'), (2, 'confidence'), (2, 'voluntary');
+INSERT IGNORE INTO Words (Unit, Word) VALUES (2, 'take up'), (2, 'give up'), (2, 'take part in'), (2, 'attend'), (2, 'regularly'), (2, 'improve'), (2, 'afford'), (2, 'encourage'), (2, 'leisure'), (2, 'compulsory'), (2, 'optional'), (2, 'equipment'), (2, 'fee'), (2, 'membership'), (2, 'participant'), (2, 'survey'), (2, 'evidence'), (2, 'previous'), (2, 'confidence'), (2, 'voluntary');
 DELETE s FROM Level2Sentences s JOIN Words w ON w.Id = s.WordId WHERE w.Unit = 2;
 INSERT INTO Level2Sentences (WordId, Sentence) SELECT Id, 'After she retired, my grandmother decided to ___ painting, and now she sells her pictures.' FROM Words WHERE Unit = 2 AND Word = 'take up';
 INSERT INTO Level2Sentences (WordId, Sentence) SELECT Id, 'If you want to get fit, why not ___ cycling or running this spring?' FROM Words WHERE Unit = 2 AND Word = 'take up';
@@ -89,11 +89,11 @@ INSERT INTO Level2Sentences (WordId, Sentence) SELECT Id, 'There is strong scien
 INSERT INTO Level2Sentences (WordId, Sentence) SELECT Id, 'Without enough ___, the court cannot decide that she is guilty.' FROM Words WHERE Unit = 2 AND Word = 'evidence';
 INSERT INTO Level2Sentences (WordId, Sentence) SELECT Id, 'The detective collected every piece of ___ from the scene, such as fingerprints and footprints.' FROM Words WHERE Unit = 2 AND Word = 'evidence';
 INSERT INTO Level2Sentences (WordId, Sentence) SELECT Id, 'Do you have any ___ for what you are saying, or is it just your opinion?' FROM Words WHERE Unit = 2 AND Word = 'evidence';
-INSERT INTO Level2Sentences (WordId, Sentence) SELECT Id, 'Clean water is ___ in the desert, so travellers never waste it.' FROM Words WHERE Unit = 2 AND Word = 'precious';
-INSERT INTO Level2Sentences (WordId, Sentence) SELECT Id, 'Gold, silver and diamonds are ___ materials that people have loved for centuries.' FROM Words WHERE Unit = 2 AND Word = 'precious';
-INSERT INTO Level2Sentences (WordId, Sentence) SELECT Id, 'During exam week every hour is ___, so students plan their time carefully.' FROM Words WHERE Unit = 2 AND Word = 'precious';
-INSERT INTO Level2Sentences (WordId, Sentence) SELECT Id, 'She keeps her grandmother''s letters in a box because they are very ___ to her.' FROM Words WHERE Unit = 2 AND Word = 'precious';
-INSERT INTO Level2Sentences (WordId, Sentence) SELECT Id, 'Those first months with the baby gave her the most ___ memories of her life.' FROM Words WHERE Unit = 2 AND Word = 'precious';
+INSERT INTO Level2Sentences (WordId, Sentence) SELECT Id, 'Please read the ___ chapter again before you start the new one.' FROM Words WHERE Unit = 2 AND Word = 'previous';
+INSERT INTO Level2Sentences (WordId, Sentence) SELECT Id, 'My ___ school was small, but my new school is very big.' FROM Words WHERE Unit = 2 AND Word = 'previous';
+INSERT INTO Level2Sentences (WordId, Sentence) SELECT Id, 'The ___ owner of this house painted all the walls blue.' FROM Words WHERE Unit = 2 AND Word = 'previous';
+INSERT INTO Level2Sentences (WordId, Sentence) SELECT Id, 'Do you have any ___ experience of working in a team?' FROM Words WHERE Unit = 2 AND Word = 'previous';
+INSERT INTO Level2Sentences (WordId, Sentence) SELECT Id, 'As I said in the ___ lesson, the exam is on Friday.' FROM Words WHERE Unit = 2 AND Word = 'previous';
 INSERT INTO Level2Sentences (WordId, Sentence) SELECT Id, 'Winning the first game gave the team the ___ to believe they could win the cup.' FROM Words WHERE Unit = 2 AND Word = 'confidence';
 INSERT INTO Level2Sentences (WordId, Sentence) SELECT Id, 'She has no ___ in her English, so she never speaks in meetings.' FROM Words WHERE Unit = 2 AND Word = 'confidence';
 INSERT INTO Level2Sentences (WordId, Sentence) SELECT Id, 'After failing the test twice, he lost his ___ and stopped trying.' FROM Words WHERE Unit = 2 AND Word = 'confidence';

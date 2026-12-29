@@ -26,3 +26,9 @@ Nhật ký thay đổi database, cũ nhất ở trên. Claude tự làm và tự
 - **Vì sao:** Level 2 Grammar lấy ngẫu nhiên 18 câu (mỗi từ 3). Tách bảng để 6 từ này không lọt vào lượt Vocabulary và nạp lại bên này không xóa bên kia.
 - **Đã thử:** MySQL 8.0 tạm (init 2 lần, seed 2 lần, mỗi từ 10 câu, CHECK chặn câu không có chỗ trống), đã xóa container tạm.
 - **Áp lên `english_mysql`:** có, chỉ chạy 2 lệnh `CREATE TABLE` mới và seed; dữ liệu Vocabulary giữ nguyên.
+
+## 2026-12-29 - Đổi từ precious thành previous (Unit 2)
+- Vault đổi (theo yêu cầu người dùng): từ 18 của Vocabulary, `Words\previous.md`, 5 câu 86-90 của Vocabulary Exercises viết lại cho nghĩa "trước đó".
+- `db/seed-level2.sql` tạo lại bằng `scripts/seed-level2.mjs` (20 từ, 100 câu).
+- Chưa nạp vào `english_mysql` vì Kiri chưa chạy. Còn phải xóa dòng từ cũ: `DELETE FROM Words WHERE Unit = 2 AND Word = 'precious'` sau khi nạp seed.
+- Đã nạp `db/seed-level2.sql` vào `english_mysql` và xóa dòng `precious` (Unit 2) cũ. Kết quả: Unit 2 có 20 từ, 100 câu, `previous` có 5 câu, không còn `precious`.

@@ -1,0 +1,21 @@
+title = "English app: quiz shows the user's chosen answer clearly after checking"
+request = "After Check answers the chosen radio option is hardly visible (disabled radios look dim). Show the user's own answer clearly, and the correct option."
+output = "`QuizPage.tsx/.css`"
+
+[[steps]]
+ai = "gemini"
+task = "QuizPage.tsx and css"
+save = "D:/0 CS/english-app/src/components/QuizPage.tsx"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/src/components/QuizPage.tsx",
+  "D:/0 CS/english-app/src/components/QuizPage.css",
+  "D:/0 CS/english-app/src/data/siteText.ts",
+]
+prompt = '''
+Change QuizPage.tsx and QuizPage.css only like this, keep everything else exactly as it is.
+Problem: after "Check answers" all inputs are disabled and the option the user chose looks dim and is hard to see.
+TSX: in both radio sections ("meaning" and "blank"), after checking (checked === true) give each option <label> extra classes: "quiz-option--chosen" when answers[q.id] === opt, and "quiz-option--right" when opt === q.answer. Also, after checking, render a small <span className="quiz-option-tag"> inside the label after the option text: TEXT.quizYourAnswer when the option is chosen (and, if it is also the right one, nothing more), TEXT.quizCorrectAnswer when it is the right option and was not chosen. So colour is never the only signal. Before checking nothing changes.
+CSS: disabled radios and the disabled text input keep full opacity and readable text colour (opacity: 1, same text colour as enabled, accent-color set so the checked radio is clearly filled); .quiz-option--chosen has a 2px solid border in a bright neutral/blue colour and bold text; .quiz-option--right has a 2px solid green border; when an option is both, the green border wins; .quiz-option-tag is small bold text pushed to the right of the label (margin-left: auto), wrapping allowed so nothing scrolls sideways at 360px.
+Output the whole TSX file first, then a line containing exactly ===CSS=== and then the whole CSS file. No markdown fences, no other marker lines (do not print any "=== FILE" line).
+'''

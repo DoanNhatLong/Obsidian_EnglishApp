@@ -482,3 +482,13 @@ Thẻ "Quiz: Unit 2" ở trang chủ, route `#/unit-2/quiz`. 60 từ (Vocabulary
 | Gemini | `lib/quiz.ts`, `QuizPage.tsx` + CSS | In thêm dòng `=== FILE:` vào đầu file; CSS gộp sau dòng đánh dấu | 8.0/10 |
 | Claude | Giao việc, đổi AI khi bị cắt, sửa 2 lỗi nhỏ, tách CSS, kiểm tra | Không | 8.8/10 |
 | Cả tác vụ | | | 8.1/10 |
+
+## 2026-12-29 - Quiz hiện rõ đáp án đã chọn sau khi chấm
+
+Sau "Check answers" các nút chọn bị khóa và mờ nên khó thấy đáp án đã chọn. Giờ ô đã chọn có viền sáng và nhãn "Your answer", ô đúng có viền xanh và nhãn "Correct answer" (không chỉ dùng màu). Không viết test mới. Kiểm tra: lint, build, `check-quiz`, `check-route`, Chrome thật 360px và 1280px (40 câu chọn đều có ô đã chọn và ô đúng, nhãn hiện đủ, độ mờ 1, không tràn ngang, không lỗi console, đã xem ảnh chụp).
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| Gemini | `QuizPage.tsx` + CSS | CSS gộp sau dòng đánh dấu (Claude tách); chấm tròn của nút chọn vẫn hơi mờ, nhưng viền và nhãn đã rõ | 8.5/10 |
+| Claude | Giao việc, tách CSS, kiểm tra | Không | 9.0/10 |
+| Cả tác vụ | | | 8.7/10 |
