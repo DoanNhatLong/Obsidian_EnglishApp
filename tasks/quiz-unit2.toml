@@ -1,0 +1,157 @@
+title = "English app: Unit 2 quiz (60 questions) on the home page"
+request = "Add a quiz card on the home page. The quiz uses the 60 words of Unit 2 (Vocabulary, Reading, Writing): 20 questions word -> choose meaning (4 options), 20 questions meaning -> type the word, 20 questions fill the blank of the example sentence (4 options). Check answers and show the result."
+output = "`src/lib/quiz.ts`, `scripts/check-quiz.mjs`, `src/data/quiz.ts`, `siteText.ts`, `useHashRoute.ts`, `check-route.mjs`, `App.tsx`, `HomePage.tsx`, `QuizPage.tsx/.css`"
+
+[[steps]]
+ai = "groq"
+task = "lib/quiz.ts"
+save = "D:/0 CS/english-app/src/lib/quiz.ts"
+inputs = ["D:/0 CS/english-app/src/lib/structure.ts"]
+prompt = '''
+Write src/lib/quiz.ts in the style of structure.ts (pure functions, no imports from React or the DOM, no Vite-only features).
+Export:
+- interface QuizWord { word: string; meaning: string; example: string }
+- type QuizKind = "meaning" | "typing" | "blank"
+- interface QuizQuestion { id: string; kind: QuizKind; prompt: string; options: string[]; answer: string }  (options is [] for "typing")
+- function normalizeAnswer(s: string): string  -> trim, lower-case, collapse runs of whitespace into one space.
+- function buildQuiz(words: QuizWord[], random: () => number = Math.random): QuizQuestion[]
+  per = Math.floor(words.length / 3). Use a Fisher-Yates shuffle driven by `random`.
+  A word "can blank" when its example, lower-cased, contains the word lower-cased.
+  1. Shuffle all words. Pick `per` words that can blank for kind "blank" (fewer if not enough can blank).
+  2. Shuffle the remaining words; the first `per` become kind "meaning", the next `per` become kind "typing" (any left over are dropped; if the blank group had fewer than per words, give the missing ones to "typing" from the leftovers).
+  3. Questions:
+     - "meaning": prompt = word, answer = meaning, options = answer + 3 distinct other meanings chosen at random from all words (never equal to the answer text, no duplicates), shuffled.
+     - "typing": prompt = meaning, answer = word, options = [].
+     - "blank": prompt = the example with the first case-insensitive occurrence of the word replaced by "___", answer = word, options = answer + 3 distinct other words chosen at random from all words (never equal to the answer ignoring case, no duplicates), shuffled.
+  4. Return the questions in the order: all "meaning", then all "typing", then all "blank"; each group shuffled. id = `${kind}-${index}` where index counts from 1 inside the group.
+- interface QuizResult { total: number; correct: number; byKind: Record<QuizKind, { correct: number; total: number }>; wrong: { question: QuizQuestion; given: string }[] }
+- function gradeQuiz(questions: QuizQuestion[], answers: Record<string, string>): QuizResult
+  An answer is correct when normalizeAnswer(given) === normalizeAnswer(question.answer); a missing answer counts as wrong with given "". `wrong` keeps the question order.
+Output only the code, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "check-quiz.mjs"
+save = "D:/0 CS/english-app/scripts/check-quiz.mjs"
+inputs = ["D:/0 CS/english-app/scripts/check-structure.mjs", "D:/0 CS/english-app/src/lib/quiz.ts"]
+prompt = '''
+Write scripts/check-quiz.mjs in the style of check-structure.mjs (node:assert/strict, imports from ../src/lib/quiz.ts, prints "quiz check passed" at the end).
+Build 60 fake words { word: `word${i}`, meaning: `meaning ${i}`, example: `This is word${i} in a sentence.` } for i = 1..60, except the 4 words i = 1..4 whose example does NOT contain the word (example "No match here.").
+Assert, for buildQuiz(words) repeated 20 times with Math.random:
+- 60 questions, 20 of each kind, ids unique;
+- every "meaning" and "blank" question has 4 distinct options that include the answer; "typing" has no options;
+- every word is used in exactly one question (answers of typing/blank are the word, answers of meaning are `meaning i`: map them back to the word) and the 4 words that cannot blank never appear in a "blank" question;
+- every "blank" prompt contains "___" and does not contain its answer.
+Assert for gradeQuiz: all correct answers (typing answers written with extra spaces and upper case) give correct 60 and wrong []; an empty answers object gives correct 0 and wrong.length 60; one wrong answer changes the right byKind counter.
+Output only the code, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "data/quiz.ts"
+save = "D:/0 CS/english-app/src/data/quiz.ts"
+inputs = ["D:/0 CS/english-app/src/data/grammarNote.ts", "D:/0 CS/english-app/src/lib/quiz.ts"]
+prompt = '''
+Write src/data/quiz.ts in the style of grammarNote.ts. Export function getQuizWords(unit: number): QuizWord[] (import type { QuizWord } from "../lib/quiz.ts").
+Read, with import.meta.glob eager, the three globs "./generated/unit-*-vocabulary.json", "./generated/unit-*-reading.json", "./generated/unit-*-writing.json" (type each as { words: { word: string; meaning: string; example: string }[] }, default import). Keep only files whose name ends with `/unit-${unit}-vocabulary.json`, `-reading.json` or `-writing.json`. Return the words of those files in that order as QuizWord objects (word, meaning, example only), skipping a word whose lower-cased text was already added. Return [] when the unit has no files.
+Output only the code, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "siteText"
+save = "D:/0 CS/english-app/src/data/siteText.ts"
+inputs = ["D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Add to TEXT only, change nothing else (plain text, no Markdown marks):
+quizCardTitle: "Quiz: Unit 2"
+quizTitle: "Unit 2 quiz"
+quizIntro: "60 questions: 20 choose the meaning, 20 type the word, 20 fill the blank. Answer all of them, then check."
+quizSectionMeaning: "Part 1: Choose the meaning"
+quizSectionTyping: "Part 2: Type the English word"
+quizSectionBlank: "Part 3: Fill in the blank"
+quizTypeLabel: "Your answer"
+quizCheck: "Check answers"
+quizNew: "New quiz"
+quizScore: "Your score"
+quizCorrect: "Correct"
+quizWrong: "Wrong"
+quizCorrectAnswer: "Correct answer"
+quizYourAnswer: "Your answer"
+quizNoAnswer: "(no answer)"
+Output only the whole TypeScript file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "useHashRoute.ts"
+save = "D:/0 CS/english-app/src/hooks/useHashRoute.ts"
+inputs = ["D:/0 CS/english-app/src/hooks/useHashRoute.ts"]
+prompt = '''
+Change useHashRoute.ts only like this: add `| { page: "quiz"; unit: number }` to the Route type, and in parseRoute, right after `const unitNumber = ...` and before the `if (segments.length === 1)` check, add: if segments.length === 2 and segments[1] === "quiz" return { page: "quiz", unit: unitNumber }. Everything else stays exactly the same (keep all imports, the React import and the hook).
+Output only the whole TypeScript file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "check-route.mjs"
+save = "D:/0 CS/english-app/scripts/check-route.mjs"
+inputs = ["D:/0 CS/english-app/scripts/check-route.mjs"]
+prompt = '''
+Add these cases to the `tests` array of check-route.mjs, change nothing else:
+["#/unit-2/quiz", { page: "quiz", unit: 2 }],
+["#/unit-2/quiz/", { page: "quiz", unit: 2 }],
+["#/unit-2/quiz/extra", { page: "notFound" }],
+["#/unit-9/quiz", { page: "notFound" }],
+Output only the whole file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "App.tsx"
+save = "D:/0 CS/english-app/src/App.tsx"
+inputs = ["D:/0 CS/english-app/src/App.tsx"]
+prompt = '''
+Change App.tsx only like this: import QuizPage from "./components/QuizPage.tsx" and add the switch case `case "quiz": return <QuizPage key={route.unit} unit={route.unit} />;` before the "notFound" case. Everything else stays exactly the same.
+Output only the whole TSX file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "HomePage.tsx"
+save = "D:/0 CS/english-app/src/components/HomePage.tsx"
+inputs = ["D:/0 CS/english-app/src/components/HomePage.tsx"]
+prompt = '''
+Change HomePage.tsx only like this: inside the <ul className="card-grid">, right after the UNITS.map block and before the OTHER_PAGES.map block, add one <li> containing <a className="card card--unit" href="#/unit-2/quiz"><span className="card-title">{TEXT.quizCardTitle}</span></a>. Everything else stays exactly the same.
+Output only the whole TSX file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "QuizPage.tsx and css"
+save = "D:/0 CS/english-app/src/components/QuizPage.tsx"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/src/lib/quiz.ts",
+  "D:/0 CS/english-app/src/data/quiz.ts",
+  "D:/0 CS/english-app/src/data/siteText.ts",
+  "D:/0 CS/english-app/src/components/UnitPage.tsx",
+  "D:/0 CS/english-app/src/components/StructureCheck.tsx",
+  "D:/0 CS/english-app/src/components/StructureCheck.css",
+]
+prompt = '''
+Write src/components/QuizPage.tsx (function component, default export, props { unit: number }, import "./QuizPage.css") in the style of UnitPage.tsx / StructureCheck.tsx.
+Behaviour:
+- const [questions, setQuestions] = useState(() => buildQuiz(getQuizWords(unit))); answers: Record<string,string> state; checked: boolean state.
+- If questions.length === 0 show the same page frame with back link, title and <p>{TEXT.noContent}</p>.
+- Page frame: <main className="page page--quiz"> with <a className="back-link" href="#/">{TEXT.backHome}</a>, <h1 className="page-title">{TEXT.quizTitle}</h1>, <p>{TEXT.quizIntro}</p>.
+- Three sections, in this order, each with an <h2> (TEXT.quizSectionMeaning / quizSectionTyping / quizSectionBlank) and an <ol> of its questions (kind "meaning", "typing", "blank"); the list number continues from the previous section (use the `start` attribute) so questions are numbered 1..60.
+- "meaning" and "blank" question: <fieldset> with <legend> showing the prompt (for "meaning" show the word in <strong>), and one <label> per option containing <input type="radio" name={q.id}> and the option text. "typing" question: <label> showing the prompt and a text <input type="text"> with aria-label TEXT.quizTypeLabel, autoComplete="off", autoCapitalize="off", spellCheck={false}.
+- Inputs are disabled after checking.
+- Button "Check answers" (TEXT.quizCheck, type="button") calls setChecked(true) and scrolls the result into view (window.scrollTo to the top is enough). After checking show a result block at the top (role="status"): `{TEXT.quizScore}: {correct}/{total}` and three lines, one per kind, `{section title}: {correct}/{total}`, using gradeQuiz(questions, answers). Then the button "New quiz" (TEXT.quizNew) replaces the questions with buildQuiz(getQuizWords(unit)), clears answers, sets checked false and scrolls to the top.
+- After checking, under every wrong question show `{TEXT.quizYourAnswer}: {given or TEXT.quizNoAnswer}` and `{TEXT.quizCorrectAnswer}: {answer}`; mark each question li with className "quiz-q quiz-q--ok" or "quiz-q quiz-q--bad" (and the plain "quiz-q" before checking). Do not use colour alone: also show the text TEXT.quizCorrect or TEXT.quizWrong in a <span className="quiz-mark">.
+- Use TEXT for every string. No other state, no extra features.
+Also write src/components/QuizPage.css in the same dark look as StructureCheck.css (same surface/border variables): questions as cards with 1px border, radius 0.375rem, padding 0.75rem, gap between them; options stacked vertically, each label a block with padding 0.5rem and min-height 2.5rem (touch friendly) with the radio aligned left; text input width 100%, max-width 24rem; .quiz-q--ok has a green left border 4px, .quiz-q--bad a red left border 4px; the buttons same look as the buttons in StructureCheck.css; visible focus outline on inputs and buttons; overflow-wrap anywhere on text so nothing scrolls sideways at 360px; the result block bold with padding and border.
+Output the TSX file first, then a line containing exactly ===CSS=== and then the CSS file. No markdown fences, no other marker lines.
+'''

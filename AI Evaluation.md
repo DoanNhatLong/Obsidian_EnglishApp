@@ -460,3 +460,14 @@ Script `build-grammar-note.mjs` đọc `## Structures`, `## Usage`, `## Notes` c
 | Gemini | `GrammarNote.tsx` + CSS, `UnitPage.tsx` | Ô tiêu đề đầu tiên ghi sai chữ (biểu thức `replace` thừa); CSS gộp sau dòng đánh dấu | 8.0/10 |
 | Claude | Giao việc, nối script vào `predev`/`prebuild`, tách CSS, sửa tiêu đề, kiểm tra | Không | 9.0/10 |
 | Cả tác vụ | | | 8.8/10 |
+
+## 2026-12-29 - Quiz Unit 2 (60 câu) trên trang chủ
+
+Thẻ "Quiz: Unit 2" ở trang chủ, route `#/unit-2/quiz`. 60 từ (Vocabulary, Reading, Writing) chia ngẫu nhiên 20 chọn nghĩa, 20 gõ từ, 20 điền chỗ trống; chấm, hiện điểm từng phần và đáp án đúng của câu sai. Logic trong `src/lib/quiz.ts` có `scripts/check-quiz.mjs` (assert). Kiểm tra: `check-quiz`, `check-route`, lint, build, Chrome thật 360px và 1280px (60 câu, 160 nút chọn, 20 ô gõ, bỏ trống ra 0/60, điền thử ra điểm đúng từng phần, không tràn ngang, không lỗi console).
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| Groq | `lib/quiz.ts`, `check-quiz.mjs`, `data/quiz.ts`, `siteText.ts`, `useHashRoute.ts`, `check-route.mjs`, `App.tsx`, `HomePage.tsx` (vài lần 429, tự thử lại) | `import type {} from "none"` làm build hỏng; thừa một dấu `)` trong `useHashRoute.ts`; script `.mjs` viết bằng cú pháp TypeScript (phải chạy lại một bước); import thừa | 7.5/10 |
+| Gemini | `QuizPage.tsx` + CSS | Chạy đúng; 3 khối câu hỏi lặp gần giống nhau (dài 280 dòng); CSS gộp sau dòng đánh dấu | 8.0/10 |
+| Claude | Giao việc, sửa 3 lỗi nhỏ, tách CSS, kiểm tra | Không | 8.8/10 |
+| Cả tác vụ | | | 8.0/10 |

@@ -25,6 +25,11 @@ export default function HomePage() {
               </a>
             </li>
           ))}
+          <li>
+            <a className="card card--unit" href="#/unit-2/quiz">
+              <span className="card-title">{TEXT.quizCardTitle}</span>
+            </a>
+          </li>
           {OTHER_PAGES.map(item => (
             <li key={item.slug}>
               <a className="card card--other" href={`#/${item.slug}`}>

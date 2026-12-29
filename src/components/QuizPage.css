@@ -1,0 +1,155 @@
+.page--quiz {
+  overflow-wrap: anywhere;
+}
+
+.quiz-result {
+  background: var(--practice-surface);
+  color: var(--practice-text);
+  padding: 1rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+  font-weight: bold;
+}
+
+.quiz-result-summary {
+  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
+}
+
+.quiz-result-breakdown {
+  margin-bottom: 1rem;
+  padding-left: 1.25rem;
+  font-weight: normal;
+}
+
+.quiz-section {
+  margin-bottom: 2rem;
+}
+
+.quiz-section h2 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.quiz-section ol {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-left: 1.5rem;
+}
+
+.quiz-q {
+  background: var(--practice-surface);
+  color: var(--practice-text);
+  border: 1px solid var(--border);
+  border-radius: 0.375rem;
+  padding: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.quiz-q--ok {
+  border-left: 4px solid #2e7d32;
+}
+
+.quiz-q--bad {
+  border-left: 4px solid #c62828;
+}
+
+.quiz-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.quiz-legend {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.quiz-option-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  min-height: 2.5rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+
+.quiz-option-label input[type="radio"] {
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.quiz-option-label:focus-within {
+  outline: 2px solid var(--focus, #3b82f6);
+  outline-offset: 2px;
+}
+
+.quiz-typing-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.quiz-typing-label input[type="text"] {
+  width: 100%;
+  max-width: 24rem;
+  padding: 0.5rem;
+  font-size: 1rem;
+  background: var(--surface, #1e1e1e);
+  color: var(--text, #fff);
+  border: 1px solid var(--border);
+  border-radius: 0.25rem;
+}
+
+.quiz-typing-label input[type="text"]:focus {
+  outline: 2px solid var(--focus, #3b82f6);
+  outline-offset: 2px;
+}
+
+.quiz-actions {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}
+
+.quiz-button {
+  background: var(--practice-surface);
+  color: var(--practice-text);
+  border: 1px solid var(--border);
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.375rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.quiz-button:focus {
+  outline: 2px solid var(--focus, #3b82f6);
+  outline-offset: 2px;
+}
+
+.quiz-button--primary {
+  background: #3b82f6;
+  color: #fff;
+  border-color: #3b82f6;
+}
+
+.quiz-feedback {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.9375rem;
+}
+
+.quiz-mark {
+  font-weight: bold;
+  display: inline-block

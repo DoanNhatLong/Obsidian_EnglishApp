@@ -1,0 +1,13 @@
+title = "English app: fix check-quiz.mjs (TypeScript syntax in a .mjs file)"
+request = "scripts/check-quiz.mjs has TypeScript annotations; node fails with: SyntaxError: Missing initializer in const declaration (line 5: const words: QuizWord[] = [];)."
+output = "`scripts/check-quiz.mjs`"
+
+[[steps]]
+ai = "groq"
+task = "check-quiz.mjs"
+save = "D:/0 CS/english-app/scripts/check-quiz.mjs"
+inputs = ["D:/0 CS/english-app/scripts/check-quiz.mjs"]
+prompt = '''
+This is a plain JavaScript .mjs file run by node, but it contains TypeScript syntax (type annotations, `import type`, `as` casts, generics). Remove all TypeScript syntax and keep the logic and the asserts exactly the same. Imports from ../src/lib/quiz.ts stay (value imports only). It must print "quiz check passed" at the end.
+Output only the whole file, no markdown fences, no marker lines.
+'''

@@ -6,6 +6,7 @@ export type Route =
   | { page: "unit"; unit: number; skill: string }
   | { page: "exercises"; unit: number; skill: string; level: number }
   | { page: "live"; unit: number }
+  | { page: "quiz"; unit: number }
   | { page: "notFound" };
 
 export function parseRoute(hash: string): Route {
@@ -28,6 +29,11 @@ export function parseRoute(hash: string): Route {
   if (!unitMatch) return { page: "notFound" };
 
   const unitNumber = Number(first.replace("unit-", ""));
+
+  // Quiz route
+  if (segments.length === 2 && segments[1] === "quiz") {
+    return { page: "quiz", unit: unitNumber };
+  }
 
   if (segments.length === 1) {
     return { page: "unit", unit: unitNumber, skill: "vocabulary" };

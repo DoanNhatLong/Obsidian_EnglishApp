@@ -152,5 +152,21 @@ export const TEXT = {
   grammarColStructure: "Structure",
   grammarColForm: "Form",
   grammarColMeaning: "Meaning",
-  grammarColExample: "Example"
+  grammarColExample: "Example",
+  // Quiz texts
+  quizCardTitle: "Quiz: Unit 2",
+  quizTitle: "Unit 2 quiz",
+  quizIntro: "60 questions: 20 choose the meaning, 20 type the word, 20 fill the blank. Answer all of them, then check.",
+  quizSectionMeaning: "Part 1: Choose the meaning",
+  quizSectionTyping: "Part 2: Type the English word",
+  quizSectionBlank: "Part 3: Fill in the blank",
+  quizTypeLabel: "Your answer",
+  quizCheck: "Check answers",
+  quizNew: "New quiz",
+  quizScore: "Your score",
+  quizCorrect: "Correct",
+  quizWrong: "Wrong",
+  quizCorrectAnswer: "Correct answer",
+  quizYourAnswer: "Your answer",
+  quizNoAnswer: "(no answer)"
 } as const;

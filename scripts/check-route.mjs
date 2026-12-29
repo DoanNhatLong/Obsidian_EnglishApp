@@ -22,6 +22,12 @@ const tests = [
   ["#/unit-2/writing/live/", { page: "live", unit: 2 }],
   ["#/unit-2/reading/live", { page: "notFound" }],
 
+  // New quiz route cases
+  ["#/unit-2/quiz", { page: "quiz", unit: 2 }],
+  ["#/unit-2/quiz/", { page: "quiz", unit: 2 }],
+  ["#/unit-2/quiz/extra", { page: "notFound" }],
+  ["#/unit-9/quiz", { page: "notFound" }],
+
   ["#/unit-9", { page: "notFound" }],
   ["#/unit-2/music", { page: "notFound" }],
   ["#/unit-2/reading/exercises/extra", { page: "notFound" }],
