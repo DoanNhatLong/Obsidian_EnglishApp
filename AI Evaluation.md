@@ -471,3 +471,14 @@ Thẻ "Quiz: Unit 2" ở trang chủ, route `#/unit-2/quiz`. 60 từ (Vocabulary
 | Gemini | `QuizPage.tsx` + CSS | Chạy đúng; 3 khối câu hỏi lặp gần giống nhau (dài 280 dòng); CSS gộp sau dòng đánh dấu | 8.0/10 |
 | Claude | Giao việc, sửa 3 lỗi nhỏ, tách CSS, kiểm tra | Không | 8.8/10 |
 | Cả tác vụ | | | 8.0/10 |
+
+## 2026-12-29 - 3 thẻ Test 1/2/3 bên phải trang Quiz Unit 2
+
+`buildQuiz` nhận thêm `variant` (1, 2, 3): mỗi từ có dạng câu hỏi cố định theo vòng xoay `(vị trí + variant) % 3` (từ không điền chỗ trống được thì hoán đổi), nên cùng 60 từ nhưng mỗi test hỏi một dạng khác. Trang có cột bên phải với thẻ Test 1, Test 2, Test 3 và thẻ "Random mix" (quay lại kiểu ngẫu nhiên cũ). Kiểm tra: `check-quiz.mjs` (mỗi test 20/20/20, hai test khác nhau ít nhất 50 từ), lint, build, Chrome thật 360px và 1280px (cột phải ở 1280px, xếp trên đầu ở 360px, 4 thẻ, mỗi test 60 câu, không tràn ngang, không lỗi console).
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| Groq | `check-quiz.mjs`, `siteText.ts`; bước `lib/quiz.ts` bị cắt do giới hạn đầu ra nên chuyển sang Gemini | `as const` (cú pháp TypeScript) trong file `.mjs` | 7.5/10 |
+| Gemini | `lib/quiz.ts`, `QuizPage.tsx` + CSS | In thêm dòng `=== FILE:` vào đầu file; CSS gộp sau dòng đánh dấu | 8.0/10 |
+| Claude | Giao việc, đổi AI khi bị cắt, sửa 2 lỗi nhỏ, tách CSS, kiểm tra | Không | 8.8/10 |
+| Cả tác vụ | | | 8.1/10 |

@@ -168,5 +168,9 @@ export const TEXT = {
   quizWrong: "Wrong",
   quizCorrectAnswer: "Correct answer",
   quizYourAnswer: "Your answer",
-  quizNoAnswer: "(no answer)"
+  quizNoAnswer: "(no answer)",
+  quizTestsTitle: "Try another test",
+  quizTestsNote: "Same 60 words, a different question format for each word.",
+  quizTestCard: "Test",
+  quizRandomCard: "Random mix"
 } as const;

@@ -45,32 +45,9 @@ function escapeRegExp(str: string): string {
 export function buildQuiz(
   words: QuizWord[],
   random: () => number = Math.random,
+  variant?: 1 | 2 | 3,
 ): QuizQuestion[] {
   const per = Math.floor(words.length / 3);
-
-  // 1. Shuffle all words.
-  const shuffledAll = shuffle(words, random);
-
-  // Determine which words can be used for "blank".
-  const canBlank = (w: QuizWord) =>
-    w.example.toLowerCase().includes(w.word.toLowerCase());
-
-  const blankCandidates = shuffledAll.filter(canBlank);
-  const blankWords = blankCandidates.slice(0, per);
-  const blankCount = blankWords.length;
-
-  // Remove blank words from the pool.
-  const blankSet = new Set(blankWords);
-  const remainingAfterBlank = shuffledAll.filter((w) => !blankSet.has(w));
-
-  // 2. Shuffle the remaining words.
-  const remainingShuffled = shuffle(remainingAfterBlank, random);
-
-  const meaningWords = remainingShuffled.slice(0, per);
-  const typingBaseCount = per;
-  const extraForTyping = per - blankCount;
-  const typingCount = typingBaseCount + Math.max(0, extraForTyping);
-  const typingWords = remainingShuffled.slice(per, per + typingCount);
 
   // Helper to pick distinct random items from an array (excluding a value).
   const pickDistinct = (
@@ -98,6 +75,74 @@ export function buildQuiz(
   // Gather all meanings and all words for option pools.
   const allMeanings = words.map((w) => w.meaning);
   const allWords = words.map((w) => w.word);
+
+  let meaningWords: QuizWord[];
+  let typingWords: QuizWord[];
+  let blankWords: QuizWord[];
+
+  if (variant !== undefined) {
+    const totalToUse = per * 3;
+    const kindMap: Record<number, QuizKind> = {
+      0: "meaning",
+      1: "typing",
+      2: "blank",
+    };
+
+    const assignments: { word: QuizWord; kind: QuizKind }[] = [];
+    for (let i = 0; i < totalToUse; i++) {
+      const kIndex = (i + variant) % 3;
+      assignments.push({
+        word: words[i],
+        kind: kindMap[kIndex],
+      });
+    }
+
+    const canBlank = (w: QuizWord) =>
+      w.example.toLowerCase().includes(w.word.toLowerCase());
+
+    // Repair blank assignments
+    for (let i = 0; i < assignments.length; i++) {
+      if (assignments[i].kind === "blank" && !canBlank(assignments[i].word)) {
+        // Find the first word that is not assigned "blank" AND can blank
+        const swapIdx = assignments.findIndex(
+          (a, idx) => idx !== i && a.kind !== "blank" && canBlank(a.word),
+        );
+        if (swapIdx !== -1) {
+          const tempKind = assignments[i].kind;
+          assignments[i].kind = assignments[swapIdx].kind;
+          assignments[swapIdx].kind = tempKind;
+        }
+      }
+    }
+
+    meaningWords = assignments.filter((a) => a.kind === "meaning").map((a) => a.word);
+    typingWords = assignments.filter((a) => a.kind === "typing").map((a) => a.word);
+    blankWords = assignments.filter((a) => a.kind === "blank").map((a) => a.word);
+  } else {
+    // 1. Shuffle all words.
+    const shuffledAll = shuffle(words, random);
+
+    // Determine which words can be used for "blank".
+    const canBlank = (w: QuizWord) =>
+      w.example.toLowerCase().includes(w.word.toLowerCase());
+
+    const blankCandidates = shuffledAll.filter(canBlank);
+    blankWords = blankCandidates.slice(0, per);
+    const blankCount = blankWords.length;
+
+    // Remove blank words from the pool.
+    const blankSet = new Set(blankWords);
+    const remainingAfterBlank = shuffledAll.filter((w) => !blankSet.has(w));
+
+    // 2. Shuffle the remaining words.
+    const remainingShuffled = shuffle(remainingAfterBlank, random);
+
+    meaningWords = remainingShuffled.slice(0, per);
+    const typingBaseCount = per;
+    const extraForTyping = per - blankCount;
+    const typingCount = typingBaseCount + Math.max(0, extraForTyping);
+    typingWords = remainingShuffled.slice(per, per + typingCount);
+  }
 
   // Build meaning questions.
   const meaningQs: QuizQuestion[] = meaningWords.map((w) => {

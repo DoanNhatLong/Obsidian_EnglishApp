@@ -1,0 +1,62 @@
+title = "English app: 3 side cards on the quiz page (fixed tests with a different word-to-format assignment)"
+request = "On the Unit 2 quiz page add 3 separate cards on the right: Test 1, Test 2, Test 3. Each is still 60 questions (20 choose meaning, 20 type the word, 20 fill the blank) but the 60 words get a different question format in each test (a word asked as English->Vietnamese in test 1 is asked as a blank in test 2)."
+output = "`src/lib/quiz.ts`, `scripts/check-quiz.mjs`, `siteText.ts`, `QuizPage.tsx/.css`"
+
+[[steps]]
+ai = "gemini"
+task = "lib/quiz.ts"
+save = "D:/0 CS/english-app/src/lib/quiz.ts"
+inputs = ["D:/0 CS/english-app/src/lib/quiz.ts"]
+prompt = '''
+Change src/lib/quiz.ts only like this: buildQuiz gets a third optional parameter `variant?: 1 | 2 | 3` (signature buildQuiz(words, random = Math.random, variant?)).
+- Without variant: behave exactly as today.
+- With variant: the word-to-format assignment is deterministic. For the words in input order (index i = 0, 1, 2, ...) take per = Math.floor(words.length / 3) and use only the first per * 3 words. kind index k = (i + variant) % 3 with 0 = "meaning", 1 = "typing", 2 = "blank". Then repair: for every word assigned "blank" that cannot blank (its example does not contain the word, case-insensitive), find the first word that is not assigned "blank" AND can blank, and swap their kinds. After that build the questions exactly like the existing code does for each kind (same options/distractor rules, same ids, same order: all meaning, then typing, then blank, each group shuffled with `random`). Reuse the existing helper code; do not duplicate it.
+Keep every other export unchanged (QuizWord, QuizKind, QuizQuestion, normalizeAnswer, QuizResult, gradeQuiz).
+Output only the whole TypeScript file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "check-quiz.mjs"
+save = "D:/0 CS/english-app/scripts/check-quiz.mjs"
+inputs = ["D:/0 CS/english-app/scripts/check-quiz.mjs", "D:/0 CS/english-app/src/lib/quiz.ts"]
+prompt = '''
+Add to check-quiz.mjs (plain JavaScript, no TypeScript syntax; keep everything that exists and the final "quiz check passed" line) checks for buildQuiz(words, Math.random, variant) with variant 1, 2 and 3, using the same 60 fake words:
+- each variant gives 60 questions, 20 of each kind, every word used exactly once, no "blank" question for the 4 words that cannot blank, every "meaning"/"blank" question has 4 distinct options including the answer;
+- the kind of each word (find it from the answer: typing/blank answer = word, meaning answer = `meaning i`) is different between variant 1 and variant 2 for at least 50 words, and likewise between variant 2 and 3.
+Output only the whole file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "siteText"
+save = "D:/0 CS/english-app/src/data/siteText.ts"
+inputs = ["D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Add to TEXT only, change nothing else (plain text, no Markdown marks):
+quizTestsTitle: "Try another test"
+quizTestsNote: "Same 60 words, a different question format for each word."
+quizTestCard: "Test"
+quizRandomCard: "Random mix"
+Output only the whole TypeScript file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "QuizPage.tsx and css"
+save = "D:/0 CS/english-app/src/components/QuizPage.tsx"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/src/components/QuizPage.tsx",
+  "D:/0 CS/english-app/src/components/QuizPage.css",
+  "D:/0 CS/english-app/src/lib/quiz.ts",
+  "D:/0 CS/english-app/src/data/siteText.ts",
+]
+prompt = '''
+Change QuizPage.tsx and QuizPage.css as follows, keep everything else working exactly as it does now.
+Behaviour: add state `variant` (type `1 | 2 | 3 | undefined`, initially undefined = the current random quiz). buildQuiz is called with `buildQuiz(getQuizWords(unit), Math.random, variant)` both in the initial state and in handleNewQuiz (the "New quiz" button keeps the current variant).
+UI: put the existing page content (back link, title, intro, result, the three sections, the check button) in a left column and add, to the right of it, a separate <aside className="quiz-side" aria-label={TEXT.quizTestsTitle}> with <h2>{TEXT.quizTestsTitle}</h2>, <p>{TEXT.quizTestsNote}</p> and a <ul> of 3 cards, one <li> each containing a <button type="button" className="quiz-test-card"> with the text `{TEXT.quizTestCard} {n}` (n = 1, 2, 3) and aria-pressed={variant === n}. Clicking a card sets variant to n, builds a new quiz with that variant, clears the answers, sets checked false and scrolls to the top. The selected card has the extra class "quiz-test-card--active". Also add a fourth plain button in the same list with the text TEXT.quizRandomCard that sets variant to undefined and rebuilds the same way (aria-pressed when variant is undefined).
+Wrap both columns in <div className="quiz-layout">; the <main> keeps its classes. The empty-questions early return stays as it is.
+CSS: .quiz-layout is a grid with one column; from min-width 56rem it becomes two columns (minmax(0, 1fr) and 16rem) with a gap of 1.5rem; .quiz-side is position: sticky with top 1rem and align-self start from that width, and on narrow screens it comes first? No: on narrow screens it comes AFTER the questions is wrong for usability, so use order: -1 on narrow screens so the cards appear above the questions, and order 0 from 56rem. .quiz-test-card same look as the existing .quiz-button, width 100%, min-height 2.75rem, text-align left, margin-bottom 0.5rem; .quiz-test-card--active has a stronger border colour and bold text; visible focus outline. The list has no bullets and no padding. Nothing may scroll sideways at 360px.
+Output the whole TSX file first, then a line containing exactly ===CSS=== and then the whole CSS file. No markdown fences, no other marker lines.
+'''
