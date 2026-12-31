@@ -5,6 +5,7 @@ import ExercisesPage from "./components/ExercisesPage.tsx";
 import PlaceholderPage from "./components/PlaceholderPage.tsx";
 import WritingLivePage from "./components/WritingLivePage.tsx";
 import QuizPage from "./components/QuizPage.tsx";
+import ReadingQuizPage from "./components/ReadingQuizPage.tsx";
 import { OTHER_PAGES, TEXT } from "./data/siteText.ts";
 
 export default function App() {
@@ -33,6 +34,8 @@ export default function App() {
       return <WritingLivePage key={route.unit} unit={route.unit} />;
     case "quiz":
       return <QuizPage key={route.unit} unit={route.unit} />;
+    case "readingQuiz":
+      return <ReadingQuizPage key={route.id} id={route.id} />;
     case "notFound":
       return (
         <PlaceholderPage title={TEXT.notFoundTitle} body={TEXT.notFoundBody} />

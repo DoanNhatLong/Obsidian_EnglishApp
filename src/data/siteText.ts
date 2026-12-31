@@ -172,5 +172,20 @@ export const TEXT = {
   quizTestsTitle: "Try another test",
   quizTestsNote: "Same 60 words, a different question format for each word.",
   quizTestCard: "Test",
-  quizRandomCard: "Random mix"
+  quizRandomCard: "Random mix",
+  // Reading quiz texts
+  readingQuizCardTitle: "Quiz: Reading Test 1",
+  readingQuizPassageTitle: "Passage",
+  readingQuizQuestionsTitle: "Questions",
+  readingQuizParagraph: "Paragraph",
+  readingQuizCheck: "Check answers",
+  readingQuizRetry: "Try again",
+  readingQuizScore: "Your score",
+  readingQuizYourAnswer: "Your answer",
+  readingQuizCorrectAnswer: "Correct answer",
+  readingQuizNoAnswer: "(no answer)",
+  readingQuizCorrect: "Correct",
+  readingQuizWrong: "Wrong",
+  readingQuizPickHint: "Choose three letters.",
+  readingQuizQuestionLabel: "Question"
 } as const;

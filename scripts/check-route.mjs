@@ -33,6 +33,12 @@ const tests = [
   ["#/unit-2/reading/exercises/extra", { page: "notFound" }],
   ["#/unit-0", { page: "notFound" }],
   ["#/nothing", { page: "notFound" }],
+
+  // Added reading test cases
+  ["#/reading-test-1", { page: "readingQuiz", id: 1 }],
+  ["#/reading-test-12/", { page: "readingQuiz", id: 12 }],
+  ["#/reading-test-1/extra", { page: "notFound" }],
+  ["#/reading-test-x", { page: "notFound" }],
 ];
 
 for (const [hash, expected] of tests) {

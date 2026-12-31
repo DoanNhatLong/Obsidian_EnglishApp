@@ -492,3 +492,14 @@ Sau "Check answers" các nút chọn bị khóa và mờ nên khó thấy đáp 
 | Gemini | `QuizPage.tsx` + CSS | CSS gộp sau dòng đánh dấu (Claude tách); chấm tròn của nút chọn vẫn hơi mờ, nhưng viền và nhãn đã rõ | 8.5/10 |
 | Claude | Giao việc, tách CSS, kiểm tra | Không | 9.0/10 |
 | Cả tác vụ | | | 8.7/10 |
+
+## 2026-12-31 - Thẻ "Quiz: Reading Test 1" (bài Knighthood)
+
+Script `build-reading-quiz.mjs` đọc `Test/Quiz Reading N.md` của vault thành `quiz-reading-N.json` (sai định dạng thì lỗi và không ghi file), nối vào `predev`/`prebuild`. Trang `#/reading-test-1`: bài đọc một cột, câu hỏi một cột (hai cột cuộn riêng từ 56rem), 13 câu: True/False/Not Given, điền tóm tắt (chấp nhận nhiều cách viết, không phân biệt hoa/thường), chọn 3 chữ cái (tối đa 3 ô, chấm từng chữ đúng). Chấm trong `lib/readingQuiz.ts` có `check-reading-quiz.mjs`. Kiểm tra: dữ liệu sai bị từ chối, `check-reading-quiz`, `check-route`, lint, build, Chrome thật 360px và 1280px (điền đúng hết 13/13; trả lời sai ra 2/13 đúng như tính; ô thứ 4 của câu chọn bị khóa; không tràn ngang; không lỗi console).
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| Groq | `check-reading-quiz.mjs`, `data/readingQuiz.ts`, `siteText.ts`, `useHashRoute.ts`, `check-route.mjs`, `App.tsx`, `HomePage.tsx` (script build bị cắt do giới hạn đầu ra nên chuyển Gemini) | Không có lỗi | 9.0/10 |
+| Gemini | `build-reading-quiz.mjs`, `lib/readingQuiz.ts`, `ReadingQuizPage.tsx` + CSS | Điều kiện `while` viết lạ (luôn đúng ở vế trái, lint cảnh báo); CSS gộp sau dòng đánh dấu | 8.5/10 |
+| Claude | Ghi vault theo yêu cầu, giao việc, đổi AI khi bị cắt, sửa 1 dòng, tách CSS, kiểm tra | Không | 9.0/10 |
+| Cả tác vụ | | | 8.8/10 |

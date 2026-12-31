@@ -1,0 +1,128 @@
+{
+  "id": 1,
+  "title": "Knighthood",
+  "source": "https://ieltsmaterial.com/knighthood-ielts-reading-answer/",
+  "passage": [
+    "An ancient tradition Knighthoods are one of the oldest and most prestigious forms of honoring individual citizens in the United Kingdom. Although initially conferred upon members of the armed forces solely on the basis of their performance in combat, the award now recognizes all contributions to national life. Some of the most notable knighthoods of recent times have been bestowed on musicians or entertainers such as Sir Elton John and Sir Paul McCartney, and the fields of finance, industry, and education are also represented. Citizens of non-Commonwealth countries are eligible for an 'honorary' knighthood for which they are not permitted to use the titles 'Sir' or 'Dame'.",
+    "Perceived to be a British tradition, the legacy of knighthoods actually dates back to ancient Rome, from where it spread throughout a number of European countries in the Middle Ages and acquired certain features. A would-be knight had to undergo strict military instruction from a young age, which include spending time as an assistant (known as an esquire) to an existing knight and participating in battle.",
+    "He had to learn how to equip his knight for battle, and to help him with putting on the heavy and cumbersome armor of the time. He was responsible for keeping this armor in good condition, polishing, and cleaning it. He also had to demonstrate chivalrous behavior such as generosity, selflessness, fearlessness, and skill in battle. Finally, the potential knight also required the financial means to purchase horses, weapons, and armor for himself, and then make himself available to serve the ruling monarch for a minimum period each year.",
+    "In modern times, the process is very different. Instead of relying on formalized military training or political patronage, a nominations system is used. This way, a person's name can be put forward for a knighthood by any institution such as a school or business, or even just a fellow member of society. After this, an advisory panel, acting on behalf of the sovereign, deliberates and selects the future knights and dames from the pool of applications. Those selected are contacted discreetly before announcements are made to ensure that they wish to accept the honor.",
+    "In rare cases, knighthoods can be revoked through a process known as forfeiture. This most often occurs when the recipient is convicted of a criminal offense. Terry Lewis, a police officer in Queensland, Australia, was stripped of his knighthood after being implicated in a string of illegal activities that included accepting $700,000 worth of bribes from bookmakers and casinos, and forging the signature of an Australian politician on a police document in 1981. Lewis has repeatedly protested his innocence and suggested that he was falsely accused of these crimes, but his appeals failed in court. In a more serious incident, British art historian and intelligence officer Anthony Blunt lost his knighthood after it was discovered that he was working as a double agent and handing confidential material over to the Soviet Union.",
+    "Knighthoods have also been forfeited for reasons of incompetence rather than outright illegality or treason. Having been knighted for 'services to banking' in 2004, CEO of the Royal Bank of Scotland Fred Goodwin presided over a 24-billion-pound loss at the bank just four years later. Although retaining a 16 Million pound pension, to which he was legally entitled, Goodwin had his knighthood annulled as the Queen's advisory panel deemed him 'the chief decision-maker at the time. Scandals such as these have contributed to spirited debates regarding the role and relevance of knighthoods in 21st-century society."
+  ],
+  "groups": [
+    {
+      "kind": "tfng",
+      "from": 1,
+      "to": 6,
+      "instruction": "Do the following statements agree with the information given in Reading Passage 1? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+      "items": [
+        {
+          "number": 1,
+          "statement": "The knighthood was first awarded only for military service.",
+          "answer": "TRUE"
+        },
+        {
+          "number": 2,
+          "statement": "Most knights now come from the arts and entertainment industries.",
+          "answer": "NOT GIVEN"
+        },
+        {
+          "number": 3,
+          "statement": "People from outside the Commonwealth cannot be awarded any type of knighthood.",
+          "answer": "FALSE"
+        },
+        {
+          "number": 4,
+          "statement": "The knighthood began in Great Britain.",
+          "answer": "FALSE"
+        },
+        {
+          "number": 5,
+          "statement": "Esquires, or trainee knights, were usually related to the knights they served.",
+          "answer": "NOT GIVEN"
+        },
+        {
+          "number": 6,
+          "statement": "An esquire needed money to buy his own equipment.",
+          "answer": "TRUE"
+        }
+      ]
+    },
+    {
+      "kind": "summary",
+      "from": 7,
+      "to": 10,
+      "instruction": "Complete the summary below. Choose NO MORE THAN THREE WORDS from the passage for each answer.",
+      "title": "KNIGHTHOOD SELECTION: THEN AND NOW",
+      "text": "The process of becoming a knight has changed over time. In the Middle Ages, people began training to become a knight at ___ (7). They had to show they were brave and skilled fighters and were required to work for ___ (8) for part of the year. Today, potential recipients of the knighthood are selected through ___ (9). A final decision is made by ___ (10).",
+      "items": [
+        {
+          "number": 7,
+          "answers": [
+            "a young age",
+            "young age"
+          ]
+        },
+        {
+          "number": 8,
+          "answers": [
+            "the ruling monarch",
+            "ruling monarch"
+          ]
+        },
+        {
+          "number": 9,
+          "answers": [
+            "a nominations system",
+            "nominations system"
+          ]
+        },
+        {
+          "number": 10,
+          "answers": [
+            "an advisory panel",
+            "advisory panel"
+          ]
+        }
+      ]
+    },
+    {
+      "kind": "pick",
+      "from": 11,
+      "to": 13,
+      "instruction": "Choose THREE letters, A-F. Which THREE of the following are reasons given in the text for people losing their knighthoods?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Punishing someone for a crime he or she did not commit."
+        },
+        {
+          "letter": "B",
+          "text": "Using another person's name on an important paper."
+        },
+        {
+          "letter": "C",
+          "text": "Poor management of a company."
+        },
+        {
+          "letter": "D",
+          "text": "Wrongfully accepting pension payments."
+        },
+        {
+          "letter": "E",
+          "text": "Gambling on horse racing or card games."
+        },
+        {
+          "letter": "F",
+          "text": "Giving secret information to a foreign government."
+        }
+      ],
+      "answers": [
+        "B",
+        "C",
+        "F"
+      ]
+    }
+  ]
+}

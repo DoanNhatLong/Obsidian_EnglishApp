@@ -7,6 +7,7 @@ export type Route =
   | { page: "exercises"; unit: number; skill: string; level: number }
   | { page: "live"; unit: number }
   | { page: "quiz"; unit: number }
+  | { page: "readingQuiz"; id: number }
   | { page: "notFound" };
 
 export function parseRoute(hash: string): Route {
@@ -19,6 +20,11 @@ export function parseRoute(hash: string): Route {
   if (segments.length === 0) return { page: "home" };
 
   const first = segments[0];
+
+  const readingQuizMatch = /^reading-test-(\d+)$/.exec(first);
+  if (readingQuizMatch && segments.length === 1) {
+    return { page: "readingQuiz", id: Number(readingQuizMatch[1]) };
+  }
 
   const otherMatch = OTHER_PAGES.find((p) => p.slug === first);
   if (otherMatch && segments.length === 1) {

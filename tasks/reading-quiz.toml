@@ -1,0 +1,168 @@
+title = "English app: Reading Test 1 (Knighthood) quiz card on the home page"
+request = "Read the vault note Test/Quiz Reading 1.md into JSON and show it as a test page: passage next to the questions, answer, check, score out of 13."
+output = "`scripts/build-reading-quiz.mjs`, `src/lib/readingQuiz.ts`, `scripts/check-reading-quiz.mjs`, `src/data/readingQuiz.ts`, `siteText.ts`, `useHashRoute.ts`, `check-route.mjs`, `App.tsx`, `HomePage.tsx`, `ReadingQuizPage.tsx/.css`"
+
+[[steps]]
+ai = "gemini"
+task = "build-reading-quiz.mjs"
+save = "D:/0 CS/english-app/scripts/build-reading-quiz.mjs"
+inputs = ["D:/0 CS/english-app/scripts/build-grammar-note.mjs", "D:/0 CS/English/Test/Quiz Reading 1.md"]
+prompt = '''
+Write scripts/build-reading-quiz.mjs in the style of build-grammar-note.mjs (same vault default "D:/0 CS/English" or argv[2], outDir src/data/generated, fail() helper printing `Error: ...` and exiting 1, node built-ins only). The second input file is a sample of the note it reads.
+For every file "Test/Quiz Reading N.md" (N a number) in the vault build src/data/generated/quiz-reading-N.json, only when ALL files validated; print one line per file written; no such file -> print nothing, exit 0.
+JSON shape:
+{ id: N, title, source, passage: [string], groups: [ ... ] }
+- title: the text after "# Quiz Reading N - " on the first line. source: the text after "Source: ".
+- passage: under "## Passage" the lines that start with "<number>. " (numbers must be 1, 2, 3, ... in order; the text after "<number>. "), at least 1.
+- groups: under "## Questions", every "### Questions A-B" heading (A and B numbers, A <= B) starts a group with from = A, to = B; groups must follow each other without gaps starting at 1. The first non-empty line after the heading is the instruction. The group kind is decided by its content:
+  * "tfng": has a table with header "| # | Statement | Answer |": items [{number, statement, answer}] where answer must be TRUE, FALSE or NOT GIVEN; the numbers must be from..to in order.
+  * "summary": has a line "Title: ..." , a line "Summary text: ..." and a table with header "| # | Answer |": { kind, from, to, instruction, title, text, items: [{number, answers: [string]}] } where the Answer cell is split on " / " into alternatives (trimmed, non-empty); the numbers must be from..to in order; the text must contain "___ (n)" for every n.
+  * "pick": has a table with header "| Letter | Option |" and a line starting "Answers (the 3 letters, any order):": { kind, from, to, instruction, options: [{letter, text}], answers: [letter] } where answers are the comma-separated letters after the colon; the number of answers must equal to - from + 1, every answer must be one of the option letters, no duplicates; letters of options must be A, B, C, ... in order.
+  tfng group object: { kind, from, to, instruction, items }.
+- Fail with a clear message on any other problem (unknown kind, missing part, empty cell). Strip the markdown marks ** and ` from strings, trim them, keep everything else.
+Output only the code, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "lib/readingQuiz.ts"
+save = "D:/0 CS/english-app/src/lib/readingQuiz.ts"
+inputs = ["D:/0 CS/english-app/src/lib/quiz.ts"]
+prompt = '''
+Write src/lib/readingQuiz.ts in the style of quiz.ts (pure functions, no React, no Vite-only features). Export:
+- types matching this JSON: ReadingGroup = TfngGroup | SummaryGroup | PickGroup where
+  TfngGroup { kind: "tfng"; from: number; to: number; instruction: string; items: { number: number; statement: string; answer: string }[] }
+  SummaryGroup { kind: "summary"; from: number; to: number; instruction: string; title: string; text: string; items: { number: number; answers: string[] }[] }
+  PickGroup { kind: "pick"; from: number; to: number; instruction: string; options: { letter: string; text: string }[]; answers: string[] }
+  and ReadingQuiz { id: number; title: string; source: string; passage: string[]; groups: ReadingGroup[] }.
+- type ReadingAnswers = Record<string, string | string[]>: key = String(question number) for "tfng" and "summary" (string value), and for "pick" the key `pick-${group.from}` with the array of chosen letters.
+- interface ReadingMark { number: number; correct: boolean; given: string; expected: string }
+- interface ReadingResult { total: number; correct: number; marks: ReadingMark[] }
+- function normalizeText(s: string): string  -> trim, lower-case, collapse whitespace runs into one space.
+- function gradeReading(quiz: ReadingQuiz, answers: ReadingAnswers): ReadingResult
+  One mark per question number from 1 to the last `to`, in number order. "tfng": correct when normalizeText(given) === normalizeText(item.answer) (missing = wrong, given ""). "summary": correct when normalizeText(given) equals normalizeText of any alternative in item.answers; expected = answers[0]. "pick": the group has (to - from + 1) marks numbered from..to; the chosen letters (array, missing = []) are compared with group.answers as sets: the i-th mark (i = 0..) in the group is correct when ... use this rule: the number of correct chosen letters c = count of chosen letters that are in group.answers; chosen letters beyond answers.length are ignored (count at most answers.length chosen letters, in the order given); marks for numbers from.. from+c-1 are correct, the rest are wrong; given = chosen letters joined by ", " (same text on every mark of the group), expected = group.answers joined by ", ".
+Output only the code, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "check-reading-quiz.mjs"
+save = "D:/0 CS/english-app/scripts/check-reading-quiz.mjs"
+inputs = ["D:/0 CS/english-app/scripts/check-quiz.mjs", "D:/0 CS/english-app/src/lib/readingQuiz.ts"]
+prompt = '''
+Write scripts/check-reading-quiz.mjs (plain JavaScript, NO TypeScript syntax; node:assert/strict; import { gradeReading } from "../src/lib/readingQuiz.ts"; print "reading quiz check passed" at the end) in the style of check-quiz.mjs.
+Build a small quiz object in the script: groups tfng 1-2 (answers TRUE, NOT GIVEN), summary 3-4 (item 3 answers ["a young age", "young age"], item 4 answers ["the monarch"]), pick 5-7 with options A-F and answers ["B","C","F"]. Assert:
+- all answers correct (summary typed as "  Young   Age ", tfng typed "true", pick ["F","B","C"]) -> total 7, correct 7;
+- empty answers -> correct 0, 7 marks, all wrong;
+- pick with ["B","C","A"] -> exactly the marks 5 and 6 correct, mark 7 wrong;
+- pick with ["B","C","F","A"] -> still 3 correct;
+- a wrong summary answer only marks that number wrong and its `expected` is the first alternative.
+Output only the code, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "data/readingQuiz.ts"
+save = "D:/0 CS/english-app/src/data/readingQuiz.ts"
+inputs = ["D:/0 CS/english-app/src/data/grammarNote.ts", "D:/0 CS/english-app/src/lib/readingQuiz.ts"]
+prompt = '''
+Write src/data/readingQuiz.ts in the style of grammarNote.ts. Export function getReadingQuiz(id: number): ReadingQuiz | undefined (import type { ReadingQuiz } from "../lib/readingQuiz.ts") that reads the eager glob "./generated/quiz-reading-*.json" (default import) and returns the file whose name ends with `/quiz-reading-${id}.json`.
+Output only the code, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "siteText"
+save = "D:/0 CS/english-app/src/data/siteText.ts"
+inputs = ["D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Add to TEXT only, change nothing else (plain text, no Markdown marks):
+readingQuizCardTitle: "Quiz: Reading Test 1"
+readingQuizPassageTitle: "Passage"
+readingQuizQuestionsTitle: "Questions"
+readingQuizParagraph: "Paragraph"
+readingQuizCheck: "Check answers"
+readingQuizRetry: "Try again"
+readingQuizScore: "Your score"
+readingQuizYourAnswer: "Your answer"
+readingQuizCorrectAnswer: "Correct answer"
+readingQuizNoAnswer: "(no answer)"
+readingQuizCorrect: "Correct"
+readingQuizWrong: "Wrong"
+readingQuizPickHint: "Choose three letters."
+readingQuizQuestionLabel: "Question"
+Output only the whole TypeScript file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "useHashRoute.ts"
+save = "D:/0 CS/english-app/src/hooks/useHashRoute.ts"
+inputs = ["D:/0 CS/english-app/src/hooks/useHashRoute.ts"]
+prompt = '''
+Change useHashRoute.ts only like this: add `| { page: "readingQuiz"; id: number }` to the Route type, and in parseRoute, right after `const first = segments[0];` add: const readingQuizMatch = /^reading-test-(\d+)$/.exec(first); if it matches and segments.length === 1 return { page: "readingQuiz", id: Number(readingQuizMatch[1]) }. Everything else stays exactly the same.
+Output only the whole TypeScript file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "check-route.mjs"
+save = "D:/0 CS/english-app/scripts/check-route.mjs"
+inputs = ["D:/0 CS/english-app/scripts/check-route.mjs"]
+prompt = '''
+Add these cases to the `tests` array of check-route.mjs, change nothing else:
+["#/reading-test-1", { page: "readingQuiz", id: 1 }],
+["#/reading-test-12/", { page: "readingQuiz", id: 12 }],
+["#/reading-test-1/extra", { page: "notFound" }],
+["#/reading-test-x", { page: "notFound" }],
+Output only the whole file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "App.tsx"
+save = "D:/0 CS/english-app/src/App.tsx"
+inputs = ["D:/0 CS/english-app/src/App.tsx"]
+prompt = '''
+Change App.tsx only like this: import ReadingQuizPage from "./components/ReadingQuizPage.tsx" and add the switch case `case "readingQuiz": return <ReadingQuizPage key={route.id} id={route.id} />;` before the "notFound" case. Everything else stays exactly the same.
+Output only the whole TSX file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "HomePage.tsx"
+save = "D:/0 CS/english-app/src/components/HomePage.tsx"
+inputs = ["D:/0 CS/english-app/src/components/HomePage.tsx"]
+prompt = '''
+Change HomePage.tsx only like this: inside the <ul className="card-grid">, right after the existing <li> that links to "#/unit-2/quiz" add one <li> containing <a className="card card--unit" href="#/reading-test-1"><span className="card-title">{TEXT.readingQuizCardTitle}</span></a>. Everything else stays exactly the same.
+Output only the whole TSX file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "ReadingQuizPage.tsx and css"
+save = "D:/0 CS/english-app/src/components/ReadingQuizPage.tsx"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/src/lib/readingQuiz.ts",
+  "D:/0 CS/english-app/src/data/readingQuiz.ts",
+  "D:/0 CS/english-app/src/data/siteText.ts",
+  "D:/0 CS/english-app/src/components/QuizPage.tsx",
+  "D:/0 CS/english-app/src/components/QuizPage.css",
+  "D:/0 CS/english-app/src/data/generated/quiz-reading-1.json",
+]
+prompt = '''
+Write src/components/ReadingQuizPage.tsx (function component, default export, props { id: number }, import "./ReadingQuizPage.css") in the style of QuizPage.tsx. The last input file is a sample of the data.
+- const quiz = getReadingQuiz(id). If undefined: the page frame (<main className="page page--reading-quiz">, back link TEXT.backHome, <h1 className="page-title">{TEXT.notFoundTitle}</h1>, <p>{TEXT.noContent}</p>). Hooks must be called before any early return (keep state at the top, with a safe default).
+- State: answers: ReadingAnswers, checked: boolean.
+- Page: back link, <h1 className="page-title"> with quiz.title, then <div className="reading-layout"> with two columns: left <section className="reading-passage"> (<h2>{TEXT.readingQuizPassageTitle}</h2>, one <p> per paragraph with a <strong> label `{TEXT.readingQuizParagraph} {n}` before the text); right <section className="reading-questions"> (<h2>{TEXT.readingQuizQuestionsTitle}</h2>) with one block per group in order.
+- Group block: <h3>{TEXT.readingQuizQuestionLabel}s {from}-{to}</h3> and <p>{instruction}</p>.
+  * "tfng": per item an <li> in an <ol start={from}> with the statement and a <fieldset> with a visually normal <legend> (the statement) and three radio <label>s TRUE / FALSE / NOT GIVEN (name `q-${number}`, value is the same text).
+  * "summary": <h4>{title}</h4> and the summary text where each "___ (n)" is replaced by a text <input type="text"> with aria-label `${TEXT.readingQuizQuestionLabel} ${n}`, autoComplete="off", spellCheck={false}, followed by nothing else (render the text by splitting it with a regex on /___ \((\d+)\)/ ). Wrap each input so the number n is visible next to it (a small "(n)" before the input).
+  * "pick": the hint TEXT.readingQuizPickHint, then a list of options, each a <label> with <input type="checkbox"> (value = letter) and `{letter}. {text}`. Allow at most the number of answers (group.answers.length): when that many are already ticked, the other unticked boxes are disabled. Stored in answers under the key `pick-${group.from}` as string[].
+- Inputs are disabled after checking. Button "Check answers" (TEXT.readingQuizCheck, type="button") sets checked true and scrolls to the top of the questions. After checking show, above the questions, <div className="quiz-result" role="status"> `{TEXT.readingQuizScore}: {correct} / {total}` from gradeReading(quiz, answers), and a "Try again" button (TEXT.readingQuizRetry) that clears answers and checked.
+- After checking, under each question (tfng item, summary item, and once per pick group listing its marks) show the mark: a <span className="quiz-mark"> with TEXT.readingQuizCorrect or TEXT.readingQuizWrong, and for wrong ones also `{TEXT.readingQuizYourAnswer}: {given or TEXT.readingQuizNoAnswer}` and `{TEXT.readingQuizCorrectAnswer}: {expected}`. For the pick group show one line per number (use the marks from gradeReading with number in from..to). Mark the container with className "reading-q reading-q--ok" or "reading-q reading-q--bad" (just "reading-q" before checking). Do not use colour alone.
+- Use TEXT for every string. No other features (no timer).
+Also write src/components/ReadingQuizPage.css in the same dark look as QuizPage.css: .reading-layout is one column; from min-width 56rem two columns of equal width (minmax(0,1fr) each) with gap 1.5rem, and each column scrolls on its own: .reading-passage and .reading-questions have max-height calc(100vh - 2rem), overflow-y auto, position sticky top 1rem, align-self start (only from 56rem; on narrow screens everything flows normally). Passage paragraphs line-height 1.6, margin-bottom 1rem; text inputs in the summary inline, width 9rem, max-width 100%; options and radios as touch-friendly blocks like in QuizPage.css (min-height 2.5rem); .reading-q--ok green left border 4px, .reading-q--bad red left border 4px; visible focus on inputs and buttons; overflow-wrap anywhere; nothing may scroll sideways at 360px.
+Output the TSX file first, then a line containing exactly ===CSS=== and then the CSS file. No markdown fences, no other marker lines (no "=== FILE" line).
+'''
