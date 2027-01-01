@@ -48,6 +48,55 @@ const quiz = {
   ],
 };
 
+// ---------- second quiz ----------
+const quiz2 = {
+  id: 2,
+  title: 'Test Quiz 2',
+  source: 'unit-test',
+  passage: [],
+  groups: [
+    {
+      kind: 'tfng',
+      from: 14,
+      to: 15,
+      instruction: '',
+      items: [
+        { number: 14, statement: 'Stmt 14', answer: 'FALSE' },
+        { number: 15, statement: 'Stmt 15', answer: 'TRUE' },
+      ],
+    },
+    {
+      kind: 'matching',
+      from: 16,
+      to: 17,
+      instruction: '',
+      people: [
+        { letter: 'A', text: 'Person A' },
+        { letter: 'B', text: 'Person B' },
+        { letter: 'C', text: 'Person C' },
+      ],
+      items: [
+        { number: 16, statement: 'Match 16', answer: 'B' },
+        { number: 17, statement: 'Match 17', answer: 'A' },
+      ],
+    },
+    {
+      kind: 'choice',
+      from: 18,
+      to: 18,
+      instruction: '',
+      question: 'Choice question 18',
+      options: [
+        { letter: 'A', text: 'opt A' },
+        { letter: 'B', text: 'opt B' },
+        { letter: 'C', text: 'opt C' },
+        { letter: 'D', text: 'opt D' },
+      ],
+      answer: 'B',
+    },
+  ],
+};
+
 // ---------- helper ----------
 function marksMap(result) {
   const map = new Map();
@@ -120,6 +169,49 @@ assert.strictEqual(resWrongSumm.correct, 6);
 const mark3 = marksMap(resWrongSumm).get(3);
 assert.ok(!mark3.correct, 'summary item 3 should be wrong');
 assert.strictEqual(mark3.expected, 'a young age');
+
+// ---------- test 6: all correct second quiz ----------
+const allCorrectAnswers2 = {
+  '14': 'false',
+  '15': 'TRUE',
+  '16': 'b',
+  '17': 'a',
+  '18': 'B',
+};
+const resAll2 = gradeReading(quiz2, allCorrectAnswers2);
+assert.strictEqual(resAll2.total, 5);
+assert.strictEqual(resAll2.correct, 5);
+const mapAll2 = marksMap(resAll2);
+assert.strictEqual(mapAll2.get(14).number, 14);
+assert.strictEqual(mapAll2.get(18).number, 18);
+assert.ok(mapAll2.get(14).correct, 'tfng 14 correct');
+assert.ok(mapAll2.get(15).correct, 'tfng 15 correct');
+assert.ok(mapAll2.get(16).correct, 'matching 16 correct');
+assert.ok(mapAll2.get(17).correct, 'matching 17 correct');
+assert.ok(mapAll2.get(18).correct, 'choice 18 correct');
+
+// ---------- test 7: empty answers second quiz ----------
+const resEmpty2 = gradeReading(quiz2, {});
+assert.strictEqual(resEmpty2.total, 5);
+assert.strictEqual(resEmpty2.correct, 0);
+for (let i = 14; i <= 18; i++) {
+  assert.ok(!marksMap(resEmpty2).get(i).correct, `question ${i} should be wrong`);
+}
+
+// ---------- test 8: wrong matching answer ----------
+const wrongMatching = {
+  '14': 'false',
+  '15': 'TRUE',
+  '16': 'c', // wrong, expected B
+  '17': 'a',
+  '18': 'B',
+};
+const resWrongMatch = gradeReading(quiz2, wrongMatching);
+assert.strictEqual(resWrongMatch.total, 5);
+assert.strictEqual(resWrongMatch.correct, 4);
+const mapWrong = marksMap(resWrongMatch);
+assert.ok(!mapWrong.get(16).correct, 'matching 16 should be wrong');
+assert.strictEqual(mapWrong.get(16).expected, 'B');
 
 // final confirmation
 console.log('reading quiz check passed');

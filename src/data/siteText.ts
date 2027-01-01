@@ -192,5 +192,8 @@ export const TEXT = {
   readingQuizHideExplain: "Hide explanation",
   readingQuizWhy: "Why this answer",
   readingQuizWhere: "Where in the passage",
-  readingQuizTip: "Tip for other tests"
+  readingQuizTip: "Tip for other tests",
+  readingQuiz2CardTitle: "Quiz: Reading Test 2",
+  readingQuizChoose: "Choose",
+  readingQuizPerson: "Person"
 } as const;

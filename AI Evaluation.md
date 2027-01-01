@@ -514,3 +514,14 @@ Mục `## Explanations` trong `Test/Quiz Reading 1.md` (Claude viết theo yêu 
 | Gemini | `build-reading-quiz.mjs`, `lib/readingQuiz.ts`, `ReadingQuizPage.tsx` + CSS | CSS gộp sau dòng đánh dấu | 9.0/10 |
 | Claude | Viết 13 lời giải trong vault, giao việc, tách CSS, kiểm tra | Không | 9.0/10 |
 | Cả tác vụ | | | 9.1/10 |
+
+## 2027-01-01 - Thẻ "Quiz: Reading Test 2" (bài Just Do It)
+
+Thêm hai dạng câu hỏi mới (nối người: câu 19–25 chọn A/B/C từ danh sách thả xuống; chọn một đáp án A–D: câu 26) và số câu hỏi không còn bắt buộc bắt đầu từ 1 (bài này 14–26). Script `build-reading-quiz.mjs` đọc `Test/Quiz Reading 2.md` (đáp án, 13 lời giải tiếng Việt), bài 1 vẫn ra đúng file cũ (so sánh byte). Kiểm tra: `check-reading-quiz` (thêm các ca của bài mới), `check-route`, lint, build, Chrome thật 360px và 1280px (2 thẻ ở trang chủ, 5 đoạn, 7 ô chọn, 19 nút radio, danh sách đánh số từ 14 và 19, điền đúng hết ra 13/13, sai một ô ra 0/13 khi các ô khác để trống, 13 nút Explain mở đúng lời giải câu 26, bài 1 không đổi, không tràn ngang, không lỗi console).
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| Groq | `check-reading-quiz.mjs`, `siteText.ts`, `HomePage.tsx` (một lần 429, tự thử lại) | Không có lỗi | 9.5/10 |
+| Gemini | `build-reading-quiz.mjs`, `lib/readingQuiz.ts`, `ReadingQuizPage.tsx` + CSS | CSS gộp sau dòng đánh dấu | 9.0/10 |
+| Claude | Ghi vault (bài, đáp án, lời giải), giao việc, tách CSS, kiểm tra | Không | 9.0/10 |
+| Cả tác vụ | | | 9.2/10 |

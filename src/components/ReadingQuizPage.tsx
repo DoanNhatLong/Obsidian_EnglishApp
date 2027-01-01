@@ -274,7 +274,6 @@ export default function ReadingQuizPage({ id }: ReadingQuizPageProps) {
                 : [];
               const maxAllowed = group.answers.length;
 
-              // Check group marks
               const groupMarks = result?.marks.filter(
                 (m) => m.number >= group.from && m.number <= group.to
               );
@@ -360,6 +359,153 @@ export default function ReadingQuizPage({ id }: ReadingQuizPageProps) {
                         </p>
                       </div>
                     )}
+                  </div>
+                </div>
+              );
+            }
+
+            if (group.kind === "matching") {
+              return (
+                <div key={`group-${group.from}`} className="reading-group-block">
+                  <h3>
+                    {TEXT.readingQuizQuestionLabel}s {group.from}-{group.to}
+                  </h3>
+                  <p>{group.instruction}</p>
+                  <ul className="reading-matching-people">
+                    {group.people.map((person) => (
+                      <li key={person.letter}>
+                        {person.letter} {person.text}
+                      </li>
+                    ))}
+                  </ul>
+                  <ol start={group.from}>
+                    {group.items.map((item) => {
+                      const mark = result?.marks.find((m) => m.number === item.number);
+                      const isOk = mark ? mark.correct : false;
+
+                      let liClass = "reading-q";
+                      if (checked) {
+                        liClass += isOk ? " reading-q--ok" : " reading-q--bad";
+                      }
+
+                      const qKey = String(item.number);
+                      const chosenVal = typeof answers[qKey] === "string" ? (answers[qKey] as string) : "";
+
+                      return (
+                        <li key={item.number} className={liClass}>
+                          <div className="reading-matching-item">
+                            <span>{item.statement}</span>
+                            <select
+                              aria-label={`${TEXT.readingQuizQuestionLabel} ${item.number}`}
+                              disabled={checked}
+                              value={chosenVal}
+                              onChange={(e) => handleAnswerChange(qKey, e.target.value)}
+                            >
+                              <option value="">{TEXT.readingQuizChoose}</option>
+                              {group.people.map((person) => (
+                                <option key={person.letter} value={person.letter}>
+                                  {person.letter}. {person.text}
+                                </option>
+                              ))}
+                            </select>
+                          </div>
+                          {checked && mark && (
+                            <div className="quiz-feedback">
+                              {mark.correct ? (
+                                <span className="quiz-mark">
+                                  {TEXT.readingQuizCorrect}
+                                </span>
+                              ) : (
+                                <>
+                                  <span className="quiz-mark">
+                                    {TEXT.readingQuizWrong}
+                                  </span>
+                                  <p>
+                                    {TEXT.readingQuizYourAnswer}:{" "}
+                                    {mark.given ? mark.given : TEXT.readingQuizNoAnswer}
+                                  </p>
+                                  <p>
+                                    {TEXT.readingQuizCorrectAnswer}: {mark.expected}
+                                  </p>
+                                </>
+                              )}
+                            </div>
+                          )}
+                          {renderExplanationBlock(item.number)}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
+              );
+            }
+
+            if (group.kind === "choice") {
+              const mark = result?.marks.find((m) => m.number === group.from);
+              const isOk = mark ? mark.correct : false;
+
+              let groupDivClass = "reading-q";
+              if (checked) {
+                groupDivClass += isOk ? " reading-q--ok" : " reading-q--bad";
+              }
+
+              const qKey = String(group.from);
+
+              return (
+                <div key={`group-${group.from}`} className="reading-group-block">
+                  <h3>
+                    {TEXT.readingQuizQuestionLabel} {group.from}
+                  </h3>
+                  <p>{group.instruction}</p>
+                  <div className={groupDivClass}>
+                    <fieldset className="quiz-fieldset">
+                      <legend className="quiz-legend">
+                        <strong>{group.question}</strong>
+                      </legend>
+                      {group.options.map((opt) => {
+                        const isChosen = answers[qKey] === opt.letter;
+                        return (
+                          <label key={opt.letter} className="quiz-option-label">
+                            <input
+                              type="radio"
+                              name={`q-${group.from}`}
+                              value={opt.letter}
+                              checked={isChosen}
+                              disabled={checked}
+                              onChange={(e) =>
+                                handleAnswerChange(qKey, e.target.value)
+                              }
+                            />
+                            <span>
+                              {opt.letter}. {opt.text}
+                            </span>
+                          </label>
+                        );
+                      })}
+                    </fieldset>
+                    {checked && mark && (
+                      <div className="quiz-feedback">
+                        {mark.correct ? (
+                          <span className="quiz-mark">
+                            {TEXT.readingQuizCorrect}
+                          </span>
+                        ) : (
+                          <>
+                            <span className="quiz-mark">
+                              {TEXT.readingQuizWrong}
+                            </span>
+                            <p>
+                              {TEXT.readingQuizYourAnswer}:{" "}
+                              {mark.given ? mark.given : TEXT.readingQuizNoAnswer}
+                            </p>
+                            <p>
+                              {TEXT.readingQuizCorrectAnswer}: {mark.expected}
+                            </p>
+                          </>
+                        )}
+                      </div>
+                    )}
+                    {renderExplanationBlock(group.from)}
                   </div>
                 </div>
               );

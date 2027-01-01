@@ -1,0 +1,210 @@
+{
+  "id": 2,
+  "title": "Just Do It",
+  "source": "pasted by the user (IELTS Academic Reading practice, procrastination)",
+  "passage": [
+    "Procrastination, a kind of chronic time-wasting, has long been dismissed as an innocuous human foible. Researchers are now beginning a more sober examination of this practice, however, and there may be good reason for doing so: twenty percent of Americans now admit to suffering from procrastination, a fifteen per cent jump from 1970. Researchers are bemused as to what explains this sharp rise in the figures, but there is no doubt that procrastination is wreaking havoc on people’s lives. One side effect is perhaps the most predictable: procrastination hampers academic and work commitments as sufferers fail to meet deadlines or achieve their goals. But there are other costs too. In shifting burdens of responsibility onto others and reneging on their promises, procrastinators undermine relationships both in the workplace and in their private lives, all of which takes a toll on their well-being. In one study, over the course of a semester, procrastinating university students were noted to be suffering from notably weaker immune systems, more gastrointestinal problems, and higher occurrences of insomnia than their non-procrastinating peers.",
+    "Is there hope for procrastinators? Everyone admits it’s a difficult demon to beat, but a few self-styled procrastination coaches have developed strategies to that end. Although evidence for their efficacy is largely anecdotal at this stage, some of these strategies at least offer promising avenues for future research. Career counsellor Amy Sykes focuses on the basics. Firstly, she says, embrace peer pressure. Many weight loss and self-help groups encourage individuals to hold themselves accountable to a wider circle of their peers, and Sykes believes this social safety net can be harnessed just as successfully by procrastinators. A change in perspective is also considered vital. ‘When we want people to do something for us, we really sell it to them, Sykes observes. ‘But when we need to do it ourselves, we focus on all the reasons we don’t want to.’ Instead, she argues, we should pique our own interest and find ways to make our important projects more attractive — by turning them into little competitions or fact-finding missions, for example. If all else fails, Sykes believes we must recompense ourselves for our troubles, ideally with little treats upon finishing a task. ‘It doesn’t need to be big, she says. ‘Pancakes, a hot bath, or an episode of your favourite television show could all do the trick.",
+    "Though these tips may be a little too garden variety for some, others have thought up more cunning twists on the human psyche. One such approach was developed by the crime writer Raymond Chandler, who built his strategy on a basic yet critical observation: procrastinators rarely sit about completely inactively, but rather tend to engage themselves in useful but less pressing tasks: vacuuming behind the bed, cleaning out the fridge, washing the windows and so on. The result is that they ‘cheat’ themselves into experiencing feelings of productivity and satisfaction that offer further distraction from the original project. Chandler’s method, which he successfully used to help himself write detective stories, involves setting aside a period of time in which the procrastinator may do one of two things: absolutely nothing or work on the project that he or she wishes to complete. Sitting still, without the satisfaction of busying himself with less urgent tasks, Chandler slowly felt the itch of tedious monotony sink in. Within five or ten minutes, this itch had become intolerable, and he felt compelled to begin writing his stories.",
+    "Another procrastinator, professor of philosophy John Perry, developed his strategy against procrastination based on essentially the same insight as Chandler’s — that procrastinators are actually quite good at doing ‘marginally useful’ tasks, just not the tasks they really ought to be doing. He thus surmised that the enemy of successful task completion is not, in fact, that great engine of productive activity — procrastination itself — but rather how we order our projects in the hierarchy of urgency. If a procrastinator needs to finish an assignment before 8 o’clock the following morning, for instance, he is likely to find himself sharpening pencils instead. ‘But if all the procrastinator had left to do was to sharpen some pencils,’ Perry observes, ‘no force on earth could get him to do it.’ The key to this approach is to rank one’s priorities, then bump the most urgent tasks a little further down and place at the top some potentially daunting and important-sounding projects which are ultimately not all that essential. If the student with the essay deadline can convince himself he absolutely must reorganise his email box, or finish reading that old, dusty novel he only got halfway through, then suddenly the essay deadline is going to seem a far superior option.",
+    "If the Ancient Greeks struggled with it, and all the life coaches, counsellors and motivational speakers in the modern world are unable to erase it from our existence either, it seems unlikely that procrastination will ever truly be put to rest. As these procrastination gurus have shown, however, the right strategies have the potential to minimise its impact – if you ever get around to using them."
+  ],
+  "groups": [
+    {
+      "kind": "tfng",
+      "from": 14,
+      "to": 18,
+      "instruction": "Do the following statements agree with the information given in the Reading Passage? Write TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, NOT GIVEN if there is no information on this.",
+      "items": [
+        {
+          "number": 14,
+          "statement": "Procrastination has always been recognised as a serious problem.",
+          "answer": "FALSE"
+        },
+        {
+          "number": 15,
+          "statement": "The reason for the rise in procrastination is unknown.",
+          "answer": "TRUE"
+        },
+        {
+          "number": 16,
+          "statement": "Students are the most likely group to procrastinate.",
+          "answer": "NOT GIVEN"
+        },
+        {
+          "number": 17,
+          "statement": "A range of health problems have been linked to procrastination.",
+          "answer": "TRUE"
+        },
+        {
+          "number": 18,
+          "statement": "Most techniques to stop procrastination are based on scientific study.",
+          "answer": "FALSE"
+        }
+      ]
+    },
+    {
+      "kind": "matching",
+      "from": 19,
+      "to": 25,
+      "instruction": "Look at the following statements and the list of people below. Match each statement with the correct person, A, B or C. You may use any letter more than once.",
+      "people": [
+        {
+          "letter": "A",
+          "text": "Amy Sykes"
+        },
+        {
+          "letter": "B",
+          "text": "Raymond Chandler"
+        },
+        {
+          "letter": "C",
+          "text": "John Perry"
+        }
+      ],
+      "items": [
+        {
+          "number": 19,
+          "statement": "Doing housework is a common way of avoiding important work.",
+          "answer": "B"
+        },
+        {
+          "number": 20,
+          "statement": "Get support from other people.",
+          "answer": "A"
+        },
+        {
+          "number": 21,
+          "statement": "Make a list of boring tasks before important ones.",
+          "answer": "C"
+        },
+        {
+          "number": 22,
+          "statement": "Look for ways to make the work more interesting.",
+          "answer": "A"
+        },
+        {
+          "number": 23,
+          "statement": "Lists are powerful tools for reducing procrastination.",
+          "answer": "C"
+        },
+        {
+          "number": 24,
+          "statement": "Use boredom as motivation.",
+          "answer": "B"
+        },
+        {
+          "number": 25,
+          "statement": "Use rewards when a task is completed.",
+          "answer": "A"
+        }
+      ]
+    },
+    {
+      "kind": "choice",
+      "from": 26,
+      "to": 26,
+      "instruction": "Choose the correct letter A, B, C or D.",
+      "question": "What is the writer’s conclusion?",
+      "options": [
+        {
+          "letter": "A",
+          "text": "Some procrastination-reducing strategies have had proven success."
+        },
+        {
+          "letter": "B",
+          "text": "Procrastination will never be completely eliminated."
+        },
+        {
+          "letter": "C",
+          "text": "Procrastinators should employ a life coach to help them."
+        },
+        {
+          "letter": "D",
+          "text": "Most procrastinators want to learn how to be more efficient."
+        }
+      ],
+      "answer": "B"
+    }
+  ],
+  "explanations": [
+    {
+      "number": 14,
+      "why": "Đáp án FALSE. Bài nói procrastination từ lâu bị coi là một tật nhỏ vô hại, chỉ gần đây các nhà nghiên cứu mới bắt đầu xem xét nghiêm túc. Vậy không phải lúc nào nó cũng được xem là vấn đề nghiêm trọng.",
+      "where": "Đoạn 1, câu 1: \"has long been dismissed as an innocuous human foible\".",
+      "tip": "Chú ý từ \"always\" trong đề, đây là từ tuyệt đối. Trong bài, \"long been dismissed\" nghĩa là bị coi nhẹ, và từ \"however\" ở câu sau báo hiệu cách nhìn mới chỉ xuất hiện gần đây. Từ nối như however, but, although thường nằm ngay chỗ đáp án FALSE."
+    },
+    {
+      "number": 15,
+      "why": "Đáp án TRUE. Các nhà nghiên cứu đang bối rối, không biết vì sao tỷ lệ người trì hoãn tăng mạnh. Nghĩa là nguyên nhân chưa được biết.",
+      "where": "Đoạn 1, câu 3: \"Researchers are bemused as to what explains this sharp rise in the figures\".",
+      "tip": "Unknown = bemused as to what explains. Khi đề nói \"không biết, chưa rõ\", trong bài thường là các từ như puzzled, unclear, baffled, bemused. Gặp từ lạ như bemused, đoán nghĩa từ phần sau (\"as to what explains ...\")."
+    },
+    {
+      "number": 16,
+      "why": "Đáp án NOT GIVEN. Bài chỉ nhắc một nghiên cứu trên sinh viên đại học bị trì hoãn, nhưng không so sánh xem nhóm nào dễ trì hoãn nhất.",
+      "where": "Đoạn 1, câu cuối: \"procrastinating university students were noted to be suffering from ... weaker immune systems\".",
+      "tip": "\"The most likely group\" là so sánh hơn nhất, nên bài phải có sự so sánh giữa các nhóm người. Thấy từ khoá (students) có trong bài nhưng không có so sánh thì chọn NOT GIVEN, đừng chọn TRUE chỉ vì từ khoá có xuất hiện."
+    },
+    {
+      "number": 17,
+      "why": "Đáp án TRUE. Bài nêu ba vấn đề sức khoẻ của sinh viên hay trì hoãn: hệ miễn dịch yếu hơn, vấn đề tiêu hoá và mất ngủ nhiều hơn. Ba vấn đề là \"a range of health problems\".",
+      "where": "Đoạn 1, câu cuối: \"weaker immune systems, more gastrointestinal problems, and higher occurrences of insomnia\".",
+      "tip": "\"A range of\" nghĩa là nhiều loại khác nhau, hãy đếm xem bài có liệt kê từ hai ý trở lên không. Linked to = noted to be suffering from, health problems = immune systems, gastrointestinal problems, insomnia."
+    },
+    {
+      "number": 18,
+      "why": "Đáp án FALSE. Bài nói bằng chứng cho hiệu quả của các cách này chủ yếu chỉ là lời kể (anecdotal), chưa phải nghiên cứu khoa học. Vì thế đề nói phần lớn cách này dựa trên nghiên cứu khoa học là sai.",
+      "where": "Đoạn 2, câu 2: \"evidence for their efficacy is largely anecdotal at this stage\".",
+      "tip": "Anecdotal (dựa trên chuyện kể) đối lập với scientific. Để ý cả lượng từ: \"Most\" trong đề khớp với \"largely\" trong bài, nhưng ý hai bên lại ngược nhau. Hãy so ý chính, đừng chỉ so từ."
+    },
+    {
+      "number": 19,
+      "why": "Đáp án B (Chandler). Chandler nhận xét người hay trì hoãn thường làm những việc lặt vặt trong nhà như hút bụi, dọn tủ lạnh, lau cửa sổ để tránh làm việc chính. Đó chính là \"doing housework\".",
+      "where": "Đoạn 3, câu 2: \"vacuuming behind the bed, cleaning out the fridge, washing the windows and so on\".",
+      "tip": "Với dạng nối thông tin với người, trước hết đánh dấu vùng của từng người trong bài: Sykes ở đoạn 2, Chandler ở đoạn 3, Perry ở đoạn 4. Sau đó mỗi câu chỉ cần tìm trong vùng đó. Housework là từ chung cho các việc cụ thể như vacuuming, cleaning, washing."
+    },
+    {
+      "number": 20,
+      "why": "Đáp án A (Sykes). Sykes khuyên tận dụng áp lực từ bạn bè, tức là cùng nhóm người khác để giữ mình có trách nhiệm.",
+      "where": "Đoạn 2: \"embrace peer pressure\", \"hold themselves accountable to a wider circle of their peers\", \"this social safety net\".",
+      "tip": "Get support from other people = peer pressure, social safety net. Đề thường viết lại ý bằng từ đơn giản hơn nhiều so với bài, nên đọc hiểu ý thay vì tìm từ giống y hệt."
+    },
+    {
+      "number": 21,
+      "why": "Đáp án C (Perry). Perry đề nghị xếp thứ tự ưu tiên, đưa việc khẩn cấp xuống thấp hơn và đặt lên trên những việc ít quan trọng hơn. Câu này khó vì đề diễn đạt khá xa bài (không có từ \"boring\" trong bài): ý là lập danh sách có thứ tự, việc không quan trọng đứng trước việc quan trọng.",
+      "where": "Đoạn 4, câu 5: \"rank one's priorities, then bump the most urgent tasks a little further down and place at the top some ... projects which are ultimately not all that essential\".",
+      "tip": "Khi từ trong đề không khớp được, hãy khớp theo ý chính: ở đây là \"sắp xếp thứ tự các việc\". Câu khó nên để lại làm sau, làm các câu dễ trước rồi quay lại."
+    },
+    {
+      "number": 22,
+      "why": "Đáp án A (Sykes). Sykes khuyên tự làm cho dự án quan trọng hấp dẫn hơn, ví dụ biến nó thành cuộc thi nhỏ hoặc nhiệm vụ đi tìm thông tin.",
+      "where": "Đoạn 2: \"pique our own interest and find ways to make our important projects more attractive — by turning them into little competitions or fact-finding missions\".",
+      "tip": "More interesting = pique our own interest, more attractive. Work = projects. Nhớ rằng một người có thể đúng cho nhiều câu: Sykes (A) ở đây có các câu 20, 22, 25."
+    },
+    {
+      "number": 23,
+      "why": "Đáp án C (Perry). Cách của Perry là xếp hạng các việc theo thứ tự ưu tiên, tức là một dạng danh sách có thứ tự, dùng để đánh lừa thói quen trì hoãn.",
+      "where": "Đoạn 4: \"how we order our projects in the hierarchy of urgency\", \"rank one's priorities\".",
+      "tip": "Lists = ranking priorities, hierarchy. Câu 21 và 23 cùng là C. Đề matching cho phép dùng một chữ cái nhiều lần, đừng nghĩ \"đã dùng C rồi nên chọn khác\"."
+    },
+    {
+      "number": 24,
+      "why": "Đáp án B (Chandler). Chandler ngồi yên không làm gì (hoặc làm dự án chính), sự tẻ nhạt trở nên không chịu nổi sau vài phút nên ông buộc phải bắt đầu viết. Tức là dùng chán nản làm động lực.",
+      "where": "Đoạn 3, câu cuối: \"the itch of tedious monotony ... had become intolerable, and he felt compelled to begin writing his stories\".",
+      "tip": "Boredom = tedious monotony, motivation = felt compelled to begin. Đáp án nằm ở phần cuối đoạn nói về người đó, nhớ đọc đến hết đoạn."
+    },
+    {
+      "number": 25,
+      "why": "Đáp án A (Sykes). Sykes nói nên tự thưởng cho mình bằng những thứ nhỏ khi làm xong việc, như bánh kếp, tắm nước nóng hoặc xem một tập phim yêu thích.",
+      "where": "Đoạn 2, cuối đoạn: \"recompense ourselves for our troubles, ideally with little treats upon finishing a task\".",
+      "tip": "Rewards = recompense, little treats; when a task is completed = upon finishing a task. Đề hay thay động từ bằng cụm đồng nghĩa, quen với các cặp như reward/treat, complete/finish."
+    },
+    {
+      "number": 26,
+      "why": "Đáp án B. Ở đoạn cuối tác giả kết luận rằng khó có thể xoá bỏ hẳn procrastination, dù cách phù hợp có thể giảm tác động của nó. A sai vì bài nói bằng chứng chỉ là lời kể, chưa được chứng minh. C sai vì bài nói cả các life coach cũng không xoá được nó, không hề khuyên thuê life coach. D không được bài nhắc đến.",
+      "where": "Đoạn 5, câu 1: \"it seems unlikely that procrastination will ever truly be put to rest\".",
+      "tip": "Câu hỏi về kết luận của tác giả thì đọc đoạn cuối trước. Never completely eliminated = unlikely ever truly put to rest. Cẩn thận đáp án đúng một phần (strategies, life coaches có trong bài) nhưng không phải kết luận chính."
+    }
+  ]
+}

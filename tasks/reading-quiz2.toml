@@ -1,0 +1,89 @@
+title = "English app: Reading Test 2 (Just Do It) - new question types and numbering from 14"
+request = "Support the note Test/Quiz Reading 2.md: question numbers start at 14, a matching group (statement -> person A/B/C) and a single choice group (A-D). Show the card on the home page."
+output = "`scripts/build-reading-quiz.mjs`, `src/lib/readingQuiz.ts`, `scripts/check-reading-quiz.mjs`, `siteText.ts`, `HomePage.tsx`, `ReadingQuizPage.tsx/.css`"
+
+[[steps]]
+ai = "gemini"
+task = "build-reading-quiz.mjs"
+save = "D:/0 CS/english-app/scripts/build-reading-quiz.mjs"
+inputs = ["D:/0 CS/english-app/scripts/build-reading-quiz.mjs", "D:/0 CS/English/Test/Quiz Reading 2.md"]
+prompt = '''
+Change build-reading-quiz.mjs so it also reads the second input file (a sample of a new note shape). Keep everything that works today (Quiz Reading 1 must still produce the same JSON).
+Changes:
+1. Question numbers no longer have to start at 1: the first group's `from` may be any number (>= 1); later groups must follow without gaps (next from = previous to + 1). The explanations must be numbered sequentially and cover exactly first.from .. last.to (the "### N" headings use the real question numbers, e.g. 14..26).
+2. The group heading is `### Questions A-B` OR, for a single question, `### Question A` (then from = to = A).
+3. New group kinds, decided by content (keep the existing "tfng", "summary", "pick" rules; "tfng" is a statement table `| # | Statement | Answer |` whose answers are TRUE/FALSE/NOT GIVEN and there is NO `| Letter | Person |` table):
+   * "matching": the group has a table with header `| Letter | Person |` and a second table with header `| # | Statement | Answer |` whose answers are letters of the first table: { kind: "matching", from, to, instruction, people: [{letter, text}], items: [{number, statement, answer}] }. Letters must be A, B, C, ... in order; numbers from..to in order; every answer must be one of the letters.
+   * "choice": the group has a table with header `| Letter | Option |`, a line starting "Question: " and a line starting "Answer: " (one letter, must be one of the options) and NO line starting "Answers (the": { kind: "choice", from, to, instruction, question, options: [{letter, text}], answer }; from must equal to.
+   * "pick" stays as today (table `| Letter | Option |` plus the line "Answers (the 3 letters, any order): ...").
+4. Fail with a clear message for anything invalid, as today. The output must not be written unless every note validated.
+Output only the whole file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "lib/readingQuiz.ts"
+save = "D:/0 CS/english-app/src/lib/readingQuiz.ts"
+inputs = ["D:/0 CS/english-app/src/lib/readingQuiz.ts"]
+prompt = '''
+Change readingQuiz.ts only like this, keep everything else working as today.
+- Add group types MatchingGroup { kind: "matching"; from: number; to: number; instruction: string; people: { letter: string; text: string }[]; items: { number: number; statement: string; answer: string }[] } and ChoiceGroup { kind: "choice"; from: number; to: number; instruction: string; question: string; options: { letter: string; text: string }[]; answer: string } and add them to the ReadingGroup union. Export them.
+- gradeReading: marks run from the FIRST group's `from` (not from 1) to the last group's `to`, in number order. "matching": answers key String(number), correct when normalizeText(given) === normalizeText(item.answer), expected = item.answer. "choice": key String(group.from), correct when normalizeText(given) === normalizeText(group.answer), expected = group.answer.
+- total = number of marks. Everything else (tfng, summary, pick rules, normalizeText, types) unchanged.
+Output only the whole file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "check-reading-quiz.mjs"
+save = "D:/0 CS/english-app/scripts/check-reading-quiz.mjs"
+inputs = ["D:/0 CS/english-app/scripts/check-reading-quiz.mjs", "D:/0 CS/english-app/src/lib/readingQuiz.ts"]
+prompt = '''
+Append to check-reading-quiz.mjs (plain JavaScript, no TypeScript syntax; keep all existing checks and keep the final "reading quiz check passed" line last) a second quiz object numbered from 14: tfng 14-15 (FALSE, TRUE), matching 16-17 (people A, B, C; answers "B", "A"), choice 18 (options A-D, answer "B"). Assert: all correct (matching typed as "b" and "a", choice "B", tfng "false","true") -> total 5, correct 5, marks[0].number === 14 and the last mark number 18; empty answers -> correct 0 and 5 marks; a wrong matching answer only marks that number wrong and its expected is the right letter.
+Output only the whole file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "siteText"
+save = "D:/0 CS/english-app/src/data/siteText.ts"
+inputs = ["D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Add to TEXT only, change nothing else (plain text, no Markdown marks):
+readingQuiz2CardTitle: "Quiz: Reading Test 2"
+readingQuizChoose: "Choose"
+readingQuizPerson: "Person"
+Output only the whole TypeScript file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "HomePage.tsx"
+save = "D:/0 CS/english-app/src/components/HomePage.tsx"
+inputs = ["D:/0 CS/english-app/src/components/HomePage.tsx"]
+prompt = '''
+Change HomePage.tsx only like this: right after the existing <li> that links to "#/reading-test-1" add one <li> containing <a className="card card--unit" href="#/reading-test-2"><span className="card-title">{TEXT.readingQuiz2CardTitle}</span></a>. Everything else stays exactly the same.
+Output only the whole TSX file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "ReadingQuizPage.tsx and css"
+save = "D:/0 CS/english-app/src/components/ReadingQuizPage.tsx"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/src/components/ReadingQuizPage.tsx",
+  "D:/0 CS/english-app/src/components/ReadingQuizPage.css",
+  "D:/0 CS/english-app/src/lib/readingQuiz.ts",
+  "D:/0 CS/english-app/src/data/siteText.ts",
+]
+prompt = '''
+Change ReadingQuizPage.tsx and ReadingQuizPage.css only like this, keep everything else working exactly as it does now (Reading Test 1 must look and work the same).
+The quiz data now has two new group kinds, already typed in readingQuiz.ts: "matching" and "choice". Question numbers may start above 1 (use the real numbers everywhere, including `start` of <ol>). Anything that assumed numbering from 1 must use the first group's `from`.
+- "matching" group: show a small list of the people (`{letter} {text}`), then an <ol start={from}> with one <li> per item: the statement and a <select> (aria-label `${TEXT.readingQuestionLabel?}` - use TEXT.readingQuizQuestionLabel + number) whose options are an empty first option with the text TEXT.readingQuizChoose and then one option per person (value = letter, label `{letter}. {text}`). Answers are stored under String(number) like the tfng ones. Disabled after checking.
+- "choice" group: the question text, then radio options like the tfng radios (name `q-${from}`, value = letter, label `{letter}. {text}`); answer stored under String(from).
+- After checking, both kinds show the mark, the wrong-answer lines, the container class (reading-q / --ok / --bad) and the Explain button + explanation exactly like the other kinds, per question number.
+- Keep the whole thing in the same file; no new components unless the file would otherwise get much harder to read.
+CSS: style the <select> like the other inputs of the page (full width up to 20rem, min-height 2.5rem, same dark look, visible focus); nothing may scroll sideways at 360px.
+Output the TSX file first, then a line containing exactly ===CSS=== and then the whole CSS file. No markdown fences, no other marker lines (no "=== FILE" line).
+'''
