@@ -187,5 +187,10 @@ export const TEXT = {
   readingQuizCorrect: "Correct",
   readingQuizWrong: "Wrong",
   readingQuizPickHint: "Choose three letters.",
-  readingQuizQuestionLabel: "Question"
+  readingQuizQuestionLabel: "Question",
+  readingQuizExplain: "Explain",
+  readingQuizHideExplain: "Hide explanation",
+  readingQuizWhy: "Why this answer",
+  readingQuizWhere: "Where in the passage",
+  readingQuizTip: "Tip for other tests"
 } as const;

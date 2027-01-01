@@ -332,6 +332,63 @@ if (existsSync(testDir)) {
       }
     }
 
+    // ---- Explanations ----
+    const explanationsSec = getSection(txt, "Explanations");
+    if (!explanationsSec) {
+      fail(`Quiz Reading ${n}: missing "## Explanations"`);
+    }
+
+    const expRegex = /^### (\d+)\s*$/gm;
+    let expMatches = [];
+    let em;
+    while ((em = expRegex.exec(explanationsSec)) !== null) {
+      expMatches.push({
+        number: Number(em[1]),
+        index: em.index,
+        matchStr: em[0],
+      });
+    }
+
+    const lastGroupTo = groups[groups.length - 1].to;
+    if (expMatches.length !== lastGroupTo) {
+      fail(`Quiz Reading ${n}: explanations count mismatch, expected ${lastGroupTo}, got ${expMatches.length}`);
+    }
+
+    const explanations = [];
+    for (let i = 0; i < expMatches.length; i++) {
+      const curr = expMatches[i];
+      const expectedNum = i + 1;
+      if (curr.number !== expectedNum) {
+        fail(`Quiz Reading ${n}: explanation numbers not sequential starting at 1, got ${curr.number}`);
+      }
+
+      const expStartIdx = curr.index + curr.matchStr.length;
+      const nextCurr = expMatches[i + 1];
+      const expEndIdx = nextCurr ? nextCurr.index : explanationsSec.length;
+      const expContent = explanationsSec.slice(expStartIdx, expEndIdx);
+
+      const whyMatch = expContent.match(/^- Why:\s*(.+)$/m);
+      const whereMatch = expContent.match(/^- Where:\s*(.+)$/m);
+      const tipMatch = expContent.match(/^- Tip:\s*(.+)$/m);
+
+      if (!whyMatch || !whyMatch[1].trim()) {
+        fail(`Quiz Reading ${n}: explanation ${expectedNum} missing or empty "- Why: " line`);
+      }
+      if (!whereMatch || !whereMatch[1].trim()) {
+        fail(`Quiz Reading ${n}: explanation ${expectedNum} missing or empty "- Where: " line`);
+      }
+      if (!tipMatch || !tipMatch[1].trim()) {
+        fail(`Quiz Reading ${n}: explanation ${expectedNum} missing or empty "- Tip: " line`);
+      }
+
+      explanations.push({
+        number: expectedNum,
+        why: clean(whyMatch[1]),
+        where: clean(whereMatch[1]),
+        tip: clean(tipMatch[1]),
+      });
+    }
+
     processedQuizzes.push({
       n,
       data: {
@@ -340,6 +397,7 @@ if (existsSync(testDir)) {
         source,
         passage,
         groups,
+        explanations,
       },
     });
   }

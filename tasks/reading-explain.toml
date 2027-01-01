@@ -1,0 +1,57 @@
+title = "English app: Explain button for every Reading Test question"
+request = "Read the new '## Explanations' section of the vault note into the JSON and show an Explain button under each question after checking; it opens the Vietnamese explanation (why, where in the passage, tip)."
+output = "`scripts/build-reading-quiz.mjs`, `src/lib/readingQuiz.ts`, `siteText.ts`, `ReadingQuizPage.tsx/.css`"
+
+[[steps]]
+ai = "gemini"
+task = "build-reading-quiz.mjs"
+save = "D:/0 CS/english-app/scripts/build-reading-quiz.mjs"
+inputs = ["D:/0 CS/english-app/scripts/build-reading-quiz.mjs"]
+prompt = '''
+Change build-reading-quiz.mjs only like this, keep everything else exactly as it is.
+Parse a new required section "## Explanations" of the note. It contains headings "### N" (N a number) and under each heading exactly three lines starting with "- Why: ", "- Where: " and "- Tip: " (the text after the label, may contain any characters including colons). Add to the output JSON a field `explanations: [{ number, why, where, tip }]`. Validate: the numbers must be 1, 2, 3, ... in order and must cover exactly the numbers 1..(the last group's `to`); every one of the three lines must exist and be non-empty. Fail with a clear `Quiz Reading N: ...` message otherwise. Apply the same markdown-mark stripping and trimming as for other strings. Make sure the existing parsing of "## Questions" stops at the next "## " heading so the new section is not read as part of the last question group.
+Output only the whole file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "lib/readingQuiz.ts"
+save = "D:/0 CS/english-app/src/lib/readingQuiz.ts"
+inputs = ["D:/0 CS/english-app/src/lib/readingQuiz.ts"]
+prompt = '''
+Change readingQuiz.ts only like this: export interface ReadingExplanation { number: number; why: string; where: string; tip: string } and add the field `explanations: ReadingExplanation[]` to ReadingQuiz. Everything else stays exactly the same.
+Output only the whole file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "groq"
+task = "siteText"
+save = "D:/0 CS/english-app/src/data/siteText.ts"
+inputs = ["D:/0 CS/english-app/src/data/siteText.ts"]
+prompt = '''
+Add to TEXT only, change nothing else (plain text, no Markdown marks):
+readingQuizExplain: "Explain"
+readingQuizHideExplain: "Hide explanation"
+readingQuizWhy: "Why this answer"
+readingQuizWhere: "Where in the passage"
+readingQuizTip: "Tip for other tests"
+Output only the whole TypeScript file, no markdown fences, no marker lines.
+'''
+
+[[steps]]
+ai = "gemini"
+task = "ReadingQuizPage.tsx and css"
+save = "D:/0 CS/english-app/src/components/ReadingQuizPage.tsx"
+inputs = [
+  "D:/0 CS/english-app/docs/Code Rules.md",
+  "D:/0 CS/english-app/src/components/ReadingQuizPage.tsx",
+  "D:/0 CS/english-app/src/components/ReadingQuizPage.css",
+  "D:/0 CS/english-app/src/lib/readingQuiz.ts",
+  "D:/0 CS/english-app/src/data/siteText.ts",
+]
+prompt = '''
+Change ReadingQuizPage.tsx and ReadingQuizPage.css only like this, keep everything else working exactly as it does now.
+Add state `open: Record<number, boolean>` (which question numbers have the explanation open), cleared by "Try again". After checking (checked === true), under EACH question number (every tfng item, every summary item, and for the pick group each of the numbers from..to) show a button <button type="button" className="reading-explain-button" aria-expanded={open[n] === true}> with the text TEXT.readingQuizExplain (TEXT.readingQuizHideExplain while open). Clicking toggles open[n]. When open, render under the button <div className="reading-explanation"> using the explanation of that number from quiz.explanations (find by number; render nothing if missing): three blocks, each a <p> with a <strong> label then the text: TEXT.readingQuizWhy + the `why` text, TEXT.readingQuizWhere + the `where` text, TEXT.readingQuizTip + the `tip` text. Render the text as plain React text (never dangerouslySetInnerHTML). For the pick group the per-number lines that show the mark may stay as they are; put the button and the explanation for each number right after that number's line.
+CSS: .reading-explain-button looks like the other secondary buttons of the page (same style as .quiz-button in QuizPage.css), margin-top 0.5rem, min-height 2.25rem, visible focus; .reading-explanation has a 1px solid border, 4px left border in a blue/neutral accent colour, padding 0.75rem, margin-top 0.5rem, radius 0.375rem, line-height 1.6, overflow-wrap anywhere; its <p> margin 0 0 0.5rem. Nothing may scroll sideways at 360px.
+Output the TSX file first, then a line containing exactly ===CSS=== and then the whole CSS file. No markdown fences, no other marker lines (no "=== FILE" line).
+'''

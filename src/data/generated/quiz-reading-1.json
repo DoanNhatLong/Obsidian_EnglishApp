@@ -124,5 +124,85 @@
         "F"
       ]
     }
+  ],
+  "explanations": [
+    {
+      "number": 1,
+      "why": "Đáp án TRUE. Đoạn 1 nói knighthood lúc đầu chỉ trao cho quân nhân vì thành tích chiến đấu, đúng với ý \"chỉ trao cho công lao quân sự\".",
+      "where": "Đoạn 1, câu 2: \"initially conferred upon members of the armed forces solely on the basis of their performance in combat\".",
+      "tip": "Đề hay đổi từ thành từ đồng nghĩa: first awarded = initially conferred, military service = armed forces / combat, only = solely. Luôn gạch chân các từ chỉ mức độ như only, most, all, never rồi tìm từ tương đương trong bài. Nếu bài chỉ nói \"mainly\" mà đề nói \"only\" thì là FALSE."
+    },
+    {
+      "number": 2,
+      "why": "Đáp án NOT GIVEN. Bài chỉ nói một số knighthood nổi tiếng trao cho nhạc sĩ, nghệ sĩ giải trí, và các ngành tài chính, công nghiệp, giáo dục cũng có người nhận. Bài không nói phần lớn hiệp sĩ đến từ ngành nào.",
+      "where": "Đoạn 1, câu 3: \"Some of the most notable knighthoods ... musicians or entertainers ... finance, industry, and education are also represented\".",
+      "tip": "Đề dùng \"most\" hoặc \"all\" mà bài không có tỷ lệ hay số liệu thì thường là NOT GIVEN. Cách phân biệt: FALSE là bài nói điều ngược lại, NOT GIVEN là bài không nói gì về ý đó. Đừng dùng hiểu biết bên ngoài để quyết định."
+    },
+    {
+      "number": 3,
+      "why": "Đáp án FALSE. Bài nói công dân nước không thuộc Khối Thịnh vượng chung vẫn được nhận knighthood danh dự ('honorary'), chỉ là không được dùng tước hiệu Sir hay Dame. Đề nói \"cannot be awarded any type\" nên mâu thuẫn.",
+      "where": "Đoạn 1, câu cuối: \"Citizens of non-Commonwealth countries are eligible for an 'honorary' knighthood\".",
+      "tip": "Các cụm tuyệt đối như \"cannot\", \"any type\", \"never\" là dấu hiệu hay gặp ở câu FALSE. Đọc kỹ cả vế sau của câu, vì thông tin phủ định thường nằm sau từ nối như \"for which\", \"but\", \"although\"."
+    },
+    {
+      "number": 4,
+      "why": "Đáp án FALSE. Nhiều người nghĩ đây là truyền thống của Anh, nhưng thật ra nó bắt đầu từ La Mã cổ đại rồi lan sang châu Âu. Vậy nó không bắt đầu ở Anh.",
+      "where": "Đoạn 2, câu 1: \"Perceived to be a British tradition, the legacy of knighthoods actually dates back to ancient Rome\".",
+      "tip": "Chú ý các từ báo hiệu ý bị phủ nhận như perceived, believed, appear, seem, và đặc biệt \"actually\". Sau chúng thường là sự thật khác với điều đề nói, nên rất hay là FALSE."
+    },
+    {
+      "number": 5,
+      "why": "Đáp án NOT GIVEN. Bài nói esquire là người phụ tá của một hiệp sĩ có sẵn, nhưng không nói họ có phải họ hàng của hiệp sĩ đó hay không.",
+      "where": "Đoạn 2, câu 2: \"spending time as an assistant (known as an esquire) to an existing knight\".",
+      "tip": "Bẫy kinh điển: các từ khoá trong đề (esquire, knight) đều có trong bài, nhưng thông tin cụ thể (họ hàng) thì không. Khi tìm mãi không thấy chi tiết đó, đừng đoán, hãy chọn NOT GIVEN."
+    },
+    {
+      "number": 6,
+      "why": "Đáp án TRUE. Muốn thành hiệp sĩ phải có tiền để tự mua ngựa, vũ khí và áo giáp. Equipment trong đề là cách nói chung cho những thứ đó.",
+      "where": "Đoạn 3, câu cuối: \"required the financial means to purchase horses, weapons, and armor for himself\".",
+      "tip": "Đề hay dùng danh từ chung (equipment) thay cho danh sách cụ thể trong bài (horses, weapons, armor). Money = financial means, buy = purchase. Tập nhìn ra quan hệ chung - riêng như vậy."
+    },
+    {
+      "number": 7,
+      "why": "Đáp án \"a young age\". Tóm tắt nói việc đào tạo bắt đầu ở một độ tuổi, bài nói huấn luyện quân sự nghiêm khắc từ khi còn nhỏ.",
+      "where": "Đoạn 2, câu 2: \"strict military instruction from a young age\".",
+      "tip": "Với bài điền tóm tắt, tìm từ khoá trong câu (training, knight, Middle Ages) rồi đọc quanh đó. Đọc kỹ chỗ trống cần loại từ gì: sau \"at\" cần một cụm danh từ. Giới hạn NO MORE THAN THREE WORDS: \"a young age\" vừa đủ 3 từ."
+    },
+    {
+      "number": 8,
+      "why": "Đáp án \"the ruling monarch\". Tóm tắt nói phải làm việc cho ai đó một phần của năm, bài nói phải sẵn sàng phục vụ vua (hoặc nữ hoàng) đang trị vì một thời gian mỗi năm.",
+      "where": "Đoạn 3, câu cuối: \"make himself available to serve the ruling monarch for a minimum period each year\".",
+      "tip": "Work for = serve, part of the year = a minimum period each year. Các chỗ trống trong tóm tắt xuất hiện theo đúng thứ tự trong bài, nên sau khi tìm được câu 7 ở đoạn 2, câu 8 chỉ cần đọc tiếp xuống đoạn 3."
+    },
+    {
+      "number": 9,
+      "why": "Đáp án \"a nominations system\". \"Today\" trong tóm tắt là \"In modern times\" trong bài, và bài nói cách chọn ngày nay là hệ thống đề cử.",
+      "where": "Đoạn 4, câu 3: \"a nominations system is used\".",
+      "tip": "Tóm tắt dùng \"Today\" để chuyển sang thời hiện đại, hãy tìm từ đồng nghĩa (modern times, nowadays) ở đầu đoạn. \"Selected through ___\" cần một danh từ, và đáp án phải lấy nguyên từ trong bài."
+    },
+    {
+      "number": 10,
+      "why": "Đáp án \"an advisory panel\". Người đưa ra quyết định cuối cùng là hội đồng tư vấn, họ cân nhắc rồi chọn người nhận từ danh sách đề cử.",
+      "where": "Đoạn 4, câu 5: \"an advisory panel, acting on behalf of the sovereign, deliberates and selects the future knights and dames\".",
+      "tip": "Final decision = deliberates and selects. Câu 9 và 10 cùng nằm trong đoạn 4, nên khi hai chỗ trống liền nhau thì thường cùng một đoạn. Đừng lấy nhầm \"any institution\" hay \"sovereign\" chỉ vì chúng ở gần chỗ đó."
+    },
+    {
+      "number": 11,
+      "why": "Một trong ba đáp án đúng là B. Terry Lewis làm giả chữ ký của một chính trị gia Úc trên văn bản của cảnh sát, tức là dùng tên người khác trên một giấy tờ quan trọng, và vì thế bị tước knighthood.",
+      "where": "Đoạn 5, câu 3: \"forging the signature of an Australian politician on a police document\".",
+      "tip": "Với câu chọn nhiều đáp án, đọc toàn bộ các lựa chọn trước, rồi tìm trong bài từng ý một. Thứ tự các chữ cái không quan trọng. Forging the signature = using another person's name, a police document = an important paper."
+    },
+    {
+      "number": 12,
+      "why": "Một đáp án đúng khác là C. Fred Goodwin bị hủy knighthood vì không đủ năng lực: ngân hàng do ông điều hành lỗ 24 tỷ bảng, nghĩa là quản lý công ty kém.",
+      "where": "Đoạn 6, câu 1 và 2: \"forfeited for reasons of incompetence\", \"presided over a 24-billion-pound loss at the bank\".",
+      "tip": "Hãy nhớ incompetence = poor management. Đề thường diễn đạt lại một lý do bằng cách nói khác hẳn (không dùng chữ \"incompetence\"), nên đọc hiểu ý chứ không dò từng chữ."
+    },
+    {
+      "number": 13,
+      "why": "Đáp án đúng còn lại là F. Anthony Blunt mất knighthood vì làm điệp viên hai mang và đưa tài liệu mật cho Liên Xô, tức là đưa thông tin bí mật cho chính phủ nước ngoài. Ba lựa chọn còn lại đều sai. A: Lewis kêu oan nhưng kháng cáo thất bại, bài không nói ông bị phạt oan. D: Goodwin vẫn giữ lương hưu 16 triệu bảng vì ông \"legally entitled\" (có quyền hợp pháp), nên không phải lý do. E: bookmakers và casinos chỉ là nơi đưa hối lộ, bài không nói đến việc đánh bạc.",
+      "where": "Đoạn 5, câu cuối: \"handing confidential material over to the Soviet Union\". Các bẫy nằm ở đoạn 5 (innocence, casinos) và đoạn 6 (pension).",
+      "tip": "Cẩn thận bẫy từ: lựa chọn chứa từ có trong bài (pension, casinos, innocence) nhưng ý khác với bài. Khi đã tìm đủ 3 đáp án có bằng chứng rõ thì dừng, và với mỗi lựa chọn bị loại hãy tự giải thích được vì sao bài không ủng hộ nó."
+    }
   ]
 }

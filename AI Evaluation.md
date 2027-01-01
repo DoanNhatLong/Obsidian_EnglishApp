@@ -503,3 +503,14 @@ Script `build-reading-quiz.mjs` đọc `Test/Quiz Reading N.md` của vault thà
 | Gemini | `build-reading-quiz.mjs`, `lib/readingQuiz.ts`, `ReadingQuizPage.tsx` + CSS | Điều kiện `while` viết lạ (luôn đúng ở vế trái, lint cảnh báo); CSS gộp sau dòng đánh dấu | 8.5/10 |
 | Claude | Ghi vault theo yêu cầu, giao việc, đổi AI khi bị cắt, sửa 1 dòng, tách CSS, kiểm tra | Không | 9.0/10 |
 | Cả tác vụ | | | 8.8/10 |
+
+## 2026-12-31 - Nút Explain cho từng câu Reading Test 1
+
+Mục `## Explanations` trong `Test/Quiz Reading 1.md` (Claude viết theo yêu cầu: 13 câu, mỗi câu có Why / Where / Tip bằng tiếng Việt) được script đọc vào `quiz-reading-1.json` (thiếu hoặc sai số thứ tự thì lỗi, không ghi file). Sau khi bấm "Check answers", dưới từng câu (13 câu, kể cả 11–13) có nút "Explain" mở/đóng phần giải thích. Không viết test mới. Kiểm tra: dữ liệu sai bị từ chối, `check-reading-quiz`, lint, build, Chrome thật 360px và 1280px (13 nút, mở/đóng đúng, aria-expanded, "Try again" xóa hết, nội dung tiếng Việt hiện đúng, không tràn ngang, không lỗi console, đã xem ảnh chụp).
+
+| Bên | Làm gì | Lỗi | Điểm |
+|---|---|---|---|
+| Groq | `siteText.ts` | Không có lỗi | 9.5/10 |
+| Gemini | `build-reading-quiz.mjs`, `lib/readingQuiz.ts`, `ReadingQuizPage.tsx` + CSS | CSS gộp sau dòng đánh dấu | 9.0/10 |
+| Claude | Viết 13 lời giải trong vault, giao việc, tách CSS, kiểm tra | Không | 9.0/10 |
+| Cả tác vụ | | | 9.1/10 |

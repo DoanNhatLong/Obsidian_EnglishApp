@@ -13,6 +13,7 @@ export default function ReadingQuizPage({ id }: ReadingQuizPageProps) {
 
   const [answers, setAnswers] = useState<ReadingAnswers>({});
   const [checked, setChecked] = useState<boolean>(false);
+  const [open, setOpen] = useState<Record<number, boolean>>({});
 
   if (!quiz) {
     return (
@@ -41,7 +42,49 @@ export default function ReadingQuizPage({ id }: ReadingQuizPageProps) {
   const handleRetry = () => {
     setAnswers({});
     setChecked(false);
+    setOpen({});
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const toggleOpen = (n: number) => {
+    setOpen((prev) => ({ ...prev, [n]: !prev[n] }));
+  };
+
+  const renderExplanationBlock = (n: number) => {
+    if (!checked || !quiz.explanations) return null;
+    const exp = quiz.explanations.find((e) => e.number === n);
+    if (!exp) return null;
+
+    const isOpen = open[n] === true;
+
+    return (
+      <>
+        <button
+          type="button"
+          className="reading-explain-button"
+          aria-expanded={isOpen}
+          onClick={() => toggleOpen(n)}
+        >
+          {isOpen ? TEXT.readingQuizHideExplain : TEXT.readingQuizExplain}
+        </button>
+        {isOpen && (
+          <div className="reading-explanation">
+            <p>
+              <strong>{TEXT.readingQuizWhy}: </strong>
+              {exp.why}
+            </p>
+            <p>
+              <strong>{TEXT.readingQuizWhere}: </strong>
+              {exp.where}
+            </p>
+            <p>
+              <strong>{TEXT.readingQuizTip}: </strong>
+              {exp.tip}
+            </p>
+          </div>
+        )}
+      </>
+    );
   };
 
   return (
@@ -151,6 +194,7 @@ export default function ReadingQuizPage({ id }: ReadingQuizPageProps) {
                               )}
                             </div>
                           )}
+                          {renderExplanationBlock(item.number)}
                         </li>
                       );
                     })}
@@ -209,6 +253,7 @@ export default function ReadingQuizPage({ id }: ReadingQuizPageProps) {
                                 )}
                               </span>
                             )}
+                            {renderExplanationBlock(n)}
                           </span>
                         );
                       }
@@ -303,6 +348,7 @@ export default function ReadingQuizPage({ id }: ReadingQuizPageProps) {
                                 </span>
                               </>
                             )}
+                            {renderExplanationBlock(m.number)}
                           </div>
                         ))}
                         <p>

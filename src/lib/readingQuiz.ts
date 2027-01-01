@@ -37,12 +37,15 @@ export interface PickGroup {
 
 export type ReadingGroup = TfngGroup | SummaryGroup | PickGroup;
 
+export interface ReadingExplanation { number: number; why: string; where: string; tip: string }
+
 export interface ReadingQuiz {
   id: number;
   title: string;
   source: string;
   passage: string[];
   groups: ReadingGroup[];
+  explanations: ReadingExplanation[];
 }
 
 export type ReadingAnswers = Record<string, string | string[]>;
